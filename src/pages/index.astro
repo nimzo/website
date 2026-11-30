@@ -1,5 +1,534 @@
 ---
-// Page markup is the exported static HTML, rendered verbatim.
-import html from '../html/index.html?raw';
+// Landing page recreated from https://nimzo-web.vercel.app/ using this site's theme
+// (dark #19191b, orange #e8692f accent, Geist / Geist Mono, radial orange glows).
+const logo = `<svg width="26" height="26" viewBox="270 270 484 484" aria-hidden="true"><rect x="276" y="276" width="337" height="344" rx="30" fill="#C2C2C2"/><rect x="409" y="401" width="338" height="346" rx="30" fill="#FFFFFF"/><rect x="342" y="339" width="338" height="345" rx="30" fill="#0E0E10"/><rect x="425" y="417" width="173" height="188" rx="12" fill="#E8692F"/></svg>`;
+
+const sources = [
+  ['Wiki page', 'Instance sizing guidance, last edited a year ago'],
+  ['Slack thread', 'The "just use xlarge" decision from March'],
+  ['Review comment', 'A reviewer asking for deletion protection on a past PR'],
+  ['Module README', 'Encryption and backup defaults for the shared module'],
+  ['Rego file', 'A policy that lives in a different repo'],
+  ["An engineer's memory", 'The only place the 30-day backup rule is written down'],
+];
+
+const ruleSources = ['Plain English', 'Your codebase', 'Pull requests'];
+
+const tabs = [
+  {
+    id: 'governance', name: 'Governance', status: 'Available now',
+    body: 'Vendor and custom policies, SOC 2 bundles for AWS, Azure and GCP, and an AWS baseline. Values such as required tags, with enforcement mode set per organization and per stack.',
+    items: ['SOC 2 bundles', 'AWS baseline', 'Custom policies', 'Required tags'],
+  },
+  {
+    id: 'modules', name: 'Modules and templates', status: 'Planned',
+    body: 'Approved modules and templates for new infrastructure, so agents and people start from what your platform team already trusts.',
+    items: ['postgres-prod', 'network-standard', 'queue-default'],
+  },
+  {
+    id: 'instructions', name: 'Instructions and skills', status: 'Planned',
+    body: 'Context files for policy drafts, instructions for agents, and skills that carry your conventions into every tool.',
+    items: ['Context files', 'Agent instructions', 'Skills'],
+  },
+  {
+    id: 'infra', name: 'Your infrastructure', status: 'Available now',
+    body: 'Stacks found in your repos, grouped into spaces, plus a read-only inventory of what runs in AWS, Azure and GCP.',
+    items: ['Stacks from repos', 'Spaces', 'Read-only cloud inventory'],
+  },
+  {
+    id: 'exceptions', name: 'Exceptions and waivers', status: 'Planned',
+    body: 'Waivers with an owner and an expiry, and requests that a manager reviews before anything is bypassed.',
+    items: ['Owner and expiry', 'Manager review'],
+  },
+];
+
+const features = [
+  ['Same input, same verdict', 'An Open Policy Agent engine decides, not a model. Run it twice and you get the same answer.'],
+  ['Any author, the same check', 'Developers, Copilot, Claude Code or your own agent all go through the same gate.'],
+  ['No migration', 'No new folders, wrappers or syntax. Your Terraform stays exactly as it is.'],
+  ['Require it when you trust it', 'Until you mark the check as required, it comments and nothing waits on it.'],
+];
+
+const compare = [
+  ['Who writes the rule', "You, in the tool's check format or Rego", 'You, in OPA or Sentinel', 'You, in plain English, or Nimzo drafts it from your repos'],
+  ['When a change fails', 'A list of findings. Someone reads it and writes the fix', 'The run is blocked inside their pipeline. Someone writes the fix', 'The policy, the reason and the fix, in the PR. Re-checked before you see it'],
+  ['What you migrate', 'Nothing', 'Your runs, to their runner', 'Nothing. Read access by default; write only to commit a fix to the PR'],
+];
+
+const faqs = [
+  ['What is Nimzo?', 'Nimzo is infrastructure governance for platform teams that let developers and AI agents build infrastructure without reviewing every change. Write your rules in plain English, import the Rego you already have, or let Nimzo find the rules your repos already follow. Every Terraform or OpenTofu change is checked against them, whoever or whatever wrote it. Compliant changes ship on their own, fixable ones come back fixed with the rule and reason attached, and exceptions go to a manager as a waiver. It runs through your own Git, CI/CD and cloud. Nothing to migrate.\n\nNot for teams that aren\'t on infrastructure as code yet, or for security teams looking for a scanner.'],
+  ['Does Nimzo use an LLM to decide what ships?', 'No. Nimzo decides with a deterministic policy engine, not a model. A model helps at two steps only: drafting a rule from your plain English or your repos, and drafting the fix when a change fails. You approve every rule with its pass and fail examples, and every fix is checked against the same rules before you see it. Same change, same rules, same verdict, every time, and each one traces back to the rule that produced it.'],
+  ['Can Nimzo govern code written by AI agents?', 'Yes. Nimzo checks every change the same way whoever or whatever wrote it: Copilot, Claude Code, Cursor, an in-house agent or an engineer. The change goes through the same rules and gets the same verdict and the same fix. You do not have to trust the agent. You trust the verdict, and you can trace it to the rule.'],
+  ['We already run Checkov, OPA or Azure Policy. What does Nimzo add?', 'Keep them. Nimzo imports Rego, so existing policies become Nimzo rules without a rewrite. What those tools lack is the part after the check: a scanner reports, and Azure Policy says no at apply time, after the work is done. Nimzo decides whether a change ships before it merges, fixes what failed with the rule and reason attached, and sends exceptions to a manager as a waiver. It also drafts the rules you never codified from your own repos. If your setup already clears most changes without a person reading them, you may not need Nimzo.'],
+  ['Does Nimzo replace Terraform, OpenTofu, our CI/CD or Spacelift?', 'No. Nimzo replaces the person reading every change, not your tools. Terraform or OpenTofu, Git, CI/CD and your state backend stay as they are, and so do Spacelift, Scalr or HCP Terraform if you run them. Nimzo runs as a check on the pull request, finds your stacks as they are, and clears what passes to merge through your own pipeline. No wrappers, no new folder structure, no Nimzo syntax in your Terraform.'],
+  ['What does Nimzo need access to?', 'Read access to your Git repositories, so it can see every change and run the checks, and write access only to commit the fix to the pull request. Cloud access is optional and read-only, used to compare your code with what is running. Nimzo never needs write access to your cloud to give a verdict. If you let it run delivery, it needs the permissions your CI/CD has today, no more.'],
+  ['What happens when a blocked change has to ship?', 'Whoever hit the block requests a waiver, and a manager reviews the waiver, not the change. Every waiver is recorded with who approved it and why, so exceptions do not become permanent. If the rule itself is wrong, change the rule and it applies the same way everywhere. Governance that blocks everything gets switched off; waivers keep it on.'],
+];
 ---
-<Fragment set:html={html} />
+<!doctype html>
+<html lang="en" class="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Nimzo | Infrastructure governance</title>
+    <meta name="description" content="Let developers and agents build infra within your standards. Nimzo checks every change against your rules, suggests the fix, and approves it." />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="stylesheet" href="/field.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&family=Geist+Mono:wght@400;500&display=swap" />
+    <script is:inline async src="https://plausible.io/js/pa-LwzhulafeRA7fkzq0HJ6e.js"></script>
+    <script is:inline>window.plausible=window.plausible||function(){(plausible.q=plausible.q||[]).push(arguments)},plausible.init=plausible.init||function(i){plausible.o=i||{}};plausible.init()</script>
+    <script is:inline>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)}</script>
+    <script is:inline defer src="/_vercel/insights/script.js"></script>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <div class="aura" aria-hidden="true"><div class="aura-light" data-aura-light></div></div>
+    <div class="grid-lines" aria-hidden="true"></div>
+    <canvas id="field" class="field-canvas" aria-hidden="true"></canvas>
+
+    <header class="topbar" id="topbar">
+      <div class="wrap bar">
+        <a href="/" class="brand" aria-label="Nimzo home"><Fragment set:html={logo} /><span>Nimzo</span></a>
+        <nav aria-label="Main">
+          <a href="#fast-lane-rules">How it works</a>
+          <a href="#faq">FAQ</a>
+          <a href="/blog">Blog</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main">
+      <!-- Hero -->
+      <section class="hero" data-formation="scatter">
+        <div class="glow" aria-hidden="true"></div>
+        <div class="wrap">
+          <h1>Let developers and agents build infra within your standards.</h1>
+          <h2 class="hero-sub">Your rules, written in plain English or drafted by Nimzo from your own repos, are enforced deterministically. Each change is checked, fixed if needed, and cleared. Developers and agents keep shipping. Your platform team stops reviewing every change.</h2>
+          <p class="credit">Built by the team behind <a href="https://www.brainboard.co" target="_blank" rel="noopener noreferrer">Brainboard</a></p>
+          <div class="mock wide">
+            <div class="mock-head"><b>#1287</b><span>Add orders database</span><code>copilot/orders-database</code></div>
+            <div class="mock-body">
+              <div class="check-row fail"><span class="state">Failing: 1 rule</span><span>Nimzo / Evaluate policies</span></div>
+              <div class="arrow">↓ fix committed</div>
+              <div class="check-row pass"><span class="state">Passing</span><span>Nimzo / Evaluate policies</span></div>
+              <p class="muted small">Nimzo approved these changes.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Compared with scanners and IaC platforms -->
+      <section class="section alt" id="compare" data-formation="scatter">
+        <div class="wrap">
+          <h2 class="long">Checkov tells you what's wrong. Nimzo decides whether it ships and <em>hands back the fix</em>.</h2>
+          <div class="mock wide compare-wrap">
+            <table class="rules compare">
+              <thead><tr><td></td><th scope="col">A scanner in CI</th><th scope="col">Your IaC platform's policy tab</th><th scope="col" class="us">Nimzo</th></tr></thead>
+              <tbody>
+                {compare.map(([k, a, b, c]) => (
+                  <tr><th scope="row">{k}</th><td>{a}</td><td>{b}</td><td class="us">{c}</td></tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- Rules -->
+      <section class="section" id="fast-lane-rules" data-formation="scatter">
+        <div class="wrap">
+          <h2 class="long">Your rules, including the ones <em>nobody wrote down</em>.</h2>
+          <p class="lede">Write a policy in plain English, import the Rego you already have, or let Nimzo draft policies from what your repos already do. Each one is published with an example that passes and one that fails.</p>
+          <div class="chips">
+            {ruleSources.map((s) => <span class="chip">{s}</span>)}
+          </div>
+          <div class="mock wide">
+            <div class="mock-head"><span class="mono muted">korva/infra</span><span class="sep">/</span><span class="mono muted">Rules</span><span class="sep">/</span><span class="mono">New rule</span></div>
+            <div class="mock-body grid2">
+              <div>
+                <p class="mono accent">KORVA_RDS_001</p>
+                <h3>RDS instance class is not approved</h3>
+                <p class="muted">Applies to <code>aws_db_instance</code> in production.</p>
+              </div>
+              <div class="kv">
+                <div><span>Resource</span><code>aws_db_instance</code></div>
+                <div><span>Allowed</span><code>db.r6g.large</code><code>db.r6g.xlarge</code></div>
+                <div><span>Applies to</span><code>production</code></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Verdict and fix -->
+      <section class="section alt" data-formation="scatter">
+        <div class="wrap">
+          <h2 class="long">Every change gets the <em>same verdict</em>, and the fix when it fails.</h2>
+          <p class="lede">Nimzo checks each pull request against your policies. A failing change comes back with the policy, the reason and the fix, run against the same policies before it is shown. Commit it, re-check, merge.</p>
+          <div class="mock wide">
+            <div class="mock-head"><b>#1287</b><span>Add orders database</span><code>copilot/orders-database</code></div>
+            <div class="mock-body">
+              <div class="check-row fail"><span class="state">Failing: 1 rule</span><span>Nimzo / Evaluate policies</span></div>
+              <div class="comment">
+                <div class="comment-head"><span class="avatar">N</span><b>nimzobot</b><span class="muted">commented on <code>stacks/orders-db/main.tf:4</code></span></div>
+                <p><b>KORVA_RDS_001</b> · RDS instance class is not approved. Approved: db.r6g.large, db.r6g.xlarge.</p>
+                <pre class="diff"><span class="del">-  instance_class = "db.r6g.2xlarge"</span>
+<span class="add">+  instance_class = "db.r6g.xlarge"</span></pre>
+                <span class="btn ghost">Commit suggestion</span>
+              </div>
+              <div class="arrow">↓ suggestion committed</div>
+              <div class="check-row pass"><span class="state">Passing</span><span>Nimzo / Evaluate policies</span></div>
+              <p class="muted small">Nimzo approved these changes.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Block one stack first -->
+      <section class="section" data-formation="scatter">
+        <div class="wrap">
+          <h2 class="long"><em>Block</em> one stack first. <em>Warn</em> on the rest.</h2>
+          <p class="lede">Checks run on every change without blocking anyone. Turn on warnings, then block, stack by stack, the way a failed test blocks a merge.</p>
+          <div class="mock wide">
+            <table class="rules">
+              <thead><tr><th>Stack</th><th>Enforcement</th></tr></thead>
+              <tbody>
+                <tr><td><code>orders-db</code></td><td><span class="pill block">Block</span></td></tr>
+                <tr><td><code>payments-api</code></td><td><span class="pill warn">Warn</span></td></tr>
+                <tr><td><code>staging-network</code></td><td><span class="pill off">Check only</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- Ships through your CI/CD -->
+      <section class="section alt" data-formation="scatter">
+        <div class="wrap">
+          <h2 class="long">Ships through <em>your own CI/CD</em>.</h2>
+          <p class="lede">The PR merges and your pipeline applies it, as it does today. If you would rather Nimzo run delivery, it can. Nothing to migrate either way.</p>
+          <div class="mock wide">
+            <div class="mock-head"><b>Deployments</b></div>
+            <div class="mock-body">
+              <div class="check-row pass"><span class="state">Merged</span><span>PR 1287 into <code>main</code></span></div>
+              <div class="check-row pass"><span class="state">Live</span><span><code>orders-db</code></span></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Audit -->
+      <section class="section" id="audit" data-formation="scatter">
+        <div class="wrap">
+          <h2 class="long">See where your code stands against your own rules, <em>on day one</em>.</h2>
+          <p class="lede">Connect a repo and Nimzo audits the code you already have against your policies: what passes, what fails and which rule says so, stack by stack.</p>
+          <div class="mock wide">
+            <div class="mock-head"><b>Audit</b><span class="mono muted">korva/infra</span><span class="muted">SOC 2 bundle for AWS</span></div>
+            <div class="mock-body grid2">
+              <div>
+                <p class="mono muted small">By stack</p>
+                <div class="check-row fail"><span class="state">2 failing</span><span><code>orders-db</code></span></div>
+                <div class="check-row fail"><span class="state">1 failing</span><span><code>payments-api</code></span></div>
+                <div class="check-row pass"><span class="state">Passing</span><span><code>staging-network</code></span></div>
+              </div>
+              <div>
+                <p class="mono muted small">By policy</p>
+                <div class="check-row fail"><span class="state">1 stack</span><span>RDS instance class is not approved</span></div>
+                <div class="check-row fail"><span class="state">2 stacks</span><span>Backups kept 30 days</span></div>
+                <div class="check-row pass"><span class="state">Passing</span><span>Production databases are not public</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Company brain -->
+      <section class="section alt brain" id="why-nimzo" data-formation="brain">
+        <div class="wrap">
+          <h2 class="long">One place your <em>developers and agents</em> work from.</h2>
+          <p class="lede">Governance, infrastructure, modules, instructions and waivers, kept together and shared by whoever writes infra. Nimzo proposes, the team approves, every decision is recorded.</p>
+          <div class="tabs" id="tabs">
+            <div class="tablist" role="tablist" aria-label="Company brain">
+              {tabs.map((t, i) => (
+                <button role="tab" id={`tab-${t.id}`} aria-controls={`panel-${t.id}`} aria-selected={i === 0 ? 'true' : 'false'} data-tab={t.id}>
+                  <span>{t.name}</span>
+                  <small class={t.status === 'Planned' ? 'planned' : 'avail'}>{t.status}</small>
+                </button>
+              ))}
+            </div>
+            <div class="panels">
+              {tabs.map((t, i) => (
+                <div role="tabpanel" id={`panel-${t.id}`} aria-labelledby={`tab-${t.id}`} hidden={i !== 0}>
+                  <h3>{t.name}</h3>
+                  <p class="muted">{t.body}</p>
+                  <div class="chips">{t.items.map((x) => <span class="chip">{x}</span>)}</div>
+                  {t.id === 'governance' && <p><a class="link" href="#fast-lane-rules">See how rules work →</a></p>}
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Features -->
+      <section class="section" id="how-it-works" data-formation="scatter">
+        <div class="wrap">
+          <h2>Everything Nimzo <em>runs on</em>.</h2>
+          <div class="features">
+            {features.map(([t, d]) => (
+              <article class="card"><h3>{t}</h3><p>{d}</p></article>
+            ))}
+          </div>
+          <div class="mock wide yml">
+            <div class="mock-head"><code>.github/workflows/nimzo.yml</code></div>
+            <pre class="code"><span class="c-k">on</span>: <span class="c-s">pull_request</span>
+<span class="c-k">jobs</span>:
+  <span class="c-k">nimzo</span>:
+    <span class="c-k">runs-on</span>: <span class="c-s">ubuntu-latest</span>
+    <span class="c-k">steps</span>:
+      - <span class="c-k">uses</span>: <span class="c-s">getnimzo/nimzo-action@main</span></pre>
+          </div>
+        </div>
+      </section>
+
+      <!-- FAQ -->
+      <section class="section alt" id="faq" data-formation="scatter">
+        <div class="wrap faq-wrap">
+          <div>
+            <h2>Questions, <em>answered</em>.</h2>
+          </div>
+          <div class="faq">
+            {faqs.map(([q, a]) => (
+              <details>
+                <summary>{q}</summary>
+                {a.split('\n\n').map((para) => <p>{para}</p>)}
+              </details>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <!-- Closing -->
+      <section class="section closing" data-formation="mark">
+        <div class="wrap">
+          <img class="closing-mark" src="/brand/nimzo-mark.svg" alt="" width="180" height="180" />
+          <h2>Same input, <em>same verdict</em>, every time.</h2>
+          <div class="features three">
+            <article class="card"><h3>Access</h3><p>A GitHub App reads one repository and asks for write access only to open a PR.</p></article>
+            <article class="card"><h3>Models</h3><p>A policy engine decides. Claude drafts policies and suggests fixes.</p></article>
+            <article class="card"><h3>Your time</h3><p>About 90 minutes with a founder.</p></article>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="foot">
+      <div class="wrap">
+        <div class="foot-top">
+          <div>
+            <a href="/" class="brand" aria-label="Nimzo home"><Fragment set:html={logo} /><span>Nimzo</span></a>
+            <p class="mono muted tag">Infrastructure governance.</p>
+          </div>
+          <nav aria-label="Footer">
+            <a href="#fast-lane-rules">How it works</a>
+            <a href="#faq">FAQ</a>
+            <a href="/blog">Blog</a>
+          </nav>
+        </div>
+        <div class="foot-bottom mono">
+          <span>© 2026 Nimzo</span>
+          <span>Built by the team behind <a href="https://www.brainboard.co">Brainboard</a>.</span>
+        </div>
+      </div>
+    </footer>
+
+    <script is:inline src="/field.js" defer></script>
+    <script is:inline>
+      (function () {
+        var bar = document.getElementById('topbar');
+        var onScroll = function () { bar.classList.toggle('solid', window.scrollY > 8); };
+        onScroll(); window.addEventListener('scroll', onScroll, { passive: true });
+
+        var root = document.getElementById('tabs');
+        var btns = root.querySelectorAll('[role=tab]');
+        btns.forEach(function (b) {
+          b.addEventListener('click', function () {
+            btns.forEach(function (x) {
+              var on = x === b;
+              x.setAttribute('aria-selected', on ? 'true' : 'false');
+              root.querySelector('#panel-' + x.dataset.tab).hidden = !on;
+            });
+          });
+        });
+      })();
+    </script>
+
+    <style is:global>
+      :root {
+        --bg: #09090b; --bg2: #151517; --dark: #0e0e10;
+        --fg: #f5f5f4; --muted: #a1a1a6; --line: #333336;
+        --accent: #e8692f; --accent-soft: #2c1f1a; --green: #4ade80;
+        --radius: .75rem;
+        --heading: "Geist", ui-sans-serif, system-ui, sans-serif;
+        --mono: "Geist Mono", ui-monospace, SFMono-Regular, monospace;
+      }
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; color-scheme: dark; }
+      body { margin: 0; background: var(--bg); color: var(--fg); font-family: var(--heading); line-height: 1.55; letter-spacing: -.005em; -webkit-font-smoothing: antialiased; }
+      a { color: inherit; }
+      code, .mono { font-family: var(--mono); }
+      code { font-size: .85em; background: var(--dark); border: 1px solid var(--line); padding: .1em .45em; border-radius: .375rem; }
+      .muted { color: var(--muted); }
+      .small { font-size: .875rem; }
+      .accent { color: var(--accent); }
+      .wrap { max-width: 1200px; margin: 0 auto; padding: 0 clamp(1.25rem, 4vw, 2rem); position: relative; }
+      .skip { position: absolute; left: -999px; top: 0; background: var(--accent); color: var(--bg); padding: .5rem 1rem; z-index: 100; }
+      .skip:focus { left: 0; }
+
+      /* header */
+      .topbar { position: fixed; inset: 0 0 auto; z-index: 50; border-bottom: 1px solid transparent; transition: background .3s, border-color .3s, backdrop-filter .3s; }
+      .topbar.solid { background: rgba(9,9,11,.8); backdrop-filter: blur(12px); border-color: var(--line); }
+      .bar { display: flex; height: 4rem; align-items: center; justify-content: space-between; }
+      .brand { display: inline-flex; align-items: center; gap: .6rem; text-decoration: none; font-weight: 600; font-size: 1.2rem; letter-spacing: -.03em; }
+      nav a { color: var(--muted); text-decoration: none; margin-left: 2rem; font-size: .95rem; transition: color .15s; }
+      nav a:hover { color: var(--fg); }
+
+      /* type */
+      h1, h2, h3 { font-weight: 500; letter-spacing: -.035em; margin: 0; text-wrap: balance; }
+      h1 { font-size: clamp(2.6rem, 8vw, 5.25rem); line-height: 1.02; max-width: 16ch; }
+      h2 { font-size: clamp(2rem, 5vw, 3.5rem); line-height: 1.05; max-width: 20ch; }
+      h3 { font-size: 1.25rem; line-height: 1.25; letter-spacing: -.02em; }
+      em { font-style: normal; color: var(--accent); }
+      .eyebrow { font-family: var(--mono); color: var(--accent); font-size: .85rem; margin: 0 0 1rem; text-transform: uppercase; letter-spacing: .08em; }
+      .lede { color: var(--muted); font-size: clamp(1.05rem, 2vw, 1.3rem); max-width: 40rem; margin: 1.25rem 0 0; }
+      h2.long { font-size: clamp(1.8rem, 4.2vw, 2.9rem); line-height: 1.08; max-width: 26ch; }
+      .lede { text-wrap: pretty; }
+      .center { text-align: center; }
+      .center h2 { margin-inline: auto; max-width: 18ch; }
+
+      /* sections */
+      .section { position: relative; overflow: hidden; padding: clamp(4.5rem, 10vw, 8rem) 0; }
+      .section.alt { background: rgba(9,9,11,.55); border-block: 1px solid var(--line); }
+      .glow { display: none; position: absolute; inset: 0; pointer-events: none; background: radial-gradient(60% 55% at 50% 100%, rgba(232,105,47,.28) 0%, rgba(232,105,47,.06) 50%, transparent 78%); }
+      .glow-left { background: radial-gradient(55% 60% at 25% 100%, rgba(232,105,47,.22) 0%, rgba(232,105,47,.05) 50%, transparent 78%); }
+      .hero { padding: clamp(8rem, 18vw, 12rem) 0 clamp(5rem, 12vw, 9rem); position: relative; overflow: hidden; }
+      .hero .glow { background: radial-gradient(70% 55% at 50% 100%, rgba(232,105,47,.30) 0%, rgba(232,105,47,.08) 45%, transparent 75%); }
+      .hero-sub { margin-top: 2rem; max-width: 48rem; color: var(--muted); font-size: clamp(1.25rem, 2.4vw, 1.5rem); line-height: 1.4; letter-spacing: -.01em; text-wrap: pretty; }
+      .credit { margin-top: 1rem; color: var(--accent); }
+      .credit a { text-decoration: underline; text-decoration-color: rgba(232,105,47,.5); text-underline-offset: 4px; }
+      .credit a:hover { color: var(--fg); }
+      .intro { padding: clamp(6rem, 14vw, 11rem) 0; }
+
+      /* cards, stats */
+      .card { background: var(--bg2); border: 1px solid var(--line); border-radius: var(--radius); padding: 1.5rem; }
+      .card p { color: var(--muted); margin: .6rem 0 0; }
+      .num { font-family: var(--mono); color: var(--accent); font-size: .85rem; display: block; margin-bottom: .75rem; }
+      .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); gap: 1rem; margin-top: 3rem; }
+      .stat { border-top: 1px solid var(--line); padding-top: 1rem; }
+      .stat b { display: block; font-size: clamp(3rem, 7vw, 4.5rem); font-weight: 500; letter-spacing: -.04em; color: var(--accent); line-height: 1; }
+      .stat span { color: var(--muted); }
+      .cite { font-size: .85rem; color: var(--muted); margin: 1.5rem 0 0; }
+      .cite a { text-underline-offset: 3px; }
+      .beats, .features { display: grid; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); gap: 1rem; margin-top: 3.5rem; }
+      .features.three { grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); }
+
+      /* six places */
+      .split { display: grid; grid-template-columns: repeat(auto-fit, minmax(20rem, 1fr)); gap: 2rem; margin-top: 3rem; align-items: start; }
+      .sources { list-style: none; margin: 0; padding: 0; display: grid; gap: .75rem; }
+      .sources li { display: flex; gap: 1rem; background: var(--bg2); border: 1px solid var(--line); border-radius: var(--radius); padding: 1rem 1.25rem; }
+      .sources .num { margin: .2rem 0 0; }
+      .sources b { display: block; font-weight: 500; }
+      .sources div span { color: var(--muted); font-size: .9rem; }
+      .blast { margin-top: 3.5rem; font-size: clamp(1.5rem, 3.5vw, 2.25rem); color: var(--accent); }
+
+      /* mocks */
+      .mock { background: var(--dark); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; box-shadow: 0 40px 120px -40px rgba(0,0,0,.8); }
+      .section.alt .mock { background: var(--bg); }
+      .mock.wide { margin-top: 3rem; max-width: 56rem; }
+      .mock-head { display: flex; flex-wrap: wrap; gap: .5rem 1rem; align-items: center; padding: .9rem 1.25rem; border-bottom: 1px solid var(--line); font-size: .9rem; }
+      .mock-body { padding: 1.5rem 1.25rem; }
+      .mock-body p { margin: 0 0 1rem; }
+      .mock-body.grid2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); gap: 2rem; }
+      .sep { color: var(--line); }
+      .dot { width: .6rem; height: .6rem; border-radius: 50%; background: var(--accent); }
+      .checks { margin: 0; padding: 0; list-style: none; display: grid; gap: .6rem; }
+      .checks li::before { content: "✓"; color: var(--green); margin-right: .6rem; }
+      .kv { display: grid; gap: .75rem; }
+      .kv div { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; }
+      .kv span { color: var(--muted); width: 6rem; font-size: .9rem; }
+      .chips { display: flex; flex-wrap: wrap; gap: .6rem; margin-top: 2rem; }
+      .chip { border: 1px solid var(--line); background: var(--bg2); border-radius: 999px; padding: .4rem .95rem; font-size: .9rem; }
+      .rules { width: 100%; border-collapse: collapse; }
+      .rules th, .rules td { text-align: left; padding: 1rem 1.25rem; border-bottom: 1px solid var(--line); }
+      .rules th { color: var(--muted); font-weight: 400; font-size: .85rem; font-family: var(--mono); }
+      .rules tr:last-child td { border-bottom: 0; }
+      .pill { font-family: var(--mono); font-size: .8rem; padding: .25rem .7rem; border-radius: 999px; }
+      .pill.block { background: var(--accent-soft); color: var(--accent); border: 1px solid rgba(232,105,47,.4); }
+      .pill.warn { background: #2b2713; color: #facc15; border: 1px solid rgba(250,204,21,.35); }
+      .avatar { width: 1.6rem; height: 1.6rem; border-radius: 50%; background: var(--accent); color: var(--bg); display: grid; place-items: center; font-weight: 600; font-size: .8rem; }
+      pre { margin: 0; font-family: var(--mono); font-size: .85rem; overflow-x: auto; }
+      .diff { background: var(--bg); border: 1px solid var(--line); border-radius: .5rem; padding: 1rem; margin-bottom: 1.25rem; }
+      .diff .add { color: var(--green); background: #13261a; display: block; }
+      .diff .del { color: #f87171; background: #2a1517; display: block; }
+      .btn { display: inline-block; border-radius: .5rem; padding: .6rem 1rem; font-size: .9rem; font-weight: 500; }
+      .btn.ghost { border: 1px solid var(--line); background: var(--bg2); }
+      .pill.off { background: var(--bg2); color: var(--muted); border: 1px solid var(--line); }
+      .comment { border: 1px solid var(--line); border-radius: .5rem; padding: 1rem; margin: 0 0 .75rem 1rem; }
+      .comment-head { display: flex; flex-wrap: wrap; gap: .5rem .75rem; align-items: center; margin-bottom: .9rem; font-size: .9rem; }
+      .compare-wrap { max-width: none; overflow-x: auto; }
+      .compare { min-width: 33rem; table-layout: fixed; }
+      .compare th, .compare td { vertical-align: top; padding: 1rem .9rem; font-size: .95rem; }
+      .compare thead th { font-family: var(--heading); font-size: 1rem; font-weight: 500; color: var(--fg); letter-spacing: -.02em; }
+      .compare tbody th { font-weight: 400; color: var(--muted); font-size: .85rem; font-family: var(--mono); width: 22%; }
+      .compare tbody td { color: var(--muted); }
+      .compare .us { background: var(--accent-soft); color: var(--fg); }
+      .compare thead .us { color: var(--accent); }
+      .check-row { display: flex; flex-wrap: wrap; gap: .5rem 1rem; align-items: center; padding: .85rem 1rem; border: 1px solid var(--line); border-radius: .5rem; margin-bottom: .75rem; }
+      .check-row .state { font-family: var(--mono); font-size: .8rem; padding: .2rem .6rem; border-radius: 999px; }
+      .check-row.fail .state { background: #2a1517; color: #f87171; }
+      .check-row.pass .state { background: #13261a; color: var(--green); }
+      .arrow { color: var(--muted); font-family: var(--mono); font-size: .85rem; margin: .25rem 0 .75rem 1rem; }
+      .yml { max-width: 40rem; }
+      .code { padding: 1.25rem; line-height: 1.7; }
+      .c-k { color: var(--accent); } .c-s { color: var(--green); }
+
+      /* tabs */
+      .tabs { margin-top: 3rem; display: grid; grid-template-columns: minmax(14rem, 20rem) 1fr; gap: 2rem; align-items: start; }
+      .tablist { display: grid; gap: .5rem; }
+      .tablist button { font: inherit; color: var(--fg); text-align: left; background: var(--bg2); border: 1px solid var(--line); border-radius: .6rem; padding: .85rem 1rem; cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: .75rem; transition: border-color .15s, background .15s; }
+      .tablist button:hover { border-color: #4a4a4f; }
+      .tablist button[aria-selected=true] { border-color: var(--accent); background: var(--accent-soft); }
+      .tablist small { font-family: var(--mono); font-size: .7rem; white-space: nowrap; }
+      .avail { color: var(--green); } .planned { color: var(--muted); }
+      .panels { background: var(--bg2); border: 1px solid var(--line); border-radius: var(--radius); padding: 2rem; min-height: 16rem; }
+      .panels h3 { font-size: 1.6rem; margin-bottom: .75rem; }
+      .link { color: var(--accent); text-decoration: none; }
+      .link:hover { text-decoration: underline; }
+      @media (max-width: 760px) { .tabs { grid-template-columns: 1fr; } }
+
+      /* faq */
+      .faq-wrap { display: grid; grid-template-columns: minmax(12rem, 1fr) 2fr; gap: 3rem; align-items: start; }
+      .faq details { border-bottom: 1px solid var(--line); }
+      .faq summary { list-style: none; cursor: pointer; padding: 1.25rem 0; font-size: 1.1rem; font-weight: 500; letter-spacing: -.02em; display: flex; justify-content: space-between; gap: 1.5rem; transition: color .15s; }
+      .faq summary::-webkit-details-marker { display: none; }
+      .faq summary::after { content: "+"; color: var(--accent); font-size: 1.4rem; line-height: 1; transition: transform .2s; }
+      .faq details[open] summary::after { transform: rotate(45deg); }
+      .faq summary:hover { color: var(--accent); }
+      .faq p { color: var(--muted); margin: 0 0 1.25rem; max-width: 40rem; }
+      @media (max-width: 760px) { .faq-wrap { grid-template-columns: 1fr; } }
+
+      /* footer */
+      .foot { background: var(--dark); border-top: 1px solid var(--line); padding: 3.5rem 0 2rem; }
+      .foot-top { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2rem; }
+      .foot nav a { margin: 0 0 0 1.5rem; }
+      .tag { margin: 1rem 0 0; font-size: .875rem; }
+      .foot-bottom { margin-top: 3.5rem; padding-top: 1.5rem; border-top: 1px solid var(--line); display: flex; flex-wrap: wrap; justify-content: space-between; gap: .75rem; font-size: .75rem; color: var(--muted); }
+      .foot-bottom a:hover { color: var(--fg); }
+
+      @media (max-width: 640px) { header nav a { margin-left: 1.1rem; font-size: .85rem; } }
+      @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } }
+    </style>
+  </body>
+</html>
