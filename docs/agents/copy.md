@@ -1,0 +1,56 @@
+# Copy
+
+## Where the words come from
+
+- **Copy review (source of truth for the page's words):** Notion, "Nimzo homepage copy review" (Marketing). One
+  table per section with Current, Proposed and Why columns.
+  https://app.notion.com/p/brainboardco/Nimzo-homepage-copy-review-42b063b2a65f81898d11f19f6aea5877
+- **FAQ questions and answers:** Notion, "Nimzo's Homepage FAQ" (Marketing). The FAQ on the page uses these seven
+  Q&As word for word. https://app.notion.com/p/40e063b2a65f8012b586f8c50a343ed7
+- **Product facts:** [product.md](product.md).
+
+When a request says "update X based on the review", read the matching section of the review and apply its
+Proposed column. A "-" means keep the current text. "Maybe remove?" is a suggestion, not a decision: say what you
+did with it.
+
+## Voice
+
+- Plain, short, factual sentences. Claims stated as mechanisms, not adjectives.
+- Honest about limits ("If your setup already clears most changes without a person reading them, you may not need
+  Nimzo." lives in the FAQ answer about Checkov, OPA and Azure Policy).
+- Second person ("your rules", "your pipeline"). No hype words, no exclamation marks.
+- FAQ answers: the first sentence is a complete answer on its own, and each answer stands alone in roughly 40 to 80
+  words (answer engines lift these passages).
+
+## The orange italic accent
+
+Headings and the statement use one accent phrase each, set in Instrument Serif italic and orange by wrapping it in
+`<em>` inside an element with the `display` class. One accent per heading, never more. When copy changes and the
+new text has no obvious accent, ask which words get it rather than guessing; when you do guess, say so.
+
+## Where each piece of copy lives
+
+| Section | File |
+| --- | --- |
+| Nav links, button | `src/components/sections/Nav.tsx` |
+| Hero headline, lead, button, meta line | `src/components/sections/Hero.tsx` |
+| "Works with" logos | `src/components/sections/WorksWith.tsx` |
+| Statement paragraph (word-by-word reveal) | `src/components/sections/Statement.tsx` |
+| How it works: heading, the five stations | `src/components/sections/FastLane.tsx` (`STATIONS`) |
+| Mock-up text inside the stations | `src/components/mocks/*.tsx` |
+| Bento heading and the six cards | `src/components/sections/Bento.tsx`, chips in `illos/BentoIllo.tsx` |
+| FAQ | `src/components/sections/Faq.tsx` (`ITEMS`) |
+| Closing card | `src/components/sections/Closing.tsx` |
+| Footer | `src/components/sections/Footer.tsx` |
+| Page title and description | `src/app/layout.tsx` |
+
+## Decisions already made (do not undo without asking)
+
+- No eyebrow above the hero headline. No eyebrow ("Open the lane") on the closing card.
+- Hero has one button only ("Join the wait list"); "See how it works" was removed.
+- "How it works" has its eyebrow and heading ("From intention to production.") but no intro paragraph.
+- Bento: eyebrow "What it runs on", heading "Everything Nimzo runs on.", no intro paragraph.
+- FAQ heading "Questions, answered."; the seven Notion Q&As; no intro line next to the heading.
+- Closing card: "From request to running infrastructure." / "With your rules applied at every step." No founder line.
+- Nav: How it works, Resources (the blog), FAQ. Footer: tagline "Infrastructure governance"; columns Product (How it
+  works, FAQ) and Resources (Blog); "Built by the team behind Brainboard"; the illustrative-data line.

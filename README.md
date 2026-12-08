@@ -1,31 +1,24 @@
-# Nimzo website
+# Nimzo homepage
 
-Astro static site, deployed on Vercel.
+The marketing homepage for Nimzo, infrastructure governance for platform teams. One page, designed in Figma
+(file `ehIJfBJlUor8ZlB5R7SpE9`, option "C - Fast lane, paper", frame `52:1144`).
 
-| Path | Purpose |
-| --- | --- |
-| `src/pages/` | Astro routes: `/`, `/blog`, `404` |
-| `src/html/` | Page markup (exported HTML), rendered verbatim by the pages |
-| `public/` | Static assets: `_ploy_static/` bundles, robots, sitemaps, llms.txt, fonts, icons |
-| `api/form-submit.js` | Vercel function for the waitlist/demo form (`/_ploy/form-submit` is rewritten to it) |
-| `vercel.json` | Framework, rewrites, cache lifetimes, security headers and CSP |
+Next.js 16 (App Router), React 19, TypeScript, Tailwind CSS v4, GSAP 3 (ScrollTrigger, SplitText, CustomEase,
+DrawSVG) and Lenis.
 
-## Develop
+## Run
 
 ```bash
 npm install
-npm run dev
-npm run build
+npm run dev            # http://localhost:3000
+npm run check          # lint + production build
+npm run check:layout   # after a build: no sideways scroll at any width, no page errors
 ```
 
-## Deploy to Vercel
+`check:layout` uses Google Chrome; without it, run `npx playwright install chromium` once.
 
-Import the repo in Vercel. Astro is auto-detected (`astro build`, output `dist`).
+## Before you change anything
 
-Set `FORM_WEBHOOK_URL` in the Vercel project settings: a webhook that accepts the JSON `{ formName, pageUrl, data, receivedAt }`. Without it the form returns an error.
-
-## Notes
-
-- The pages still load the exported, pre-built client bundles in `public/_ploy_static/_astro/`. When editing those, rename the file (new hash) and update the references, so browsers fetch the new copy.
-- `https://www.nimzo.com` is set as `site` in `astro.config.mjs` and appears in the HTML, sitemaps and robots.txt. Replace it if the domain differs.
-- If you add scripts or assets from other hosts, widen the Content-Security-Policy in `vercel.json`.
+Read [AGENTS.md](AGENTS.md). It is the entry point for people and for coding agents (Claude Code, Codex, Cursor,
+Copilot), and it links to the docs in [docs/agents/](docs/agents/): product truth, copy, design, motion,
+illustrations, mock-ups, and the workflow for verifying and deploying a change.

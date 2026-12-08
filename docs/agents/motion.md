@@ -1,0 +1,95 @@
+# Motion
+
+The page should feel calm and high-end: things arrive with a long soft landing, leave faster than they came, and
+loops are slow and only run while on screen. Every motion must be readable; if it finishes before the eye gets
+there, it is not doing its job.
+
+## The system
+
+- **Libraries:** GSAP 3 (ScrollTrigger, SplitText, CustomEase, DrawSVGPlugin, `@gsap/react`'s `useGSAP`) and Lenis
+  for smooth scrolling, driven by GSAP's ticker. Register plugins only in `src/lib/gsap.ts` and import `gsap`,
+  `ScrollTrigger`, `EASE`, `DUR` and `STAGGER` from there.
+- **Eases** (`EASE` in `src/lib/gsap.ts`), one per kind of motion:
+
+  | Ease | Curve | For |
+  | --- | --- | --- |
+  | `enter` | `cubic-bezier(0.32, 0.72, 0, 1)` | things arriving: reveals, cards, slide-ins |
+  | `expo` | `cubic-bezier(0.16, 1, 0.3, 1)` | big type, the page intro, short pops of content |
+  | `leave` | `cubic-bezier(0.55, 0, 0.85, 0.35)` | things going away; always shorter than the enter |
+  | `swap` | `cubic-bezier(0.65, 0, 0.35, 1)` | in-place changes: accordion, switches moving |
+  | `pop` | `back.out(1.5)` | small badges and checks landing |
+  | `drift` | `sine.inOut` | idle loops |
+  | scrub | `none` | anything tied to the scroll (Lenis smooths it) |
+
+- **Durations** (`DUR`): micro 0.25, leave 0.4, short 0.55, base 0.9, long 1.25, intro 1.4 seconds. Stagger
+  (`STAGGER`) 0.05 / 0.08 / 0.12.
+- `expo` front-loads almost all of its movement into the first 20% of the time. Do not use it for an entrance the
+  viewer is meant to watch (a drawing being drawn, a card sliding in); use `enter` or `power2.inOut` with a longer
+  duration. This was a real bug: the bento entrances finished while their cards were still fading in.
+
+## Where motion lives
+
+- **Page-level scroll motion:** `src/components/motion/Choreography.tsx`. Sections only carry `data-*` hooks
+  (`data-reveal`, `data-split`, `data-words-scrub`, `data-sheet`, `data-deck`, …). Read the file before adding
+  anything; most behaviours already have a hook.
+- **Self-contained animations** (mock-ups, drawings) live in their own component with `useGSAP` and clean up after
+  themselves.
+
+## What moves, and the rules each one depends on
+
+- **Page intro:** nav drops in, the headline lines rise out of a mask, then the lead, button, meta line, drawing,
+  chips and product window, in sequence.
+- **Reveals:** `[data-reveal]` elements fade up as they enter (`ScrollTrigger.batch`, start `top 88%`) and leave
+  quickly when you scroll back above them. `[data-split]` headings rise line by line.
+- **Statement:** read out word by word with the scroll (`[data-words-scrub]`).
+- **Hero drawing (`LaneAnimated`):** blocks ride the belt into the gate; blocked ones pulse orange, the gate turns
+  green, a check badge pops and hovers, the block moves on. Starts at once (people scroll fast) and only runs while
+  on screen.
+- **Orange lane:** one line on the left guide from node 00 (statement) to the "How it works" stage, where the
+  stage's own rail takes over (`placeLane()` measures the start and end nodes).
+- **How it works, desktop (≥1280px, motion allowed):** a full-screen pinned stage, one card per screen of scroll.
+  The active node always sits mid-screen level with the card; the nodes slide up under a line filled to the middle,
+  and a node lights when it reaches the line's end (read from the nodes' real position, not from rounded scroll
+  progress). The card being read lifts away (tips back, shrinks, fades) and the next one rises. There is no scroll
+  lock; the user removed it on purpose.
+  - The stage is pulled up under its heading and the slack below the last card is removed (`fitDeck` in
+    Choreography, re-measured on every refresh), so the first card sits 56px under the heading and the section ends
+    at its own padding under card 05.
+  - The pin trigger has `refreshPriority: 1`, and `ScrollTrigger.sort()` runs before the first refresh, so triggers
+    below the stage account for its pinned scroll length.
+  - Each station's mock-up plays when its station becomes active: the stage dispatches `station:active` on
+    `[data-deck]`; `bindStation()` in `src/components/mocks/fit.ts` restarts the mock-up or resets it. Elsewhere
+    (phone, reduced space) mock-ups play when their card scrolls into view.
+- **Light to dark:** the graphite section opens from an inset to full width as it arrives and closes as it leaves.
+- **Bento:** each card plays its part when it arrives (`top 82%` plus 0.6s, so the card has faded in first; cards
+  in one row start together). Drawings are drawn (floor lines first, then each part drawn while it drops into
+  place, then faces fill in) and then loop only while visible: switches cycle Check only, Warn, Block with the
+  matching chip lit; an orange scan reads the audit sheet row by row; the gate takes a block in, turns it orange and
+  sends it out with a check; the three slabs close into one and open again. The rule card slides in from the corner
+  and the access card from the bottom, and both stay.
+- **FAQ:** accordion height animates with `swap`; opening is longer and softer than closing.
+- **Closing card:** rises into place while its orange light comes up from below.
+- **Nav:** hides while scrolling down, returns on the way up.
+
+## Pitfalls already hit
+
+- GSAP clears CSS `translate`, `rotate` and `scale` properties when it animates transforms. Centre things with flex
+  or position, not with a CSS `translate` that GSAP will also animate.
+- `[data-card]` is reserved for the stage's station cards; do not reuse the attribute inside a mock-up.
+- A pinned element's margins move to its pin spacer; set them before the pin is measured (on `refreshInit`).
+- Lenis owns scrolling: to scroll in code use `getLenis()` from `src/lib/lenis.ts`, never `window.scrollTo` with
+  smooth behaviour.
+- Fonts change line breaks: SplitText runs after `document.fonts.ready`, then `ScrollTrigger.refresh()`.
+- Loops must stop when off screen (`onToggle`) and reset cleanly when replayed.
+
+## Reduced motion
+
+With `prefers-reduced-motion: reduce`: no smooth scroll, no scrub, no pin, every element visible, the lane drawn in
+full, drawings and mock-ups show their final still frame. The markup of every animated component is its final frame,
+and the script hides and plays it; keep it that way so no-JS and reduced motion both show everything.
+
+## How to check motion
+
+Run it and watch it: scroll in from above, scroll back out, at 1440×900 and at a taller screen (1866×1300), and on a
+phone width. For anything subtle, record frames with Playwright (`playwright-core` is installed) and look at them in
+sequence; a single screenshot hides timing problems.

@@ -1,0 +1,70 @@
+# Product truth
+
+What Nimzo is, who the page is for, and what may and may not be claimed. Copy on the page must agree with this.
+If the product changes, update this file first.
+
+## Who the page is for
+
+- **Primary:** the platform team lead (platform, DevOps or cloud lead) at a company that runs its infrastructure as
+  code in Terraform or OpenTofu on GitHub. They own the company's infrastructure rules, review infrastructure changes
+  today, and decide which governance tooling the team adopts. Their pain: developers and AI coding agents now write
+  infrastructure changes faster than the platform team can review them.
+- **Secondary:** application developers, and the AI agents they use (Copilot, Claude Code, Cursor, in-house agents),
+  who meet Nimzo as a check on their pull requests.
+- **Not for:** teams not yet on infrastructure as code, and security teams looking for a scanner.
+
+## What it is
+
+Nimzo is infrastructure governance for platform teams. It lets developers and agents build infrastructure within the
+company's standards without the platform team reviewing every change.
+
+Success: compliant changes ship on their own, fixable changes come back fixed, and the platform team stops reviewing
+every change.
+
+The mechanism a scanner cannot claim: Nimzo decides whether a change ships and hands back the fix. A deterministic
+policy engine (Open Policy Agent) decides, not a model, so the same change always gets the same verdict, whoever or
+whatever wrote it. A model is used only to draft rules and to draft fixes; a person approves every rule with its
+passing and failing examples, and every fix is re-checked against the same rules before anyone sees it.
+
+## How it works (the story the page tells)
+
+1. A developer or an agent opens a pull request on a Terraform or OpenTofu stack.
+2. Nimzo checks it against the company's rules: written in plain English, imported from Rego, or drafted by Nimzo
+   from what the repos already do.
+3. The verdict is deterministic: same change, same rules, same verdict.
+4. A change that breaks a rule gets a committable fix that names the rule; Nimzo re-checks its own fix.
+5. It merges, and the customer's own pipeline applies it.
+
+Enforcement is set per stack: Check only, Warn or Block. On day one, connecting a repo audits the existing code
+against the policies, by stack and by policy.
+
+Access: read access to Git repositories; write access only to commit a fix to a pull request; cloud access optional
+and read-only.
+
+Neighbours: Checkov, Conftest, Sentinel, OPA and Azure Policy are scanners and policy tools; Nimzo imports Rego and
+keeps them. Spacelift, Scalr and HCP Terraform stay in place. Nimzo does not replace Terraform, OpenTofu or CI/CD.
+
+Terminology: policy, rule, verdict, stack, space, bundle, waiver, Check only / Warn / Block.
+
+## Principles
+
+1. The verdict is deterministic. Never imply a model decides what ships.
+2. Author-agnostic: a developer and an agent get the same gate and the same verdict.
+3. Nothing to migrate: Terraform, CI/CD and existing tools stay as they are.
+4. Show the real artifact (the pull request, the rule, the fix) rather than describe it.
+5. State limits plainly; claim only what is built.
+
+## Must not be fabricated
+
+Customer names or logos, testimonials, case studies, usage or results metrics, certifications for Nimzo itself,
+pricing. Example repositories, stacks, people and commits are illustrative; the footer line "Example data on this
+page is illustrative." must stay.
+
+## Open questions (do not settle them in copy on your own)
+
+- **Waivers:** nimzo.com has marked waivers as planned, while the FAQ answers (from the Notion FAQ doc) describe
+  them as working. Confirm with the product owner before adding more waiver claims.
+- **Primary call to action:** the buttons say "Join the wait list". The hero and nav link to `#join` (the closing
+  card); the closing card's button links to https://nimzo.com. A real sign-up target is not decided yet.
+- **Resources:** the nav "Resources" link and the footer "Blog" link go to https://nimzo.com/blog, which has no
+  articles yet.
