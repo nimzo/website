@@ -1,18 +1,27 @@
 import type { Metadata, Viewport } from "next";
 import { Geist, Geist_Mono, Instrument_Serif } from "next/font/google";
+import { RSS_ALTERNATE, SITE_DESCRIPTION, SITE_NAME, SITE_TITLE, SITE_URL } from "@/lib/site";
 import "./globals.css";
 
 const geist = Geist({ variable: "--font-geist", subsets: ["latin"] });
 const geistMono = Geist_Mono({ variable: "--font-geist-mono", subsets: ["latin"] });
 const instrument = Instrument_Serif({ variable: "--font-instrument", subsets: ["latin"], weight: "400", style: "italic" });
 
+// Defaults for every page. Each page sets its own title, description, canonical URL and social card through
+// pageMetadata() in src/lib/site.ts; see docs/agents/seo.md.
 export const metadata: Metadata = {
-  metadataBase: new URL("https://www.nimzo.com"),
-  alternates: { canonical: "/" },
+  metadataBase: new URL(SITE_URL),
+  title: { default: SITE_TITLE, template: `%s · ${SITE_NAME}` },
+  description: SITE_DESCRIPTION,
+  applicationName: SITE_NAME,
+  authors: [{ name: SITE_NAME, url: SITE_URL }],
+  creator: SITE_NAME,
+  publisher: SITE_NAME,
+  openGraph: { type: "website", siteName: SITE_NAME, locale: "en_US" },
+  twitter: { card: "summary_large_image" },
+  alternates: { types: RSS_ALTERNATE },
+  formatDetection: { telephone: false, email: false, address: false },
   verification: { google: "LC5LCwF0x-4P01W39yzRblyrOLTw214ON_tq6vCCMAE" },
-  title: "Nimzo · The fast lane to the cloud",
-  description:
-    "Developers and AI agents open the pull request. Nimzo checks it against your rules, fixes what breaks them, and clears it to merge. Your platform team stops reviewing every change.",
 };
 
 export const viewport: Viewport = { themeColor: "#ffffff" };
@@ -31,7 +40,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
               "window.plausible=window.plausible||function(){(plausible.q=plausible.q||[]).push(arguments)},plausible.init=plausible.init||function(i){plausible.o=i||{}};plausible.init();window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)}",
           }}
         />
-        <script defer src="/_vercel/insights/script.js" />
+        {/* the insights script exists only on Vercel deployments; elsewhere it would 404 */}
+        {process.env.VERCEL && <script defer src="/_vercel/insights/script.js" />}
       </head>
       <body>{children}</body>
     </html>

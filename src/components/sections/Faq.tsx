@@ -2,7 +2,7 @@ import { FaqList, type FaqEntry } from "@/components/ui/FaqList";
 import { Frame, Guides } from "@/components/ui/primitives";
 
 // From the "Nimzo's Homepage FAQ" page in Notion (Marketing). Each answer opens with a complete answer on its own.
-const ITEMS: FaqEntry[] = [
+export const ITEMS: FaqEntry[] = [
   {
     q: "What is Nimzo?",
     a: [

@@ -42,7 +42,7 @@ new text has no obvious accent, ask which words get it rather than guessing; whe
 | FAQ | `src/components/sections/Faq.tsx` (`ITEMS`) |
 | Closing card | `src/components/sections/Closing.tsx` |
 | Footer | `src/components/sections/Footer.tsx` |
-| Page title and description | `src/app/layout.tsx` |
+| Page titles and descriptions (search results, social cards) | `src/lib/site.ts`; rules in [seo.md](seo.md) |
 
 ## Decisions already made (do not undo without asking)
 

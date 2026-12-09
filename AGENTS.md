@@ -18,6 +18,7 @@ with a rule here, say so and ask before going ahead; do not quietly break a rule
    | The isometric line drawings | [docs/agents/illustrations.md](docs/agents/illustrations.md) |
    | The product mock-ups in "How it works" or the hero window | [docs/agents/mockups.md](docs/agents/mockups.md) |
    | Deploying, moving the project, handing it over | [docs/agents/workflow.md](docs/agents/workflow.md) |
+   | Titles, descriptions, structured data, sitemap, feeds, llms.txt, share images, blog articles | [docs/agents/seo.md](docs/agents/seo.md) |
 
 3. Look at the code you will touch and at what already exists in `src/components/ui/primitives.tsx`,
    `src/lib/gsap.ts` and `src/app/globals.css`. Reuse them; do not add a second way of doing the same thing.
@@ -58,7 +59,8 @@ Reduce motion). Animations only show their problems in motion: watch them, or re
 ## Map
 
 ```
-src/app/            layout.tsx (fonts, metadata), page.tsx (section order), globals.css (tokens, themes, deck layout)
+src/app/            layout.tsx (fonts, metadata defaults), page.tsx (section order), globals.css (tokens, themes, deck
+                    layout), blog/ (index, articles, RSS), robots, sitemap, manifest, llms.txt, share images, not-found
 src/components/
   sections/         one file per page section, in page order: Nav, Hero, WorksWith, Statement, FastLane, Bento,
                     Faq, Closing, Footer; LaneRail is the page-long orange line
@@ -66,7 +68,10 @@ src/components/
   mocks/            animated product mock-ups for the five "How it works" stations, plus fit.ts (scaling, playback)
   illos/            isometric drawings: Illo (static), LaneAnimated (hero), BentoIllo (bento), generated data files
   ui/               primitives (Frame, Guides, Eyebrow, PrimaryButton, Logo), Icon
-src/lib/            gsap.ts (plugins, named eases and durations), lenis.ts (shared Lenis instance)
+src/lib/            gsap.ts (plugins, named eases and durations), lenis.ts (shared Lenis instance), site.ts (site facts,
+                    page metadata, JSON-LD), posts.ts (blog articles), og.tsx (share images), llms.ts
+content/blog/       the blog articles, one markdown file each (see docs/agents/seo.md)
+assets/fonts/       TTF copies of the site fonts for the share images
 scripts/            illustration generators, check-layout.mjs
 public/             brand logos, product shots (webp), mock-up icons
 docs/agents/        the docs listed above

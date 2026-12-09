@@ -11,8 +11,12 @@ export type Post = {
   title: string;
   description: string;
   date: Date;
+  /** Frontmatter `updated`, when an article is revised; falls back to `date`. */
+  updated: Date;
   author: string;
   tags: string[];
+  /** Frontmatter `primary_keyword`: the search query the article is written for. */
+  keyword?: string;
   body: string;
 };
 
@@ -24,26 +28,42 @@ export function getPosts(): Post[] {
   return fs
     .readdirSync(DIR)
     .filter((f) => f.endsWith(".md"))
-    .map((f) => {
+    .flatMap((f) => {
       const { data, content } = matter(fs.readFileSync(path.join(DIR, f), "utf8"));
-      return {
-        slug: String(data.slug ?? f.replace(/\.md$/, "")),
-        title: String(data.title),
-        description: String(data.description ?? ""),
-        date: new Date(data.date),
-        author: String(data.author ?? "Nimzo team"),
-        tags: Array.isArray(data.tags) ? data.tags.map(String) : [],
-        body: content,
-        draft: Boolean(data.draft),
-      };
+      if (data.draft) return [];
+      const date = new Date(data.date);
+      return [
+        {
+          slug: String(data.slug ?? f.replace(/\.md$/, "")),
+          title: String(data.title),
+          description: String(data.description ?? ""),
+          date,
+          updated: data.updated ? new Date(data.updated) : date,
+          author: String(data.author ?? "Nimzo team"),
+          tags: Array.isArray(data.tags) ? data.tags.map(String) : [],
+          keyword: data.primary_keyword ? String(data.primary_keyword) : undefined,
+          body: content,
+        },
+      ];
     })
-    .filter((p) => !(p as { draft: boolean }).draft)
     .sort((a, b) => b.date.getTime() - a.date.getTime());
 }
 
 export function getPost(slug: string): Post | undefined {
   return getPosts().find((p) => p.slug === slug);
 }
+
+/** Up to `n` other posts, the ones sharing the most tags first, then the newest. */
+export function relatedPosts(post: Post, n = 3): Post[] {
+  const shared = (p: Post) => p.tags.filter((t) => post.tags.includes(t)).length;
+  return getPosts()
+    .filter((p) => p.slug !== post.slug)
+    .sort((a, b) => shared(b) - shared(a) || b.date.getTime() - a.date.getTime())
+    .slice(0, n);
+}
+
+/** Words in the article body, for structured data. */
+export const wordCount = (md: string) => md.replace(/```[\s\S]*?```/g, " ").split(/\s+/).filter(Boolean).length;
 
 // Shiki has no Rego grammar; HCL shares its comments, strings, braces and numbers, so Rego blocks use that.
 const LANGS: Record<string, string> = { hcl: "hcl", json: "json", rego: "hcl", shell: "shell", yaml: "yaml" };
@@ -60,10 +80,29 @@ const md = new Marked({
   },
 });
 
+const slugify = (html: string) =>
+  html
+    .replace(/<[^>]+>/g, "")
+    .replace(/&[a-z]+;|&#\d+;/g, "")
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-|-$/g, "");
+
+/** Gives every h2 and h3 an id, so sections can be linked to (and cited) directly. */
+function addHeadingIds(html: string) {
+  const seen = new Map<string, number>();
+  return html.replace(/<h([23])>([\s\S]*?)<\/h\1>/g, (_, level: string, inner: string) => {
+    const base = slugify(inner) || "section";
+    const n = seen.get(base) ?? 0;
+    seen.set(base, n + 1);
+    return `<h${level} id="${n ? `${base}-${n}` : base}">${inner}</h${level}>`;
+  });
+}
+
 /** Markdown to HTML. The content is written in this repo, so it is trusted. */
 export async function renderMarkdown(src: string): Promise<string> {
   "use cache"; // highlighting is async work; cache it so the page prerenders
-  return md.parse(src);
+  return addHeadingIds(await md.parse(src));
 }
 
 export type FaqItem = { q: string; a: string };
@@ -82,3 +121,15 @@ export function splitFaq(body: string): { main: string; faq: FaqItem[] } {
     });
   return { main: body.slice(0, m.index).trimEnd(), faq };
 }
+
+/** Plain text of rendered HTML, for structured data and feeds. */
+export const toText = (html: string) =>
+  html
+    .replace(/<[^>]+>/g, "")
+    .replace(/&amp;/g, "&")
+    .replace(/&lt;/g, "<")
+    .replace(/&gt;/g, ">")
+    .replace(/&quot;/g, '"')
+    .replace(/&#39;/g, "'")
+    .replace(/\s+/g, " ")
+    .trim();

@@ -306,6 +306,7 @@ html.lenis body {
   font-weight: 500;
   letter-spacing: -0.025em;
   text-wrap: balance;
+  scroll-margin-top: 110px; /* a link to #section lands below the floating nav */
 }
 .prose-nimzo h2 {
   margin-top: 3rem;

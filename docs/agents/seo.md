@@ -1,0 +1,78 @@
+# SEO and answer engines
+
+How the site describes itself to search engines and to AI answer engines (ChatGPT, Claude, Perplexity, Google AI
+Overviews). Everything here must stay true to [product.md](product.md): structured data and `llms.txt` are claims
+like any other copy.
+
+## What exists and where
+
+| Piece | File | Notes |
+| --- | --- | --- |
+| Site facts: URL, name, titles, descriptions, organisation | `src/lib/site.ts` | One place; pages, feeds and JSON-LD read from it |
+| Per-page title, description, canonical, Open Graph, Twitter card, robots | `pageMetadata()` in `src/lib/site.ts` | Every page calls it; the layout only holds defaults |
+| Structured data (schema.org JSON-LD) | `<JsonLd graph={…} />`, `src/components/seo/JsonLd.tsx` | One `@graph` per page |
+| Share images (1200×630) | `src/app/opengraph-image.tsx`, `src/app/blog/opengraph-image.tsx`, `src/app/blog/[slug]/opengraph-image.tsx`, drawn by `src/lib/og.tsx` | Prerendered at build, fonts in `assets/fonts/` |
+| robots.txt, sitemap.xml, manifest | `src/app/robots.ts`, `src/app/sitemap.ts`, `src/app/manifest.ts` | |
+| RSS feed | `src/app/blog/rss.xml/route.ts` | Linked from every page's `<head>` |
+| llms.txt, llms-full.txt | `src/app/llms.txt/route.ts`, `src/app/llms-full.txt/route.ts`, text in `src/lib/llms.ts` | Full text is `noindex` (it repeats indexed pages) |
+| Icons | `src/app/icon.svg`, `src/app/apple-icon.png`, `src/app/favicon.ico`, `public/brand/nimzo-mark-{192,512}.png` | PNGs are renders of `public/brand/nimzo-mark.svg` |
+| Old Astro sitemap URLs | `redirects()` in `next.config.ts` | `/sitemap-index.xml`, `/sitemap-0.xml`, `/blog-sitemap.xml` → `/sitemap.xml` |
+| 404 page | `src/app/not-found.tsx` | `noindex`, links back to the blog and home |
+
+## Structured data per page
+
+- **Home:** Organization, WebSite, WebPage, FAQPage (the seven FAQ answers, word for word from `Faq.tsx`).
+- **Blog index:** Organization, Blog (with every article), BreadcrumbList.
+- **Article:** Organization, Blog, BlogPosting, BreadcrumbList, FAQPage (from the article's `## FAQ` section).
+
+Never add ratings, reviews, prices, offers, customer names or usage numbers to structured data: none exist, and
+[product.md](product.md) forbids fabricating them. For the same reason there is no `SoftwareApplication` or
+`Product` node: Google expects ratings or offers on those. Nodes point to each other by `@id`; a page includes every
+node it points to.
+
+## Titles and descriptions
+
+- Home: "Nimzo · Infrastructure governance for platform teams", the market category from the copy review (footer
+  tagline) and the "What it is" line of product.md.
+- Titles stay under 60 characters. Articles get " · Nimzo" appended only when the result still fits.
+- Descriptions are 140 to 160 characters and say what the page answers, in the voice of [copy.md](copy.md).
+- Social cards use the title without the suffix; the card shows the site name.
+
+## Writing an article (content/blog/*.md)
+
+Frontmatter: `title`, `slug`, `description`, `date`, optional `updated` (set it when you revise an article; it feeds
+`dateModified`, the sitemap and the feed), `author` (default "Nimzo team", shown as the company), `tags`,
+`primary_keyword`, `draft`.
+
+- Open with a complete answer to the title's question in the first paragraph; answer engines quote it.
+- End with `## FAQ` and one `### Question` per entry. The page shows them under an h2 "Frequently asked questions"
+  as the FAQ accordion (the landing page's), and in FAQPage data.
+  Each answer starts with a sentence that answers on its own and stands alone in roughly 40 to 80 words.
+- Link to other articles with relative URLs (`/blog/slug`), never `https://nimzo.com/...` (that redirects).
+- `h2` and `h3` headings get ids from their text, so `/blog/slug#section` links work; renaming a heading changes
+  its id.
+
+## Share images
+
+`src/lib/og.tsx` renders the site's paper theme with the wordmark. The renderer (satori, inside `next/og`) measures
+words without GPOS kerning but draws them with it, which leaves wide gaps after words such as "Terraform"; the
+font loader renames the GPOS table in memory to keep spacing even. It reads files synchronously: async reads count as
+uncached data under Cache Components and would stop the images from being prerendered.
+
+## Crawlers
+
+`robots.txt` allows every crawler, AI crawlers included, and points to the sitemap. The sitemap lists only dates
+that mean something: no `lastmod` on the home page rather than a build time that changes on every deploy.
+
+## Known trade-off, not changed
+
+The hero headline, lead and product window stay hidden by CSS until the page hydrates and the intro animation runs
+(see [motion.md](motion.md)). That delays Largest Contentful Paint, a Core Web Vitals signal. Changing it is a motion
+decision for the design owner.
+
+## Checking
+
+After `npm run build`, start `npx next start` and check `/robots.txt`, `/sitemap.xml`, `/blog/rss.xml`, `/llms.txt`,
+the `<head>` of `/`, `/blog` and one article, and the three `opengraph-image` URLs. Validate structured data with
+https://validator.schema.org and https://search.google.com/test/rich-results. In Google Search Console, submit
+`https://www.nimzo.com/sitemap.xml`.
