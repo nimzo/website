@@ -65,3 +65,20 @@ export async function renderMarkdown(src: string): Promise<string> {
   "use cache"; // highlighting is async work; cache it so the page prerenders
   return md.parse(src);
 }
+
+export type FaqItem = { q: string; a: string };
+
+/** Splits the trailing "## FAQ" section (### question, answer below) off an article body. */
+export function splitFaq(body: string): { main: string; faq: FaqItem[] } {
+  const m = body.match(/^## FAQ\s*$/m);
+  if (!m || m.index === undefined) return { main: body, faq: [] };
+  const faq = body
+    .slice(m.index + m[0].length)
+    .split(/^### /m)
+    .slice(1)
+    .map((chunk) => {
+      const [q, ...rest] = chunk.split("\n");
+      return { q: q.trim(), a: rest.join("\n").trim() };
+    });
+  return { main: body.slice(0, m.index).trimEnd(), faq };
+}
