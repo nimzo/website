@@ -59,17 +59,20 @@ under Compare in the nav's Resources menu) with `compare_order` (its place in th
 
 ### Comparison articles ("Nimzo vs …")
 
-`nimzo-vs-idp`, `nimzo-vs-opa` and `nimzo-vs-ci-cd` are the Compare list of the Resources menu, in that order
-(`compare_order` 1, 2, 3).
+`nimzo-vs-backstage`, `nimzo-vs-opa` and `nimzo-vs-checkov` are the Compare list of the Resources menu, in that
+order (`compare_order` 1, 2, 3).
 
 - Every claim about Nimzo comes from [product.md](product.md) or the home page FAQ. No customers, numbers or prices,
   and nothing product.md leaves open (waivers, Nimzo running delivery).
 - Every claim about the other side is checked against its own documentation and linked, and quotes are exact.
-  Code is run before it is published (the Rego in `nimzo-vs-opa` passes `opa test` and `opa check --strict`).
+  Code is run before it is published: the Rego in `nimzo-vs-opa` passes `opa test` and `opa check --strict`, and
+  the output, custom policy and suppression in `nimzo-vs-checkov` come from Checkov 3.4.14 (name the version when
+  you quote a tool's output, and re-run it when you update the article).
 - Say when the other tool is enough. Each article carries the limit from the FAQ: "If your setup already clears
   most changes without a person reading them, you may not need Nimzo."
 - An example of a Nimzo verdict or fix is the home page's own example (S3 buckets are not public), and is called
   illustrative.
+- Nimzo imports Rego only. Never say it imports another tool's policies (Checkov's are Python or YAML).
 
 ## Share images
 

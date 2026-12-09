@@ -154,7 +154,7 @@ Nothing has to be switched off first. Import the Rego you have, so the rules you
 
 Nimzo has a wait list. You can [join it here](/#join).
 
-For the wider picture, see [what is policy as code](/blog/what-is-policy-as-code). For the other comparisons, read [Nimzo vs an internal developer platform](/blog/nimzo-vs-idp) and [Nimzo vs CI/CD](/blog/nimzo-vs-ci-cd).
+For the wider picture, see [what is policy as code](/blog/what-is-policy-as-code). For the other comparisons, read [Nimzo vs Backstage](/blog/nimzo-vs-backstage) and [Nimzo vs Checkov](/blog/nimzo-vs-checkov).
 
 ## FAQ
 
