@@ -70,6 +70,9 @@ there, it is not doing its job.
 - **FAQ:** accordion height animates with `swap`; opening is longer and softer than closing.
 - **Closing card:** rises into place while its orange light comes up from below.
 - **Nav:** hides while scrolling down, returns on the way up.
+- **Resources menu:** the panel fades in and rises 6px (0.3s, `--ease-out-soft`) and leaves in 0.2s
+  (`--ease-in-soft`, the CSS twin of `EASE.leave`); the caret turns over. A mouse opens it after 60ms of hover and
+  it closes 160ms after the mouse leaves, so crossing to the panel never drops it. Scrolling closes it.
 
 ## Pitfalls already hit
 

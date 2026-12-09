@@ -63,7 +63,8 @@ src/app/            layout.tsx (fonts, metadata defaults), page.tsx (section ord
                     layout), blog/ (index, articles, RSS), robots, sitemap, manifest, llms.txt, share images, not-found
 src/components/
   sections/         one file per page section, in page order: Nav, Hero, WorksWith, Statement, FastLane, Bento,
-                    Faq, Closing, Footer; LaneRail is the page-long orange line
+                    Faq, Closing, Footer; LaneRail is the page-long orange line; ResourcesMenu is the nav's
+                    Resources panel
   motion/           Choreography (all page-level scroll motion), SmoothScroll (Lenis)
   mocks/            animated product mock-ups for the five "How it works" stations, plus fit.ts (scaling, playback)
   illos/            isometric drawings: Illo (static), LaneAnimated (hero), BentoIllo (bento), generated data files

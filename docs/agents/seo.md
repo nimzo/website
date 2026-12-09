@@ -43,7 +43,8 @@ node it points to.
 
 Frontmatter: `title`, `slug`, `description`, `date`, optional `updated` (set it when you revise an article; it feeds
 `dateModified`, the sitemap and the feed), `author` (default "Nimzo team", shown as the company), `tags`,
-`primary_keyword`, `draft`.
+`primary_keyword`, `draft`, and on comparison guides only `compare` (the short "A vs B" label that lists the article
+under Compare in the nav's Resources menu).
 
 - Open with a complete answer to the title's question in the first paragraph; answer engines quote it.
 - End with `## FAQ` and one `### Question` per entry. The page shows them under an h2 "FAQ" as the FAQ accordion

@@ -17,6 +17,8 @@ export type Post = {
   tags: string[];
   /** Frontmatter `primary_keyword`: the search query the article is written for. */
   keyword?: string;
+  /** Frontmatter `compare`, comparison guides only: the article's label under Compare in the nav's Resources menu. */
+  compare?: string;
   body: string;
 };
 
@@ -42,6 +44,7 @@ export function getPosts(): Post[] {
           author: String(data.author ?? "Nimzo team"),
           tags: Array.isArray(data.tags) ? data.tags.map(String) : [],
           keyword: data.primary_keyword ? String(data.primary_keyword) : undefined,
+          compare: data.compare ? String(data.compare) : undefined,
           body: content,
         },
       ];

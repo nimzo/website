@@ -42,6 +42,9 @@ when a change is visual, check the Figma frame; if code and Figma disagree, ask 
 - `Nav` and `Footer` take `home={false}` on every other page (the blog and the 404, through `BlogShell`): their
   section links become `/#how-it-works`, `/#faq` and `/#join`, back to the home page, and the footer drops its
   reveal. A bare `#faq` there would point at the current page (an article has its own `#faq`).
+- The nav's Resources menu (`ResourcesMenu`): a 340px paper card below the pill (`rounded-2xl`, hairline border,
+  soft shadow), rows of an orange Phosphor Light icon and a label. Blog first, then a hairline, the "Compare" mono
+  label and the comparison guides (`git-diff` icon). It exists from 768px, where the nav links show.
 - `Icon` (Phosphor Light paths) in `src/components/ui/Icon.tsx`. Brand marks come from `simple-icons`.
 - Icons in app mock-ups are the exported Figma SVGs in `public/mocks/icons/`.
 

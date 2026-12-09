@@ -1,15 +1,14 @@
 import { Logo, PrimaryButton } from "@/components/ui/primitives";
+import { getPosts } from "@/lib/posts";
+import { ResourcesMenu } from "./ResourcesMenu";
 
-const links = (p: string) => [
-  { href: `${p}#how-it-works`, label: "How it works" },
-  { href: "/blog", label: "Resources" }, // the blog for now; videos and case studies later
-  { href: `${p}#faq`, label: "FAQ" },
-];
+const LINK = "link-u text-[14px] text-[#e5e3e1] transition-colors duration-300 hover:text-white";
 
 /** Floating pill, detached from the top. Hides while scrolling down, comes back on the way up (see Choreography). */
 export function Nav({ home = true }: { home?: boolean }) {
   const p = home ? "" : "/";
-  const LINKS = links(p);
+  // the comparison guides, listed under Compare in the Resources menu
+  const compare = getPosts().flatMap((post) => (post.compare ? [{ href: `/blog/${post.slug}`, label: post.compare }] : []));
   return (
     <header {...(home ? { "data-nav": "" } : {})} className="pointer-events-none fixed inset-x-0 top-4 z-50 flex justify-center px-4 sm:top-6">
       <nav
@@ -21,17 +20,17 @@ export function Nav({ home = true }: { home?: boolean }) {
           <Logo on="dark" height={21} />
         </a>
         <ul className="hidden items-center gap-[26px] md:flex">
-          {LINKS.map((l) => (
-            <li key={l.href}>
-              <a
-                href={l.href}
-                {...(l.href.startsWith("http") ? { target: "_blank", rel: "noreferrer" } : {})}
-                className="link-u text-[14px] text-[#e5e3e1] transition-colors duration-300 hover:text-white"
-              >
-                {l.label}
-              </a>
-            </li>
-          ))}
+          <li>
+            <a href={`${p}#how-it-works`} className={LINK}>
+              How it works
+            </a>
+          </li>
+          <ResourcesMenu compare={compare} />
+          <li>
+            <a href={`${p}#faq`} className={LINK}>
+              FAQ
+            </a>
+          </li>
         </ul>
         <PrimaryButton href={`${p}#join`} size="sm" onDark>
           Join the wait list
