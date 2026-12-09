@@ -3,7 +3,7 @@
 import { useEffect } from "react";
 import Lenis from "lenis";
 import { gsap, ScrollTrigger } from "@/lib/gsap";
-import { setLenis } from "@/lib/lenis";
+import { getLenis, setLenis } from "@/lib/lenis";
 
 /** Lenis drives the scroll; GSAP's ticker drives Lenis, so ScrollTrigger and the scroll share one frame. */
 export function SmoothScroll() {
@@ -37,6 +37,31 @@ export function SmoothScroll() {
       setLenis(null);
       lenis.destroy();
     };
+  }, []);
+
+  // Arriving from another page on /#section (the blog's nav and footer link here): the browser jumps to the section
+  // before the page has its final height (the deck's pinned scroll is added once the fonts are in), which leaves it
+  // screens away from the section. Land on it again whenever the page height changes, until the reader scrolls.
+  useEffect(() => {
+    const target = location.hash.length > 1 ? document.getElementById(location.hash.slice(1)) : null;
+    const nav = performance.getEntriesByType("navigation")[0] as PerformanceNavigationTiming | undefined;
+    if (!target || nav?.type === "reload" || nav?.type === "back_forward") return; // those restore the reader's place
+    const land = () => {
+      const lenis = getLenis();
+      if (lenis) {
+        lenis.resize(); // Lenis re-measures the page 250ms after it changes; a stale height would stop the jump short
+        lenis.scrollTo(target, { offset: -24, immediate: true });
+      } else window.scrollTo({ top: target.getBoundingClientRect().top + window.scrollY - 24, behavior: "instant" });
+    };
+    const ro = new ResizeObserver(land); // also lands once right away
+    ro.observe(document.body);
+    const input = ["wheel", "touchstart", "keydown", "pointerdown"];
+    const stop = () => {
+      ro.disconnect();
+      input.forEach((t) => window.removeEventListener(t, stop, true));
+    };
+    input.forEach((t) => window.addEventListener(t, stop, { capture: true, passive: true }));
+    return stop;
   }, []);
 
   return null;

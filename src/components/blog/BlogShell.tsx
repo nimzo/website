@@ -16,7 +16,7 @@ export function BlogShell({ children, after }: { children: ReactNode; after?: Re
         <Frame>{children}</Frame>
         {after}
       </main>
-      <Footer plain />
+      <Footer home={false} />
     </>
   );
 }

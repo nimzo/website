@@ -1,17 +1,22 @@
 import { Frame, Guides, Logo } from "@/components/ui/primitives";
 
-const COLS = [
-  { title: "Product", links: [["How it works", "#how-it-works"], ["FAQ", "#faq"]] },
+const cols = (p: string) => [
+  { title: "Product", links: [["How it works", `${p}#how-it-works`], ["FAQ", `${p}#faq`]] },
   { title: "Resources", links: [["Blog", "/blog"]] },
 ];
 
-export function Footer({ plain = false }: { plain?: boolean }) {
-  const reveal = plain ? {} : { "data-reveal": "" };
+/**
+ * On the home page the section links glide in place and the columns reveal. Elsewhere (`home={false}`, the blog and
+ * the 404) the links go back to the home page's sections: a bare `#faq` would point at the current page.
+ */
+export function Footer({ home = true }: { home?: boolean }) {
+  const reveal = home ? { "data-reveal": "" } : {};
+  const COLS = cols(home ? "" : "/");
   return (
     <footer data-theme="paper" className="relative bg-bg pb-10 pt-[88px]">
       <Guides />
       <Frame>
-        <div {...(plain ? {} : { "data-reveal-group": "" })} className="flex flex-col justify-between gap-12 md:flex-row">
+        <div {...(home ? { "data-reveal-group": "" } : {})} className="flex flex-col justify-between gap-12 md:flex-row">
           <div {...reveal} className="flex flex-col gap-4">
             <Logo height={22} />
             <p className="text-[15px] text-muted">Infrastructure factory with governance</p>

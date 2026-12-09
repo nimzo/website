@@ -80,6 +80,9 @@ there, it is not doing its job.
 - Lenis owns scrolling: to scroll in code use `getLenis()` from `src/lib/lenis.ts`, never `window.scrollTo` with
   smooth behaviour.
 - Fonts change line breaks: SplitText runs after `document.fonts.ready`, then `ScrollTrigger.refresh()`.
+- A link from another page to `/#section` arrives before the deck's pin spacing exists, so the browser's own jump
+  lands screens short of anything below the deck. `SmoothScroll` lands on the section again each time the page
+  height changes, until the reader scrolls (not on reload or back/forward, which restore the reader's place).
 - Loops must stop when off screen (`onToggle`) and reset cleanly when replayed.
 
 ## Reduced motion

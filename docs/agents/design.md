@@ -39,6 +39,9 @@ when a change is visual, check the Figma frame; if code and Figma disagree, ask 
 
 - `PrimaryButton` (orange pill with an arrow well; `onDark` gives a white label and a black well with a white arrow,
   used in the nav and the hero), `Eyebrow`, `Frame`, `Guides`, `Logo` in `src/components/ui/primitives.tsx`.
+- `Nav` and `Footer` take `home={false}` on every other page (the blog and the 404, through `BlogShell`): their
+  section links become `/#how-it-works`, `/#faq` and `/#join`, back to the home page, and the footer drops its
+  reveal. A bare `#faq` there would point at the current page (an article has its own `#faq`).
 - `Icon` (Phosphor Light paths) in `src/components/ui/Icon.tsx`. Brand marks come from `simple-icons`.
 - Icons in app mock-ups are the exported Figma SVGs in `public/mocks/icons/`.
 
