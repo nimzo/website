@@ -25,8 +25,8 @@ export function Hero() {
         <div data-hero-copy className="grid items-start gap-10 lg:grid-cols-2 lg:gap-0">
           {/* copy */}
           <div className="flex flex-col gap-7 pt-4 lg:pt-12">
-            <h1 data-intro="h1" className="display max-w-[600px] text-[44px] leading-[0.98] sm:text-[60px] xl:text-[72px]">
-              Infrastructure that ships as fast as it’s <em>written.</em>
+            <h1 data-intro="h1" className="display max-w-[600px] text-[40px] leading-[1] sm:text-[52px] xl:text-[60px]">
+              Let developers safely build infrastructure <em>within your standards.</em>
             </h1>
             <p data-intro="lead" className="max-w-[520px] text-[17px] leading-[1.5] text-muted sm:text-[19px]">
               Developers and AI agents open the pull request. Your rules, written in English or found by Nimzo on your repos, are

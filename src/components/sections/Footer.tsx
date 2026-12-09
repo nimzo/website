@@ -2,16 +2,17 @@ import { Frame, Guides, Logo } from "@/components/ui/primitives";
 
 const COLS = [
   { title: "Product", links: [["How it works", "#how-it-works"], ["FAQ", "#faq"]] },
-  { title: "Resources", links: [["Blog", "https://nimzo.com/blog"]] },
+  { title: "Resources", links: [["Blog", "/blog"]] },
 ];
 
-export function Footer() {
+export function Footer({ plain = false }: { plain?: boolean }) {
+  const reveal = plain ? {} : { "data-reveal": "" };
   return (
     <footer data-theme="paper" className="relative bg-bg pb-10 pt-[88px]">
       <Guides />
       <Frame>
-        <div data-reveal-group className="flex flex-col justify-between gap-12 md:flex-row">
-          <div data-reveal className="flex flex-col gap-4">
+        <div {...(plain ? {} : { "data-reveal-group": "" })} className="flex flex-col justify-between gap-12 md:flex-row">
+          <div {...reveal} className="flex flex-col gap-4">
             <Logo height={22} />
             <p className="text-[15px] text-muted">Infrastructure governance</p>
             <p className="text-[13px] text-subtle">
@@ -23,7 +24,7 @@ export function Footer() {
           </div>
           <div className="flex gap-24">
             {COLS.map((c) => (
-              <div data-reveal key={c.title} className="flex flex-col gap-3">
+              <div {...reveal} key={c.title} className="flex flex-col gap-3">
                 <p className="mono-label pb-1.5 text-[10px] tracking-[0.1em] text-subtle">{c.title}</p>
                 {c.links.map(([label, href]) => (
                   <a

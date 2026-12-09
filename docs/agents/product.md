@@ -66,5 +66,5 @@ page is illustrative." must stay.
   them as working. Confirm with the product owner before adding more waiver claims.
 - **Primary call to action:** the buttons say "Join the wait list". The hero and nav link to `#join` (the closing
   card); the closing card's button links to https://nimzo.com. A real sign-up target is not decided yet.
-- **Resources:** the nav "Resources" link and the footer "Blog" link go to https://nimzo.com/blog, which has no
-  articles yet.
+- **Resources:** the nav "Resources" link and the footer "Blog" link go to `/blog`, the in-site blog (articles are
+  markdown files in `content/blog/`, imported from the old `blog` branch).
