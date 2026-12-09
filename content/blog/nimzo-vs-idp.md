@@ -7,7 +7,7 @@ author: "Nimzo team"
 tags: ["Platform engineering", "Terraform"]
 primary_keyword: "internal developer platform"
 compare: "Nimzo vs IDP"
-compare_order: 2
+compare_order: 1
 draft: false
 ---
 

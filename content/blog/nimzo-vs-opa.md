@@ -7,7 +7,7 @@ author: "Nimzo team"
 tags: ["Policy as code", "Terraform"]
 primary_keyword: "nimzo vs opa"
 compare: "Nimzo vs OPA"
-compare_order: 1
+compare_order: 2
 draft: false
 ---
 

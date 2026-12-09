@@ -59,7 +59,8 @@ under Compare in the nav's Resources menu) with `compare_order` (its place in th
 
 ### Comparison articles ("Nimzo vs …")
 
-`nimzo-vs-opa`, `nimzo-vs-idp` and `nimzo-vs-ci-cd` are the Compare list of the Resources menu.
+`nimzo-vs-idp`, `nimzo-vs-opa` and `nimzo-vs-ci-cd` are the Compare list of the Resources menu, in that order
+(`compare_order` 1, 2, 3).
 
 - Every claim about Nimzo comes from [product.md](product.md) or the home page FAQ. No customers, numbers or prices,
   and nothing product.md leaves open (waivers, Nimzo running delivery).

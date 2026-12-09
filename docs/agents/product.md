@@ -68,5 +68,5 @@ page is illustrative." must stay.
   card); the closing card's button links to https://nimzo.com. A real sign-up target is not decided yet.
 - **Resources:** the nav's "Resources" menu (Blog, and under Compare the "Nimzo vs …" articles) and the footer's
   "Blog" link go to `/blog`, the in-site blog (articles are markdown files in `content/blog/`, imported from the old
-  `blog` branch). Compare lists three articles: Nimzo vs OPA, Nimzo vs IDP and Nimzo vs CI/CD. They leave waivers
+  `blog` branch). Compare lists three articles, in this order: Nimzo vs IDP, Nimzo vs OPA and Nimzo vs CI/CD. They leave waivers
   and Nimzo running delivery out, because both are open here; see "Comparison articles" in [seo.md](seo.md).
