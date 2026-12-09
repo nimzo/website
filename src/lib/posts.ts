@@ -65,6 +65,13 @@ export function relatedPosts(post: Post, n = 3): Post[] {
 /** Words in the article body, for structured data. */
 export const wordCount = (md: string) => md.replace(/```[\s\S]*?```/g, " ").split(/\s+/).filter(Boolean).length;
 
+/** Reading time in minutes, at 220 words a minute. */
+export const readingMinutes = (md: string) => Math.max(1, Math.round(wordCount(md) / 220));
+
+/** The h2 sections of rendered article HTML (their ids come from addHeadingIds), for the "In this article" list. */
+export const h2Sections = (html: string) =>
+  [...html.matchAll(/<h2 id="([^"]+)">([\s\S]*?)<\/h2>/g)].map((m) => ({ id: m[1], text: toText(m[2]) }));
+
 // Shiki has no Rego grammar; HCL shares its comments, strings, braces and numbers, so Rego blocks use that.
 const LANGS: Record<string, string> = { hcl: "hcl", json: "json", rego: "hcl", shell: "shell", yaml: "yaml" };
 

@@ -6,12 +6,12 @@ import type { Metadata } from "next";
  */
 export const SITE_URL = "https://www.nimzo.com";
 export const SITE_NAME = "Nimzo";
-export const SITE_TITLE = "Nimzo · Infrastructure governance for platform teams";
+export const SITE_TITLE = "Nimzo · Infrastructure factory with governance for platform teams";
 export const SITE_DESCRIPTION =
   "Developers and AI agents open the pull request. Nimzo checks each Terraform change against your rules, fixes what breaks them, and clears it to merge.";
 /** "What it is", from product.md. */
 export const ORG_DESCRIPTION =
-  "Nimzo is infrastructure governance for platform teams. It lets developers and AI agents build infrastructure within your standards without the platform team reviewing every change.";
+  "Nimzo is an infrastructure factory with governance for platform teams. It lets developers and AI agents build infrastructure within your standards without the platform team reviewing every change.";
 export const BLOG_TITLE = "Nimzo blog: Terraform and policy as code guides";
 export const BLOG_DESCRIPTION =
   "Practical guides on Terraform and policy as code: reviewing plans, OPA and Rego, drift detection, IaC scanners, TFLint and guardrails for AI agents.";

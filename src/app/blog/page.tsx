@@ -1,5 +1,5 @@
 import { BlogShell } from "@/components/blog/BlogShell";
-import { PostList } from "@/components/blog/PostList";
+import { PostCards } from "@/components/blog/PostCards";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { Eyebrow } from "@/components/ui/primitives";
 import { getPosts } from "@/lib/posts";
@@ -20,7 +20,7 @@ export default function BlogIndex() {
           IaC, policy as code and running infrastructure safely, whoever or whatever writes the change.
         </p>
       </header>
-      <PostList posts={posts} className="mt-16" />
+      <PostCards posts={posts} heading="h2" className="mt-16" />
       <JsonLd
         graph={[
           organizationLd,

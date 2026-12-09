@@ -1,9 +1,9 @@
 # Nimzo homepage: instructions for agents and people
 
-This is the marketing homepage for Nimzo (infrastructure governance for platform teams). It is one page, built with
-Next.js 16, React 19, Tailwind CSS v4, GSAP and Lenis. Every section is designed in Figma first, and most of the
-motion and copy decisions below were made deliberately with the design owner. Follow them. If a request conflicts
-with a rule here, say so and ask before going ahead; do not quietly break a rule.
+This is the marketing homepage for Nimzo (an infrastructure factory with governance for platform teams). It is one
+page, built with Next.js 16, React 19, Tailwind CSS v4, GSAP and Lenis. Every section is designed in Figma first, and
+most of the motion and copy decisions below were made deliberately with the design owner. Follow them. If a request
+conflicts with a rule here, say so and ask before going ahead; do not quietly break a rule.
 
 ## Before you change anything
 

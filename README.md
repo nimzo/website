@@ -1,7 +1,7 @@
 # Nimzo homepage
 
-The marketing homepage for Nimzo, infrastructure governance for platform teams. One page, designed in Figma
-(file `ehIJfBJlUor8ZlB5R7SpE9`, option "C - Fast lane, paper", frame `52:1144`).
+The marketing homepage for Nimzo, an infrastructure factory with governance for platform teams. One page, designed in
+Figma (file `ehIJfBJlUor8ZlB5R7SpE9`, option "C - Fast lane, paper", frame `52:1144`).
 
 Next.js 16 (App Router), React 19, TypeScript, Tailwind CSS v4, GSAP 3 (ScrollTrigger, SplitText, CustomEase,
 DrawSVG) and Lenis.

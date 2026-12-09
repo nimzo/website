@@ -396,6 +396,14 @@ html.lenis body {
   padding: 0.6rem 0.8rem;
   text-align: left;
   vertical-align: top;
+  /* .prose-nimzo breaks anywhere (long URLs); in a cell that lets the browser squeeze a column to a few letters,
+     so cells wrap between words only, and a table too wide for the column scrolls inside its own box */
+  overflow-wrap: normal;
+}
+/* the first column holds the row labels (tool names, stages, symbols): keep each on one line */
+.prose-nimzo th:first-child,
+.prose-nimzo td:first-child {
+  white-space: nowrap;
 }
 .prose-nimzo th {
   background: var(--sunken);

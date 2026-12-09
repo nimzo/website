@@ -32,8 +32,9 @@ node it points to.
 
 ## Titles and descriptions
 
-- Home: "Nimzo · Infrastructure governance for platform teams", the market category from the copy review (footer
-  tagline) and the "What it is" line of product.md.
+- Home: "Nimzo · Infrastructure factory with governance for platform teams", the market category (footer tagline)
+  and the "What it is" line of product.md. At 65 characters it is the one title over the limit below, by choice;
+  Google may cut its last word.
 - Titles stay under 60 characters. Articles get " · Nimzo" appended only when the result still fits.
 - Descriptions are 140 to 160 characters and say what the page answers, in the voice of [copy.md](copy.md).
 - Social cards use the title without the suffix; the card shows the site name.
@@ -45,8 +46,8 @@ Frontmatter: `title`, `slug`, `description`, `date`, optional `updated` (set it 
 `primary_keyword`, `draft`.
 
 - Open with a complete answer to the title's question in the first paragraph; answer engines quote it.
-- End with `## FAQ` and one `### Question` per entry. The page shows them under an h2 "Frequently asked questions"
-  as the FAQ accordion (the landing page's), and in FAQPage data.
+- End with `## FAQ` and one `### Question` per entry. The page shows them under an h2 "FAQ" as the FAQ accordion
+  (the landing page's), and in FAQPage data.
   Each answer starts with a sentence that answers on its own and stands alone in roughly 40 to 80 words.
 - Link to other articles with relative URLs (`/blog/slug`), never `https://nimzo.com/...` (that redirects).
 - `h2` and `h3` headings get ids from their text, so `/blog/slug#section` links work; renaming a heading changes
