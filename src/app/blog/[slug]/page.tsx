@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { BlogShell } from "@/components/blog/BlogShell";
-import { Eyebrow } from "@/components/ui/primitives";
 import { PostMeta } from "@/components/blog/PostMeta";
 import { FaqList } from "@/components/ui/FaqList";
 import { getPost, getPosts, renderMarkdown, splitFaq } from "@/lib/posts";
@@ -52,18 +51,8 @@ export default async function Post({ params }: PageProps<"/blog/[slug]">) {
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ld) }} />
       </article>
       {faq.length > 0 && (
-        <section aria-labelledby="post-faq" className="mt-20 border-t border-line pt-16 sm:mt-28 sm:pt-20">
-          <div className="grid gap-12 lg:grid-cols-[420px_1fr] lg:gap-24">
-            <div className="flex flex-col gap-7">
-              <Eyebrow>FAQ</Eyebrow>
-              <h2 id="post-faq" className="display text-[40px] leading-[1.02] sm:text-[52px]">
-                Questions, <em>answered.</em>
-              </h2>
-            </div>
-            <div className="border-t border-line-strong">
-              <FaqList items={faq.map((f, i) => ({ q: f.q, a: [faqHtml[i]] }))} html idPrefix="post-faq" />
-            </div>
-          </div>
+        <section aria-label="FAQ" className="mx-auto mt-16 max-w-[760px] border-t border-line-strong sm:mt-20">
+          <FaqList items={faq.map((f, i) => ({ q: f.q, a: [faqHtml[i]] }))} html idPrefix="post-faq" />
           <script
             type="application/ld+json"
             dangerouslySetInnerHTML={{
