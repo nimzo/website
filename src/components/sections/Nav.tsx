@@ -1,5 +1,5 @@
 import { Logo, PrimaryButton } from "@/components/ui/primitives";
-import { getPosts } from "@/lib/posts";
+import { comparePosts } from "@/lib/posts";
 import { ResourcesMenu } from "./ResourcesMenu";
 
 const LINK = "link-u text-[14px] text-[#e5e3e1] transition-colors duration-300 hover:text-white";
@@ -7,8 +7,7 @@ const LINK = "link-u text-[14px] text-[#e5e3e1] transition-colors duration-300 h
 /** Floating pill, detached from the top. Hides while scrolling down, comes back on the way up (see Choreography). */
 export function Nav({ home = true }: { home?: boolean }) {
   const p = home ? "" : "/";
-  // the comparison guides, listed under Compare in the Resources menu
-  const compare = getPosts().flatMap((post) => (post.compare ? [{ href: `/blog/${post.slug}`, label: post.compare }] : []));
+  const compare = comparePosts().map((post) => ({ href: `/blog/${post.slug}`, label: post.compare }));
   return (
     <header {...(home ? { "data-nav": "" } : {})} className="pointer-events-none fixed inset-x-0 top-4 z-50 flex justify-center px-4 sm:top-6">
       <nav

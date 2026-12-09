@@ -35,7 +35,8 @@ node it points to.
 - Home: "Nimzo · Infrastructure factory with governance for platform teams", the market category (footer tagline)
   and the "What it is" line of product.md. At 65 characters it is the one title over the limit below, by choice;
   Google may cut its last word.
-- Titles stay under 60 characters. Articles get " · Nimzo" appended only when the result still fits.
+- Titles stay under 60 characters. Articles get " · Nimzo" appended only when the result still fits and the title
+  does not already name Nimzo.
 - Descriptions are 140 to 160 characters and say what the page answers, in the voice of [copy.md](copy.md).
 - Social cards use the title without the suffix; the card shows the site name.
 
@@ -43,8 +44,8 @@ node it points to.
 
 Frontmatter: `title`, `slug`, `description`, `date`, optional `updated` (set it when you revise an article; it feeds
 `dateModified`, the sitemap and the feed), `author` (default "Nimzo team", shown as the company), `tags`,
-`primary_keyword`, `draft`, and on comparison guides only `compare` (the short "A vs B" label that lists the article
-under Compare in the nav's Resources menu).
+`primary_keyword`, `draft`, and on "Nimzo vs …" comparisons only, `compare` (the short label that lists the article
+under Compare in the nav's Resources menu) with `compare_order` (its place in that list, lowest first).
 
 - Open with a complete answer to the title's question in the first paragraph; answer engines quote it.
 - End with `## FAQ` and one `### Question` per entry. The page shows them under an h2 "FAQ" as the FAQ accordion
@@ -53,6 +54,21 @@ under Compare in the nav's Resources menu).
 - Link to other articles with relative URLs (`/blog/slug`), never `https://nimzo.com/...` (that redirects).
 - `h2` and `h3` headings get ids from their text, so `/blog/slug#section` links work; renaming a heading changes
   its id.
+- Fenced code is highlighted for `hcl`, `json`, `rego`, `shell`, `yaml` and `diff`; any other language renders as
+  plain text.
+
+### Comparison articles ("Nimzo vs …")
+
+`nimzo-vs-opa`, `nimzo-vs-idp` and `nimzo-vs-ci-cd` are the Compare list of the Resources menu.
+
+- Every claim about Nimzo comes from [product.md](product.md) or the home page FAQ. No customers, numbers or prices,
+  and nothing product.md leaves open (waivers, Nimzo running delivery).
+- Every claim about the other side is checked against its own documentation and linked, and quotes are exact.
+  Code is run before it is published (the Rego in `nimzo-vs-opa` passes `opa test` and `opa check --strict`).
+- Say when the other tool is enough. Each article carries the limit from the FAQ: "If your setup already clears
+  most changes without a person reading them, you may not need Nimzo."
+- An example of a Nimzo verdict or fix is the home page's own example (S3 buckets are not public), and is called
+  illustrative.
 
 ## Share images
 

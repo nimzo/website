@@ -66,6 +66,7 @@ page is illustrative." must stay.
   them as working. Confirm with the product owner before adding more waiver claims.
 - **Primary call to action:** the buttons say "Join the wait list". The hero and nav link to `#join` (the closing
   card); the closing card's button links to https://nimzo.com. A real sign-up target is not decided yet.
-- **Resources:** the nav's "Resources" menu (Blog, and under Compare the comparison guides) and the footer's "Blog"
-  link go to `/blog`, the in-site blog (articles are markdown files in `content/blog/`, imported from the old `blog`
-  branch). There are no "Nimzo vs …" pages; Compare lists the blog's tool comparisons.
+- **Resources:** the nav's "Resources" menu (Blog, and under Compare the "Nimzo vs …" articles) and the footer's
+  "Blog" link go to `/blog`, the in-site blog (articles are markdown files in `content/blog/`, imported from the old
+  `blog` branch). Compare lists three articles: Nimzo vs OPA, Nimzo vs IDP and Nimzo vs CI/CD. They leave waivers
+  and Nimzo running delivery out, because both are open here; see "Comparison articles" in [seo.md](seo.md).

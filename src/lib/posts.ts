@@ -17,8 +17,10 @@ export type Post = {
   tags: string[];
   /** Frontmatter `primary_keyword`: the search query the article is written for. */
   keyword?: string;
-  /** Frontmatter `compare`, comparison guides only: the article's label under Compare in the nav's Resources menu. */
+  /** Frontmatter `compare`, "Nimzo vs …" comparisons only: the article's label under Compare in the nav's Resources menu. */
   compare?: string;
+  /** Frontmatter `compare_order`: its place in that list, lowest first. */
+  compareOrder: number;
   body: string;
 };
 
@@ -45,12 +47,20 @@ export function getPosts(): Post[] {
           tags: Array.isArray(data.tags) ? data.tags.map(String) : [],
           keyword: data.primary_keyword ? String(data.primary_keyword) : undefined,
           compare: data.compare ? String(data.compare) : undefined,
+          compareOrder: Number(data.compare_order ?? Infinity),
           body: content,
         },
       ];
     })
-    .sort((a, b) => b.date.getTime() - a.date.getTime());
+    // newest first; articles of the same day keep their `compare_order` (the Compare list's order)
+    .sort((a, b) => b.date.getTime() - a.date.getTime() || a.compareOrder - b.compareOrder);
 }
+
+/** The comparison articles for the nav's Compare list, by `compare_order`. */
+export const comparePosts = () =>
+  getPosts()
+    .flatMap((p) => (p.compare ? [{ ...p, compare: p.compare }] : []))
+    .sort((a, b) => a.compareOrder - b.compareOrder);
 
 export function getPost(slug: string): Post | undefined {
   return getPosts().find((p) => p.slug === slug);
@@ -76,7 +86,7 @@ export const h2Sections = (html: string) =>
   [...html.matchAll(/<h2 id="([^"]+)">([\s\S]*?)<\/h2>/g)].map((m) => ({ id: m[1], text: toText(m[2]) }));
 
 // Shiki has no Rego grammar; HCL shares its comments, strings, braces and numbers, so Rego blocks use that.
-const LANGS: Record<string, string> = { hcl: "hcl", json: "json", rego: "hcl", shell: "shell", yaml: "yaml" };
+const LANGS: Record<string, string> = { diff: "diff", hcl: "hcl", json: "json", rego: "hcl", shell: "shell", yaml: "yaml" };
 
 // Fenced code is highlighted with the VS Code "Dark+" theme.
 const md = new Marked({

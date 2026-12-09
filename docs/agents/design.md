@@ -44,7 +44,7 @@ when a change is visual, check the Figma frame; if code and Figma disagree, ask 
   reveal. A bare `#faq` there would point at the current page (an article has its own `#faq`).
 - The nav's Resources menu (`ResourcesMenu`): a 340px paper card below the pill (`rounded-2xl`, hairline border,
   soft shadow), rows of an orange Phosphor Light icon and a label. Blog first, then a hairline, the "Compare" mono
-  label and the comparison guides (`git-diff` icon). It exists from 768px, where the nav links show.
+  label and the "Nimzo vs …" articles (`git-diff` icon). It exists from 768px, where the nav links show.
 - `Icon` (Phosphor Light paths) in `src/components/ui/Icon.tsx`. Brand marks come from `simple-icons`.
 - Icons in app mock-ups are the exported Figma SVGs in `public/mocks/icons/`.
 
@@ -73,6 +73,8 @@ reflow; their card must keep that aspect or crop them deliberately.
   an orange tick, and three related articles as cards (`PostCards`: bordered, square-cornered cards with a 16px gap,
   20px from 1024px; 3, 2 or 1 columns; date, title, author). The blog index lists every article with the same cards.
 - Tables in articles: cells wrap between words only (never inside a word), the first column (row labels) stays on
-  one line, and a table wider than the reading column scrolls sideways inside its own box.
+  one line, and a table wider than the reading column scrolls sideways inside its own box. Up to 640px the labels
+  wrap between words (at least 7.5rem wide) and the other columns keep at least 10.5rem, so a comparison scrolls
+  sideways instead of shrinking to a word or two per line.
 - Share icons: X and Y Combinator come from `simple-icons`; LinkedIn is not in `simple-icons`, so `ShareLinks.tsx`
   carries Phosphor's LinkedinLogo path (fill weight, MIT).

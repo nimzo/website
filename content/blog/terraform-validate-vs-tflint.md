@@ -6,7 +6,6 @@ date: 2026-11-18
 author: "Nimzo team"
 tags: ["Terraform", "Policy as code"]
 primary_keyword: "tflint"
-compare: "Terraform validate vs TFLint"
 draft: false
 ---
 

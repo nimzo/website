@@ -33,7 +33,8 @@ new text has no obvious accent, ask which words get it rather than guessing; whe
 | Section | File |
 | --- | --- |
 | Nav links, button | `src/components/sections/Nav.tsx` |
-| Nav Resources menu ("Blog", the "Compare" label) | `src/components/sections/ResourcesMenu.tsx`; each comparison's label is the article's `compare` frontmatter |
+| Nav Resources menu ("Blog", the "Compare" label) | `src/components/sections/ResourcesMenu.tsx`; each comparison's label and place are the article's `compare` and `compare_order` frontmatter |
+| The "Nimzo vs …" comparison articles | `content/blog/nimzo-vs-*.md`; rules in [seo.md](seo.md) |
 | Hero headline, lead, button, meta line | `src/components/sections/Hero.tsx` |
 | "Works with" logos | `src/components/sections/WorksWith.tsx` |
 | Statement paragraph (word-by-word reveal) | `src/components/sections/Statement.tsx` |
@@ -53,6 +54,6 @@ new text has no obvious accent, ask which words get it rather than guessing; whe
 - Bento: eyebrow "What it runs on", heading "Everything Nimzo runs on.", no intro paragraph.
 - FAQ heading "Questions, answered."; the seven Notion Q&As; no intro line next to the heading.
 - Closing card: "From request to running infrastructure." / "With your rules applied at every step." No founder line.
-- Nav: How it works, Resources (a menu: Blog, then Compare with the comparison guides), FAQ. Footer: tagline
-  "Infrastructure factory with governance"; columns Product (How it works, FAQ) and Resources (Blog); "Built by the
-  team behind Brainboard"; the illustrative-data line.
+- Nav: How it works, Resources (a menu: Blog, then Compare with Nimzo vs OPA, Nimzo vs IDP and Nimzo vs CI/CD, in
+  that order), FAQ. Footer: tagline "Infrastructure factory with governance"; columns Product (How it works, FAQ)
+  and Resources (Blog); "Built by the team behind Brainboard"; the illustrative-data line.

@@ -27,8 +27,8 @@ export function generateStaticParams() {
   return getPosts().map((p) => ({ slug: p.slug }));
 }
 
-/** "Title · Nimzo", unless that is too long for a search result; then the title alone. */
-const searchTitle = (title: string) => (`${title} · Nimzo`.length <= 60 ? `${title} · Nimzo` : title);
+/** "Title · Nimzo", unless that is too long for a search result or the title already names Nimzo; then the title alone. */
+const searchTitle = (title: string) => (title.includes("Nimzo") || `${title} · Nimzo`.length > 60 ? title : `${title} · Nimzo`);
 
 /** "Nimzo team" is the company itself; any other name is a person. */
 const authorLd = (post: PostData) => (post.author === "Nimzo team" ? { "@id": ORG_ID } : { "@type": "Person", name: post.author });
