@@ -1,6 +1,7 @@
 "use client";
 
 import { DUR, EASE, STAGGER, ScrollTrigger, SplitText, gsap, useGSAP } from "@/lib/gsap";
+import { getLenis } from "@/lib/lenis";
 
 const $ = <T extends Element = HTMLElement>(s: string, root: ParentNode = document) => root.querySelector<T>(s);
 const $$ = <T extends Element = HTMLElement>(s: string, root: ParentNode = document) => Array.from(root.querySelectorAll<T>(s));
@@ -293,6 +294,15 @@ export function Choreography() {
       build();
       ScrollTrigger.sort(); // the deck pins: triggers below it must be measured after its pin spacing
       ScrollTrigger.refresh();
+      // Arriving on a hash (the blog nav links to /#faq): the browser jumped there before the deck added its pinned
+      // scroll length, so the target has moved further down. Go to where it really is now.
+      const target = location.hash.length > 1 ? document.getElementById(decodeURIComponent(location.hash.slice(1))) : null;
+      if (target) {
+        const lenis = getLenis();
+        if (lenis) lenis.scrollTo(target, { offset: -24, immediate: true, force: true });
+        else target.scrollIntoView();
+        ScrollTrigger.update();
+      }
     });
   });
 

@@ -29,7 +29,7 @@ export function Footer({ plain = false }: { plain?: boolean }) {
                 {c.links.map(([label, href]) => (
                   <a
                     key={label}
-                    href={href}
+                    href={plain && href.startsWith("#") ? `/${href}` : href} // off the homepage, section links go back to it
                     {...(href.startsWith("http") ? { target: "_blank", rel: "noreferrer" } : {})}
                     className="link-u w-fit text-[15px] text-fg"
                   >
