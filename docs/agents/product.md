@@ -15,7 +15,7 @@ If the product changes, update this file first.
 
 ## What it is
 
-Nimzo is an infrastructure factory with governance for platform teams. It lets developers and agents build
+Nimzo is a cloud infrastructure factory with governance for platform teams. It lets developers and agents build
 infrastructure within the company's standards without the platform team reviewing every change.
 
 Success: compliant changes ship on their own, fixable changes come back fixed, and the platform team stops reviewing

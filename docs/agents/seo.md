@@ -32,7 +32,7 @@ node it points to.
 
 ## Titles and descriptions
 
-- Home: "Nimzo · Infrastructure factory with governance for platform teams", the market category (footer tagline)
+- Home: "Nimzo · Cloud infrastructure factory with governance for platform teams", the market category (footer tagline)
   and the "What it is" line of product.md. At 65 characters it is the one title over the limit below, by choice;
   Google may cut its last word.
 - Titles stay under 60 characters. Articles get " · Nimzo" appended only when the result still fits.
