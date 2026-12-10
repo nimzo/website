@@ -20,7 +20,7 @@ export function Footer({ home = true }: { home?: boolean }) {
         <div {...(home ? { "data-reveal-group": "" } : {})} className="flex flex-col justify-between gap-12 md:flex-row">
           <div {...reveal} className="flex flex-col gap-4">
             <Logo height={22} />
-            <p className="text-[15px] text-muted">Infrastructure factory with governance</p>
+            <p className="text-[15px] text-muted">Cloud infrastructure factory with governance</p>
             <p className="text-[13px] text-subtle">
               Built by the team behind{" "}
               <a href="https://brainboard.co" {...newTab("https://brainboard.co")} className="underline decoration-line-strong underline-offset-2 hover:text-fg">
