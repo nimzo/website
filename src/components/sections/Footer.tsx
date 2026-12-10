@@ -42,7 +42,7 @@ export function Footer({ plain = false }: { plain?: boolean }) {
         </div>
         <div className="mt-14 flex flex-col justify-between gap-2 border-t border-line pt-14 font-mono text-[12px] text-subtle sm:flex-row">
           <span>© 2026 Nimzo</span>
-          <span>Example data on this page is illustrative.</span>
+          {!plain && <span>Example data on this page is illustrative.</span>}
         </div>
       </Frame>
     </footer>
