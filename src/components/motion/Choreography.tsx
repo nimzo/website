@@ -293,6 +293,7 @@ export function Choreography() {
       build();
       ScrollTrigger.sort(); // the deck pins: triggers below it must be measured after its pin spacing
       ScrollTrigger.refresh();
+      // (a visitor arriving on /#section is put back on it by SmoothScroll once this has changed the page height)
     });
   });
 

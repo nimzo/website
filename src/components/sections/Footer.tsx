@@ -49,7 +49,8 @@ export function Footer({ home = true }: { home?: boolean }) {
         </div>
         <div className="mt-14 flex flex-col justify-between gap-2 border-t border-line pt-14 font-mono text-[12px] text-subtle sm:flex-row">
           <span>© 2026 Nimzo</span>
-          <span>Example data on this page is illustrative.</span>
+          {/* the blog and the 404 show no example data, so the note is the home page's only */}
+          {home && <span>Example data on this page is illustrative.</span>}
         </div>
       </Frame>
     </footer>

@@ -41,7 +41,7 @@ when a change is visual, check the Figma frame; if code and Figma disagree, ask 
   used in the nav and the hero), `Eyebrow`, `Frame`, `Guides`, `Logo` in `src/components/ui/primitives.tsx`.
 - `Nav` and `Footer` take `home={false}` on every other page (the blog and the 404, through `BlogShell`): their
   section links become `/#how-it-works`, `/#faq` and `/#join`, back to the home page, and the footer drops its
-  reveal. A bare `#faq` there would point at the current page (an article has its own `#faq`).
+  reveal and the "Example data on this page is illustrative." note (those pages show no example data). A bare `#faq` there would point at the current page (an article has its own `#faq`).
 - The nav's Resources menu (`ResourcesMenu`): a 340px paper card below the pill (`rounded-2xl`, hairline border,
   soft shadow), rows of an orange Phosphor Light icon and a label. Blog first, then a hairline, the "Compare" mono
   label and the "Nimzo vs …" articles (`git-diff` icon). It exists from 768px, where the nav links show.

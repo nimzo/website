@@ -58,7 +58,7 @@ Terminology: policy, rule, verdict, stack, space, bundle, waiver, Check only / W
 
 Customer names or logos, testimonials, case studies, usage or results metrics, certifications for Nimzo itself,
 pricing. Example repositories, stacks, people and commits are illustrative; the footer line "Example data on this
-page is illustrative." must stay.
+page is illustrative." must stay on the homepage (it is hidden on the blog, which shows no example data).
 
 ## Open questions (do not settle them in copy on your own)
 

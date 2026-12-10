@@ -59,7 +59,8 @@ new text has no obvious accent, ask which words get it rather than guessing; whe
 - Closing card: "From request to running infrastructure." / "With your rules applied at every step." No founder line.
 - Nav: How it works, Resources (a menu: Blog, then Compare with Nimzo vs Backstage, Nimzo vs OPA and Nimzo vs Checkov,
   in that order), FAQ. Footer: tagline "Cloud infrastructure factory with governance"; columns Product (How it works,
-  FAQ) and Resources (Blog); "Built by the team behind Brainboard"; the illustrative-data line.
+  FAQ) and Resources (Blog); "Built by the team behind Brainboard"; the illustrative-data line, on the home page
+  only.
 - Nimzo is "a cloud infrastructure factory with governance" wherever the site says what it is: the footer tagline,
   the home title and share image, the meta descriptions of the home page and the blog index, the author line under
   blog articles, the first FAQ answer, the "What it is" rows of the Backstage and Checkov comparisons, and the "What it is" line of
