@@ -29,7 +29,9 @@ export function Footer({ home = true }: { home?: boolean }) {
           </div>
           <div className="flex gap-24">
             {COLS.map((c) => (
-              <div {...reveal} key={c.title} className="flex flex-col gap-3">
+              // key before the spread: after it, the compiler falls back to createElement and the dev build logs a
+              // missing-key warning for the <p> on every render
+              <div key={c.title} {...reveal} className="flex flex-col gap-3">
                 <p className="mono-label pb-1.5 text-[10px] tracking-[0.1em] text-subtle">{c.title}</p>
                 {c.links.map(([label, href]) => (
                   <a
