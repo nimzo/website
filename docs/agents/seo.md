@@ -37,6 +37,8 @@ node it points to.
 - Titles stay under 60 characters. Articles get " · Nimzo" appended only when the result still fits and the title
   does not already name Nimzo.
 - Descriptions are 140 to 160 characters and say what the page answers, in the voice of [copy.md](copy.md).
+  A description that says what Nimzo is calls it "infrastructure governance" (the home page, the blog index, a
+  comparison article), never "infrastructure factory"; see the decisions in copy.md.
 - Social cards use the title without the suffix; the card shows the site name.
 
 ## Writing an article (content/blog/*.md)

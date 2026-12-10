@@ -1,7 +1,7 @@
 ---
 title: "Nimzo vs Backstage: the portal and the pull request check"
 slug: "nimzo-vs-backstage"
-description: "Backstage gives developers a catalog, templates and docs. Nimzo checks every Terraform pull request against your rules. What each one covers, and how they fit."
+description: "Backstage gives developers a catalog, templates and docs. Nimzo is infrastructure governance that allows developers to build infrastructure with your rules."
 date: 2026-12-09
 author: "Nimzo team"
 tags: ["Platform engineering", "Terraform"]
