@@ -57,8 +57,9 @@ new text has no obvious accent, ask which words get it rather than guessing; whe
 - Nav: How it works, Resources (a menu: Blog, then Compare with Nimzo vs Backstage, Nimzo vs OPA and Nimzo vs Checkov,
   in that order), FAQ. Footer: tagline "Infrastructure governance"; columns Product (How it works, FAQ)
   and Resources (Blog); "Built by the team behind Brainboard"; the illustrative-data line.
-- The landing page says "Infrastructure governance": the footer tagline (the same footer is on the blog), the page
-  title and the home share image, as the FAQ's first answer already does. "Infrastructure factory with governance"
-  stays in the "What it is" line of [product.md](product.md), which feeds the organisation description (structured
-  data, `llms.txt`, the manifest), and on the blog (the author line, the comparison articles). Do not bring the two
-  wordings in line without asking.
+- Nimzo's category is "Infrastructure governance" wherever the site names one: the footer tagline, the home title and
+  share image, the author line under blog articles, and the "What it is" line of [product.md](product.md), which
+  feeds the organisation description (structured data, `llms.txt`, the manifest). "Infrastructure factory with
+  governance" was used for two days in December 2026 and dropped; do not bring it back without asking.
+- The blog index heading ("Practical guides on infrastructure factory.") and the title and description of
+  `nimzo-vs-backstage` say "infrastructure factory" in the copy owner's own words. Leave them unless asked.

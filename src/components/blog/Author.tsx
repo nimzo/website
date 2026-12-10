@@ -52,7 +52,7 @@ export function AuthorCard({ post, rule = true }: { post: Post; rule?: boolean }
       <AuthorAvatar name={post.author} size={64} />
       <div className="min-w-0 pt-1.5">
         <p className="text-[18px] font-medium leading-[1.3] tracking-[-0.01em] text-fg">{post.author}</p>
-        {company && <p className="mt-1 text-[14px] leading-[1.5] text-subtle">Infrastructure factory with governance for platform teams</p>}
+        {company && <p className="mt-1 text-[14px] leading-[1.5] text-subtle">Infrastructure governance for platform teams</p>}
       </div>
     </aside>
   );

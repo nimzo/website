@@ -91,7 +91,7 @@ For the other comparisons, read [Nimzo vs OPA](/blog/nimzo-vs-opa) and [Nimzo vs
 
 ### Is Nimzo a developer portal like Backstage?
 
-No. Nimzo is an infrastructure factory with governance for platform teams: it checks every Terraform or OpenTofu pull request against your rules and hands back the fix. It has no software catalog, no templates and no documentation site. Backstage gives developers a standard way to find and start things. Nimzo checks what gets changed, whoever or whatever changes it.
+No. Nimzo is infrastructure governance for platform teams: it checks every Terraform or OpenTofu pull request against your rules and hands back the fix. It has no software catalog, no templates and no documentation site. Backstage gives developers a standard way to find and start things. Nimzo checks what gets changed, whoever or whatever changes it.
 
 ### Does Nimzo replace Backstage?
 
