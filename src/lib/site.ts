@@ -6,15 +6,15 @@ import type { Metadata } from "next";
  */
 export const SITE_URL = "https://www.nimzo.com";
 export const SITE_NAME = "Nimzo";
-export const SITE_TITLE = "Nimzo · Infrastructure governance for platform teams";
+export const SITE_TITLE = "Nimzo · Infrastructure factory with governance for platform teams";
 export const SITE_DESCRIPTION =
-  "Nimzo is infrastructure governance for platform teams. It checks Terraform changes from developers and AI agents against your rules and fixes what breaks them.";
+  "Nimzo is an infrastructure factory with governance for platform teams. It checks every Terraform change against your rules and fixes what breaks them.";
 /** "What it is", from product.md. */
 export const ORG_DESCRIPTION =
-  "Nimzo is infrastructure governance for platform teams. It lets developers and AI agents build infrastructure within your standards without the platform team reviewing every change.";
+  "Nimzo is an infrastructure factory with governance for platform teams. It lets developers and AI agents build infrastructure within your standards without the platform team reviewing every change.";
 export const BLOG_TITLE = "Nimzo blog: Terraform and policy as code guides";
 export const BLOG_DESCRIPTION =
-  "Practical guides on infrastructure governance: Terraform plans, policy as code, OPA and Rego, drift detection, IaC scanners and guardrails for AI agents.";
+  "Practical guides on infrastructure factory with governance: Terraform, policy as code, OPA and Rego, drift detection, IaC scanners and AI agent guardrails.";
 
 export const RSS_ALTERNATE = { "application/rss+xml": [{ url: "/blog/rss.xml", title: "Nimzo blog" }] };
 

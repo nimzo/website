@@ -5,8 +5,10 @@
 - **Copy review (source of truth for the page's words):** Notion, "Nimzo homepage copy review" (Marketing). One
   table per section with Current, Proposed and Why columns.
   https://app.notion.com/p/brainboardco/Nimzo-homepage-copy-review-42b063b2a65f81898d11f19f6aea5877
-- **FAQ questions and answers:** Notion, "Nimzo's Homepage FAQ" (Marketing). The FAQ on the page uses these seven
-  Q&As word for word. https://app.notion.com/p/40e063b2a65f8012b586f8c50a343ed7
+- **FAQ questions and answers:** Notion, "Nimzo's Homepage FAQ" (Marketing). The FAQ on the page started from these
+  seven Q&As word for word. Since 10 December 2026 the copy owner also edits answers on the page (`Faq.tsx`), and
+  the first answer says "an infrastructure factory with governance" where Notion says "infrastructure governance".
+  Ask before copying either one over the other. https://app.notion.com/p/40e063b2a65f8012b586f8c50a343ed7
 - **Product facts:** [product.md](product.md).
 
 When a request says "update X based on the review", read the matching section of the review and apply its
@@ -55,15 +57,13 @@ new text has no obvious accent, ask which words get it rather than guessing; whe
 - FAQ heading "Questions, answered."; the seven Notion Q&As; no intro line next to the heading.
 - Closing card: "From request to running infrastructure." / "With your rules applied at every step." No founder line.
 - Nav: How it works, Resources (a menu: Blog, then Compare with Nimzo vs Backstage, Nimzo vs OPA and Nimzo vs Checkov,
-  in that order), FAQ. Footer: tagline "Infrastructure governance"; columns Product (How it works, FAQ)
+  in that order), FAQ. Footer: tagline "Infrastructure factory with governance"; columns Product (How it works, FAQ)
   and Resources (Blog); "Built by the team behind Brainboard"; the illustrative-data line.
-- Nimzo's category is "Infrastructure governance" wherever the site names one, because it is the term the audience
-  searches for: the footer tagline, the home title and share image, the meta descriptions of the home page and the
-  blog index, the author line under blog articles, and the "What it is" line of [product.md](product.md), which
-  feeds the organisation description (structured data, `llms.txt`, the manifest). "Infrastructure factory with
-  governance" was used for two days in December 2026 and dropped; do not bring it back without asking.
-- "Infrastructure factory" is built up through article content. It is not Nimzo's definition or tagline, and site
-  metadata names the category instead (decision of 10 December 2026, Notion "Decisions taken":
-  https://app.notion.com/p/432063b2a65f81a897c1e05e67d5687d). Today it is in the blog index heading ("Practical
-  guides on infrastructure factory.") and the title of `nimzo-vs-backstage`, both in the copy owner's own words.
-  Leave them unless asked.
+- Nimzo is "an infrastructure factory with governance" wherever the site says what it is: the footer tagline, the
+  home title and share image, the meta descriptions of the home page and the blog index, the author line under blog
+  articles, the first FAQ answer, and the "What it is" line of [product.md](product.md), which feeds the
+  organisation description (structured data, `llms.txt`, the manifest). The copy owner settled this on 10 December
+  2026, after the site had said "Infrastructure governance" earlier that day and before 8 December. Do not change it
+  without asking.
+- The general term "infrastructure governance" can still appear in running text where it does not name Nimzo (one
+  sentence in `what-is-policy-as-code`). Leave it.

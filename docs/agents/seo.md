@@ -32,13 +32,14 @@ node it points to.
 
 ## Titles and descriptions
 
-- Home: "Nimzo · Infrastructure governance for platform teams", the market category (footer tagline) and the
-  "What it is" line of product.md.
+- Home: "Nimzo · Infrastructure factory with governance for platform teams", the footer tagline and the "What it
+  is" line of product.md. At 65 characters it is the one title over the limit below, by choice; Google may cut its
+  last word.
 - Titles stay under 60 characters. Articles get " · Nimzo" appended only when the result still fits and the title
   does not already name Nimzo.
 - Descriptions are 140 to 160 characters and say what the page answers, in the voice of [copy.md](copy.md).
-  A description that says what Nimzo is calls it "infrastructure governance" (the home page, the blog index, a
-  comparison article), never "infrastructure factory"; see the decisions in copy.md.
+  A description that says what Nimzo is calls it "an infrastructure factory with governance" (the home page; the
+  blog index names it too); see the decisions in copy.md.
 - Social cards use the title without the suffix; the card shows the site name.
 
 ## Writing an article (content/blog/*.md)

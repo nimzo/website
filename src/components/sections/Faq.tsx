@@ -6,7 +6,7 @@ export const ITEMS: FaqEntry[] = [
   {
     q: "What is Nimzo?",
     a: [
-      "Nimzo is infrastructure governance for platform teams that let developers and AI agents build infrastructure without reviewing every change. Write your rules in plain English, import the Rego you already have, or let Nimzo find the rules your repos already follow. Every Terraform or OpenTofu change is checked against them, whoever or whatever wrote it. Compliant changes ship on their own, fixable ones come back fixed with the rule and reason attached, and exceptions go to a manager as a waiver. It runs through your own Git, CI/CD and cloud. Nothing to migrate.",
+      "Nimzo is an infrastructure factory with governance for platform teams that let developers and AI agents build infrastructure without reviewing every change. Write your rules in plain English, import the Rego you already have, or let Nimzo find the rules your repos already follow. Every Terraform or OpenTofu change is checked against them, whoever or whatever wrote it. Compliant changes ship on their own, fixable ones come back fixed with the rule and reason attached, and exceptions go to a manager as a waiver. It runs through your own Git, CI/CD and cloud. Nothing to migrate.",
       "Not for teams that aren't on infrastructure as code yet, or for security teams looking for a scanner.",
     ],
   },
