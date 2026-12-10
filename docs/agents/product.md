@@ -68,5 +68,12 @@ page is illustrative." must stay.
   card); the closing card's button links to https://nimzo.com. A real sign-up target is not decided yet.
 - **Resources:** the nav's "Resources" menu (Blog, and under Compare the "Nimzo vs …" articles) and the footer's
   "Blog" link go to `/blog`, the in-site blog (articles are markdown files in `content/blog/`, imported from the old
-  `blog` branch). Compare lists three articles, in this order: Nimzo vs Backstage, Nimzo vs OPA and Nimzo vs Checkov. They leave waivers
-  and Nimzo running delivery out, because both are open here; see "Comparison articles" in [seo.md](seo.md).
+  `blog` branch). Compare lists three articles, in this order: Nimzo vs Backstage, Nimzo vs OPA and Nimzo vs
+  Checkov; see "Comparison articles" in [seo.md](seo.md).
+- **Wider scope in the owner's copy:** on 10 December 2026 the product owner edited the home FAQ and the three
+  comparison articles by hand. They now say that Nimzo takes infrastructure requests from an engineer, a ticketing
+  system, the IDE, Slack or Teams, or an AI agent; creates the infrastructure code from the team's templates,
+  modules and conventions; imports cloud provider policies as well as Rego; drafts rules from pull request reviews
+  and cloud providers as well as repos; deploys automatically when configured; and can replace a developer portal.
+  "What it is" and "How it works" above still describe the pull request check only. Keep the owner's wording where
+  it is, and do not repeat these claims on other pages until this file is rewritten with the owner.

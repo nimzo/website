@@ -11,7 +11,9 @@ compare_order: 3
 draft: false
 ---
 
-Checkov and Nimzo answer different questions, and if you run Checkov you should keep it. Checkov is an open source scanner: it compares your infrastructure code with a library of more than a thousand built-in security and compliance policies and reports what fails. Nimzo decides whether a Terraform or OpenTofu change ships under your own rules, and hands back the fix when it does not. A scanner gives you the report. Nimzo gives you the decision.
+Checkov and Nimzo answer different questions. Checkov is an open source scanner: it compares your infrastructure code with a library of more than a thousand built-in security and compliance policies and reports what fails. Nimzo deterministically decides whether a Terraform or OpenTofu change ships under your own rules, and hands back the fix when it does not.
+
+A scanner gives you the report. Nimzo gives you the decision.
 
 ## What Checkov is
 
@@ -104,15 +106,15 @@ Rules that nobody wrote down stay unchecked.
 
 ## Nimzo vs Checkov at a glance
 
-|  | Checkov | Nimzo |
-| --- | --- | --- |
-| What it is | An open source scanner for infrastructure code | A check on Terraform and OpenTofu pull requests that decides and drafts the fix |
-| Rules | 1,000+ built-in security and compliance policies, plus your custom ones in Python or YAML | Your own: written in plain English, imported from Rego, or drafted from your repos |
-| What decides | Checkov's Python and graph-based checks | A deterministic policy engine, Open Policy Agent. Never a model |
-| When a change fails | A list of failed checks, each with a link to a guide | The verdict, the rule it broke, and a fix ready to commit |
-| What stops a merge | Your flags: skip lists, soft fail and hard fail | Check only, Warn or Block, set per stack |
-| Coverage | Terraform, CloudFormation, Kubernetes, Helm, Dockerfiles, CI files, secrets and more | Terraform and OpenTofu changes on GitHub |
-| Best at | A broad security baseline you did not have to write | Your team's own rules, applied the same way to every author |
+|                     | Checkov                                                                                   | Nimzo                                                                                                             |
+| ------------------- | ----------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------- |
+| What it is          | An open source scanner for infrastructure code                                            | Cloud infrastructure factory with governance as a core component                                                        |
+| Rules               | 1,000+ built-in security and compliance policies, plus your custom ones in Python or YAML | Your own: written in plain English, imported from Rego, or drafted from your repos, PR reviews or cloud providers |
+| What decides        | Checkov's Python and graph-based checks                                                   | A deterministic policy engine using OPA (Open Policy Agent). Never a model                                        |
+| When a change fails | A list of failed checks, each with a link to a guide                                      | The verdict, the rule it broke, and a fix                                                                         |
+| What stops a merge  | Your flags: skip lists, soft fail and hard fail                                           | Your decision: Check only, Warn or Block, set per stack                                                           |
+| Coverage            | Terraform, CloudFormation, Kubernetes, Helm, Dockerfiles, CI files and more               | Terraform and OpenTofu changes on GitHub                                                                          |
+| Best at             | A broad security baseline you did not have to write                                       | Your team's own rules, applied the same way to every author                                                       |
 
 ## The same change, both ways
 
@@ -133,16 +135,6 @@ Take the public bucket again.
 
 Nimzo checks the rules you have adopted and nothing else. If cross-region replication matters to you, it becomes one of your rules. If it does not, nobody has to suppress it.
 
-## Keep Checkov
-
-Nimzo is not a scanner, and it is not for security teams looking for one. Checkov does things Nimzo does not:
-
-- It ships a broad security baseline that you did not have to write, including compliance checks for standards such as the CIS benchmarks.
-- It covers CloudFormation, Kubernetes, Helm, Dockerfiles and CI files, and it detects secrets. Nimzo checks Terraform and OpenTofu changes only.
-- Its built-in checks know details that a first draft of your own rule may not, like the `authenticated-read` ACL above.
-
-So run both. Checkov keeps reporting on the baseline, and Nimzo decides on your rules. One thing does not carry over: Nimzo imports Rego, and Checkov's custom policies are Python or YAML. Keep those policies in Checkov, or write the same convention as a Nimzo rule in a sentence.
-
 ## When Checkov alone is enough
 
 If your setup already clears most changes without a person reading them, you may not need Nimzo. That is usually the case when:
@@ -152,8 +144,6 @@ If your setup already clears most changes without a person reading them, you may
 - what you need is a security baseline across many kinds of infrastructure code, owned by a security team
 
 Nimzo fits the other case: the checks that hold up reviews are your own conventions, a failed check still ends with a platform engineer explaining the fix, and developers and AI agents open more changes than anyone can read.
-
-Nimzo has a wait list. You can [join it here](/#join).
 
 For the other comparisons, read [Nimzo vs Backstage](/blog/nimzo-vs-backstage) and [Nimzo vs OPA](/blog/nimzo-vs-opa).
 

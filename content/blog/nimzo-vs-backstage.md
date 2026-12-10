@@ -1,7 +1,7 @@
 ---
-title: "Nimzo vs Backstage: the portal and the pull request check"
+title: "Nimzo vs Backstage: the portal and the infrastructure factory"
 slug: "nimzo-vs-backstage"
-description: "Backstage gives developers a catalog, templates and docs. Nimzo is infrastructure governance that allows developers to build infrastructure with your rules."
+description: "Backstage gives developers a catalog, templates and docs. Nimzo is the infrastructure factory that allows developers to build infrastructure with your rules. What each one covers, and how they fit."
 date: 2026-12-09
 author: "Nimzo team"
 tags: ["Platform engineering", "Terraform"]
@@ -10,8 +10,9 @@ compare: "Nimzo vs Backstage"
 compare_order: 1
 draft: false
 ---
+Backstage and Nimzo do different jobs. Backstage is an open source framework for building a developer portal: a catalog of your software, templates that start new projects the standard way, and documentation in one place. Nimzo, on the other hand, captures infrastructure requests whether they start from an engineer, a ticketing system or an AI agent, creates the infrastructure code with your context (templates, modules, conventions) and deterministically  checks it against your rules. It automatically fixes what breaks them.
 
-Backstage and Nimzo do different jobs, and they work together. Backstage is an open source framework for building a developer portal: a catalog of your software, templates that start new projects the standard way, and documentation in one place. Nimzo checks every Terraform or OpenTofu pull request against your rules, whether it started from a Backstage template, an engineer or an AI agent, and hands back the fix when it fails. Backstage covers how something starts. Nimzo covers every change after that.
+Backstage covers how something starts. Nimzo is the infrastructure factory that governs every step from request into delivered infrastructure.
 
 ## What Backstage is
 
@@ -27,16 +28,18 @@ Backstage is a framework, not a hosted product. You [create your own Backstage a
 
 ## Nimzo vs Backstage at a glance
 
-|  | Backstage | Nimzo |
-| --- | --- | --- |
-| What it is | An open source framework for building a developer portal | A check on every Terraform and OpenTofu pull request, with your rules and the fix |
-| Question it answers | Where is our software, who owns it, and how do I start something the standard way? | May this change ship, and if not, what is the fix? |
-| How it keeps standards | By construction: a template produces the approved starting point | By checking: every change is evaluated against your rules |
-| What it covers | What is in the catalog and what is created from templates | Every Terraform or OpenTofu pull request, whatever produced it |
-| After creation | Later edits are ordinary pull requests | Later edits get the same check |
-| What you adopt | Your own Backstage app, built, deployed and maintained by your team | A check on pull requests. Nothing to migrate |
-| Where developers meet it | In the portal | On the pull request they already opened |
-| Also gives you | A catalog, ownership, documentation, plugins | None of that |
+
+|                          | Backstage                                                                          | Nimzo                                                                                                                     |
+| ------------------------ | ---------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------- |
+| What it is               | An open source framework for building a developer portal                           | Cloud infrastructure factory with governance. A check on every Terraform and OpenTofu pull request, with your rules and the fix |
+| Question it answers      | Where is our software, who owns it, and how do I start something the standard way? | How to trust the change is safe to ship, and if not, what is the fix?                                                     |
+| How it keeps standards   | By construction: a template produces the approved starting point                   | By checking: every change is evaluated against your rules                                                                 |
+| What it covers           | What is in the catalog and what is created from templates                          | IaC code and every pull request, whatever produced it                                                                     |
+| After creation           | Later edits are ordinary pull requests                                             | Later edits get the same check                                                                                            |
+| What you adopt           | Your own Backstage app, built, deployed and maintained by your team                | A check on pull requests. Nothing to migrate                                                                              |
+| Where developers meet it | In the portal                                                                      | In their IDE, your ticketing system or even Slack/Teams messages.                                                         |
+| What you maintain        | A catalog, ownership, documentation, plugins                                       | None of that, just your rules.                                                                                            |
+
 
 ## Where a template stops
 
@@ -52,12 +55,13 @@ A template applies a rule once, when something is created. That leaves four gaps
 
 ## What Nimzo does instead
 
-[Nimzo](/) does not scaffold anything. It checks what arrives:
+[Nimzo](/) does not scaffold anything. It structures and governs the steps:
 
-- **Every pull request, whoever wrote it.** A change from a developer, from a template or from an agent gets the same check and the same answer. A deterministic policy engine decides, not a model.
+- **Every infrastructure request, whoever wrote it.** A change from a developer, from a template or from an agent gets the same check and the same answer. A deterministic policy engine decides, not a model.
 - **Your rules, in your words.** Write a rule in a sentence, bring your Rego, or let Nimzo draft rules from what your repos already do. You approve each one with an example that passes and one that fails.
 - **The fix, not only the finding.** A change that breaks a rule gets a fix that names the rule, ready to commit. Nimzo checks that fix against the same rules first.
 - **A rollout you control.** Enforcement is Check only, Warn or Block, set per stack. Connecting a repo audits the code you already have, by stack and by policy.
+- **End-to-end workflow:** Safe path from initial request into delivered infrastructure.
 
 There is no portal to adopt. Developers and agents keep working where they already work, and the verdict arrives on the pull request.
 
@@ -67,23 +71,11 @@ Nimzo is not a developer portal, and it does not try to be one:
 
 - No software catalog, no ownership map, no documentation site.
 - No templates or scaffolding to start a new service.
-- Nothing outside Terraform and OpenTofu. Backstage spans every kind of software you register in it.
+- Nothing outside IaC. Backstage spans every kind of software you register in it.
 
 If your problem is that developers cannot find a service's owner, its docs or the standard way to start something, that is a portal problem, and Backstage is built for it.
 
-## Using both
 
-The two stack without overlapping:
-
-1. A developer starts from a Backstage template. Its [GitHub actions](https://backstage.io/docs/features/software-templates/builtin-actions) either create a repository (`publish:github`) or open a pull request (`publish:github:pull-request`).
-2. Nimzo checks a pull request from a template like any other change, and audits a repository's existing code when you connect it.
-3. Later edits, hand-written changes and agent-written changes arrive as pull requests too, and get the same check.
-
-The template says how to start. The rule says what must stay true.
-
-Which one comes first depends on where your queue is. Backstage is something your team builds and runs. If your platform team is a handful of people and the pressing problem is that every infrastructure change waits for one of them to read it, a check on pull requests is the smaller thing to adopt. And if your setup already clears most changes without a person reading them, you may not need Nimzo at all.
-
-Nimzo has a wait list. You can [join it here](/#join).
 
 For the other comparisons, read [Nimzo vs OPA](/blog/nimzo-vs-opa) and [Nimzo vs Checkov](/blog/nimzo-vs-checkov). For the conventions a template usually encodes, see [Terraform best practices](/blog/terraform-best-practices).
 
@@ -91,11 +83,11 @@ For the other comparisons, read [Nimzo vs OPA](/blog/nimzo-vs-opa) and [Nimzo vs
 
 ### Is Nimzo a developer portal like Backstage?
 
-No. Nimzo is infrastructure governance for platform teams: it checks every Terraform or OpenTofu pull request against your rules and hands back the fix. It has no software catalog, no templates and no documentation site. Backstage gives developers a standard way to find and start things. Nimzo checks what gets changed, whoever or whatever changes it.
+No. Nimzo is a cloud infrastructure factory with governance for platform teams: it checks every Terraform or OpenTofu pull request against your rules and hands back the fix. It has no software catalog, no templates and no documentation site. Backstage gives developers a standard way to find and start things. Nimzo makes sure your rules are respected, whoever or whatever  is requesting a change.
 
 ### Does Nimzo replace Backstage?
 
-No. They do different jobs, and you can run both. Backstage is where developers find services, owners, templates and documentation. Nimzo is a check on pull requests that decides whether a Terraform or OpenTofu change may ship. A change that starts from a Backstage template is checked like any other change.
+Yes. Nimzo can replace the need for an IDP entirely, as it is not a static list of templates. You can configure it to listen to infrastructure requests and take them safely to the cloud.
 
 ### Can Nimzo check Terraform created by a Backstage template?
 

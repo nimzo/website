@@ -11,21 +11,20 @@ compare_order: 2
 draft: false
 ---
 
-Nimzo and Open Policy Agent (OPA) are not alternatives, because OPA is the policy engine inside Nimzo. OPA evaluates a rule against a Terraform plan and returns a decision. Nimzo is what a platform team otherwise builds around that engine: rules written in plain English or drafted from your repos, a check on every pull request, a fix when a change fails, and enforcement you turn on stack by stack.
+Nimzo and Open Policy Agent (OPA) are not alternatives, because OPA is the policy engine inside Nimzo. OPA evaluates a rule against a Terraform/OpenTofu plan and returns a decision. Nimzo is what a platform team otherwise builds around that engine: rules written in plain English or drafted from your repos, a check on every pull request, a fix when a change fails, and enforcement you turn on stack by stack.
 
 ## Nimzo vs OPA at a glance
 
-|  | OPA on its own | Nimzo |
-| --- | --- | --- |
-| What it is | An open source, general-purpose policy engine | Governance for Terraform and OpenTofu changes, with OPA as its engine |
-| What decides | OPA, evaluating your Rego | OPA as well: a deterministic engine, never a model |
-| Where rules come from | You write them in Rego | Plain English, your existing Rego, or drafts from what your repos already do |
-| Who can read a rule | People who know Rego | Anyone: a sentence, with an example that passes and one that fails |
-| Where it runs | Wherever you wire it in: CI, a service, an admission controller | As a check on every pull request |
-| When a change fails | A deny message | The verdict, the rule it broke, and a fix ready to commit |
-| Rolling it out | Your own convention, such as `warn` and `deny` rules | Check only, Warn or Block, set per stack |
-| Code you already have | A script you write | An audit when you connect a repo, by stack and by policy |
-| Scope | Anything that produces JSON: Kubernetes, APIs, CI, Terraform | Terraform and OpenTofu changes on GitHub |
+|                       | OPA on its own                                       | Nimzo                                                                                               |
+| --------------------- | ---------------------------------------------------- | --------------------------------------------------------------------------------------------------- |
+| What it is            | An open source, general-purpose policy engine        | Governance for IaC like Terraform and OpenTofu changes, with OPA as its engine                      |
+| What decides          | OPA, evaluating your Rego                            | OPA as well: a deterministic engine, never a model                                                  |
+| Where rules come from | You write them in Rego                               | Plain English, your existing Rego, or drafts from your infrastructure and your repos and PR reviews |
+| Who can read a rule   | People who know Rego                                 | Anyone: a sentence, with an example that passes and one that fails                                  |
+| Where it runs         | Usually in a CI                                      | As a check on every pull request                                                                    |
+| When a change fails   | A deny message                                       | The verdict, the rule it broke, and a fix                                                           |
+| Rolling it out        | Your own convention, such as `warn` and `deny` rules | Check only, Warn or Block, set per stack with auto-deploy when configured.                          |
+| Code you already have | A script you write                                   | An audit when you connect a repo, by stack and by policy.                                           |
 
 Both columns give the same change the same answer every time. The difference is everything before and after the decision.
 

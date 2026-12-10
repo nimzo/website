@@ -6,8 +6,8 @@ export const ITEMS: FaqEntry[] = [
   {
     q: "What is Nimzo?",
     a: [
-      "Nimzo is a cloud infrastructure factory with governance for platform teams that let developers and AI agents build infrastructure without reviewing every change. Write your rules in plain English, import the Rego you already have, or let Nimzo find the rules your repos already follow. Every Terraform or OpenTofu change is checked against them, whoever or whatever wrote it. Compliant changes ship on their own, fixable ones come back fixed with the rule and reason attached, and exceptions go to a manager as a waiver. It runs through your own Git, CI/CD and cloud. Nothing to migrate.",
-      "Not for teams that aren't on infrastructure as code yet, or for security teams looking for a scanner.",
+      "Nimzo is a cloud infrastructure factory with governance for platform teams that let developers and AI agents build infrastructure without reviewing every change. Write your rules in plain English, import the Rego you already have, or let Nimzo find the rules your repos already follow. Every infrastructure change is checked against them, whoever or whatever wrote it. Compliant changes ship on their own, fixable ones come back fixed with the rule and reason attached, and exceptions go to a manager as a waiver. It runs through your own Git, CI/CD and cloud. Nothing to migrate.",
+      "Not for teams that don't want to use infrastructure as code yet, or for security teams looking for a scanner.",
     ],
   },
   {
@@ -25,7 +25,8 @@ export const ITEMS: FaqEntry[] = [
   {
     q: "We already run Checkov, OPA or Azure Policy. What does Nimzo add?",
     a: [
-      "Keep them. Nimzo imports Rego, so existing policies become Nimzo rules without a rewrite. What those tools lack is the part after the check: a scanner reports, and Azure Policy says no at apply time, after the work is done. Nimzo decides whether a change ships before it merges, fixes what failed with the rule and reason attached, and sends exceptions to a manager as a waiver. It also drafts the rules you never codified from your own repos. If your setup already clears most changes without a person reading them, you may not need Nimzo.",
+      "What those tools lack is the part after the check: a scanner reports, and Azure Policy says no at apply time, after the work is done. Nimzo decides whether a change ships before it merges, fixes what failed with the rule and reason attached, and sends exceptions to a manager as a waiver. It also drafts the rules you never codified from your own repos. If your setup already clears most changes without a person reading them, you may not need Nimzo.",
+      "Nimzo can import Rego, and cloud provider policies, so they become Nimzo rules without a rewrite.",
     ],
   },
   {

@@ -67,7 +67,9 @@ under Compare in the nav's Resources menu) with `compare_order` (its place in th
 order (`compare_order` 1, 2, 3).
 
 - Every claim about Nimzo comes from [product.md](product.md) or the home page FAQ. No customers, numbers or prices,
-  and nothing product.md leaves open (waivers, Nimzo running delivery).
+  and nothing product.md leaves open. The product owner's own edits of 10 December 2026 go further (requests from
+  tickets and chat, generated code, automatic deployment); they stay as written and are listed under "Wider scope
+  in the owner's copy" in product.md. Do not add to them.
 - Every claim about the other side is checked against its own documentation and linked, and quotes are exact.
   Code is run before it is published: the Rego in `nimzo-vs-opa` passes `opa test` and `opa check --strict`, and
   the output, custom policy and suppression in `nimzo-vs-checkov` come from Checkov 3.4.14 (name the version when
@@ -76,7 +78,8 @@ order (`compare_order` 1, 2, 3).
   most changes without a person reading them, you may not need Nimzo."
 - An example of a Nimzo verdict or fix is the home page's own example (S3 buckets are not public), and is called
   illustrative.
-- Nimzo imports Rego only. Never say it imports another tool's policies (Checkov's are Python or YAML).
+- Nimzo imports Rego, and the owner's FAQ answer adds cloud provider policies. Never say it imports a scanner's
+  policies (Checkov's are Python or YAML).
 
 ## Share images
 
