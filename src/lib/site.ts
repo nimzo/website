@@ -6,7 +6,7 @@ import type { Metadata } from "next";
  */
 export const SITE_URL = "https://www.nimzo.com";
 export const SITE_NAME = "Nimzo";
-export const SITE_TITLE = "Nimzo · Infrastructure factory with governance for platform teams";
+export const SITE_TITLE = "Nimzo · Infrastructure governance for platform teams";
 export const SITE_DESCRIPTION =
   "Developers and AI agents open the pull request. Nimzo checks each Terraform change against your rules, fixes what breaks them, and clears it to merge.";
 /** "What it is", from product.md. */

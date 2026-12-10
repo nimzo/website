@@ -32,9 +32,8 @@ node it points to.
 
 ## Titles and descriptions
 
-- Home: "Nimzo · Infrastructure factory with governance for platform teams", the market category (footer tagline)
-  and the "What it is" line of product.md. At 65 characters it is the one title over the limit below, by choice;
-  Google may cut its last word.
+- Home: "Nimzo · Infrastructure governance for platform teams": the landing page's market category (the footer
+  tagline and the home share image say it too) and the audience from the "What it is" line of product.md.
 - Titles stay under 60 characters. Articles get " · Nimzo" appended only when the result still fits and the title
   does not already name Nimzo.
 - Descriptions are 140 to 160 characters and say what the page answers, in the voice of [copy.md](copy.md).

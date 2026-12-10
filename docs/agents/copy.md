@@ -55,5 +55,10 @@ new text has no obvious accent, ask which words get it rather than guessing; whe
 - FAQ heading "Questions, answered."; the seven Notion Q&As; no intro line next to the heading.
 - Closing card: "From request to running infrastructure." / "With your rules applied at every step." No founder line.
 - Nav: How it works, Resources (a menu: Blog, then Compare with Nimzo vs Backstage, Nimzo vs OPA and Nimzo vs Checkov,
-  in that order), FAQ. Footer: tagline "Infrastructure factory with governance"; columns Product (How it works, FAQ)
+  in that order), FAQ. Footer: tagline "Infrastructure governance"; columns Product (How it works, FAQ)
   and Resources (Blog); "Built by the team behind Brainboard"; the illustrative-data line.
+- The landing page says "Infrastructure governance": the footer tagline (the same footer is on the blog), the page
+  title and the home share image, as the FAQ's first answer already does. "Infrastructure factory with governance"
+  stays in the "What it is" line of [product.md](product.md), which feeds the organisation description (structured
+  data, `llms.txt`, the manifest), and on the blog (the author line, the comparison articles). Do not bring the two
+  wordings in line without asking.
