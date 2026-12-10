@@ -1,5 +1,4 @@
 import { Frame, Guides, Logo } from "@/components/ui/primitives";
-import { newTab } from "@/lib/links";
 
 const cols = (p: string) => [
   { title: "Product", links: [["How it works", `${p}#how-it-works`], ["FAQ", `${p}#faq`]] },
@@ -8,7 +7,7 @@ const cols = (p: string) => [
 
 /**
  * On the home page the section links glide in place and the columns reveal. Elsewhere (`home={false}`, the blog and
- * the 404) the links go back to the home page's sections, in a new tab: a bare `#faq` would point at the current page.
+ * the 404) the links go back to the home page's sections: a bare `#faq` would point at the current page.
  */
 export function Footer({ home = true }: { home?: boolean }) {
   const reveal = home ? { "data-reveal": "" } : {};
@@ -23,7 +22,7 @@ export function Footer({ home = true }: { home?: boolean }) {
             <p className="text-[15px] text-muted">Cloud infrastructure factory with governance</p>
             <p className="text-[13px] text-subtle">
               Built by the team behind{" "}
-              <a href="https://brainboard.co" {...newTab("https://brainboard.co")} className="underline decoration-line-strong underline-offset-2 hover:text-fg">
+              <a href="https://brainboard.co" target="_blank" rel="noreferrer" className="underline decoration-line-strong underline-offset-2 hover:text-fg">
                 Brainboard
               </a>
             </p>
@@ -38,7 +37,7 @@ export function Footer({ home = true }: { home?: boolean }) {
                   <a
                     key={label}
                     href={href}
-                    {...newTab(href)}
+                    {...(href.startsWith("http") ? { target: "_blank", rel: "noreferrer" } : {})}
                     className="link-u w-fit text-[15px] text-fg"
                   >
                     {label}

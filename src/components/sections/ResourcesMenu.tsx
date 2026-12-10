@@ -3,7 +3,6 @@
 import Link from "next/link";
 import { useEffect, useId, useRef, useState } from "react";
 import { Icon } from "@/components/ui/Icon";
-import { newTab } from "@/lib/links";
 
 export type MenuLink = { href: string; label: string };
 
@@ -16,7 +15,7 @@ const ROW =
  * "Resources" in the nav: a panel with the blog and, under Compare, the comparison guides (articles with a `compare`
  * label in their frontmatter). A mouse opens it by hovering; a tap, a click, Enter or Space on the button toggles it.
  * Escape, a click outside, or moving or tabbing away closes it. The links are always in the page, hidden while closed.
- * They open in a new tab, like every link that leaves the page, so there is nothing to prefetch.
+ * They do not prefetch: they are hidden most of the time, and prefetching on open parsed whole articles mid-animation.
  */
 export function ResourcesMenu({ compare }: { compare: MenuLink[] }) {
   const [open, setOpen] = useState(false);
@@ -101,7 +100,7 @@ export function ResourcesMenu({ compare }: { compare: MenuLink[] }) {
           data-theme="paper"
           className="rounded-2xl border border-line bg-card p-2 shadow-[0_24px_48px_-12px_rgb(41_26_13/0.18),0_4px_12px_rgb(41_26_13/0.06)]"
         >
-          <Link href={BLOG.href} {...newTab(BLOG.href)} prefetch={false} onClick={() => setOpen(false)} className={ROW}>
+          <Link href={BLOG.href} prefetch={false} onClick={() => setOpen(false)} className={ROW}>
             <Icon name="article" size={18} className="shrink-0 text-accent" />
             {BLOG.label}
           </Link>
@@ -112,7 +111,7 @@ export function ResourcesMenu({ compare }: { compare: MenuLink[] }) {
               <ul>
                 {compare.map((c) => (
                   <li key={c.href}>
-                    <Link href={c.href} {...newTab(c.href)} prefetch={false} onClick={() => setOpen(false)} className={ROW}>
+                    <Link href={c.href} prefetch={false} onClick={() => setOpen(false)} className={ROW}>
                       <Icon name="gitDiff" size={18} className="shrink-0 text-accent" />
                       {c.label}
                     </Link>

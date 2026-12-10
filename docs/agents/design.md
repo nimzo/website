@@ -40,8 +40,8 @@ when a change is visual, check the Figma frame; if code and Figma disagree, ask 
 - `PrimaryButton` (orange pill with an arrow well; `onDark` gives a white label and a black well with a white arrow,
   used in the nav and the hero), `Eyebrow`, `Frame`, `Guides`, `Logo` in `src/components/ui/primitives.tsx`.
 - `Nav` and `Footer` take `home={false}` on every other page (the blog and the 404, through `BlogShell`): their
-  section links become `/#how-it-works`, `/#faq` and `/#join`, back to the home page in a new tab, and the footer
-  drops its reveal. A bare `#faq` there would point at the current page (an article has its own `#faq`).
+  section links become `/#how-it-works`, `/#faq` and `/#join`, back to the home page, and the footer drops its
+  reveal. A bare `#faq` there would point at the current page (an article has its own `#faq`).
 - The nav's Resources menu (`ResourcesMenu`): a 340px paper card below the pill (`rounded-2xl`, hairline border,
   soft shadow), rows of an orange Phosphor Light icon and a label. Blog first, then a hairline, the "Compare" mono
   label and the "Nimzo vs …" articles (`git-diff` icon). It exists from 768px, where the nav links show.
@@ -50,16 +50,18 @@ when a change is visual, check the Figma frame; if code and Figma disagree, ask 
 
 ## Links
 
-Every link that leaves the page opens in a new tab, on every page, so the page the reader is on stays open: the nav
-and its Resources menu, the footer, the buttons, the article cards, the "↩ Blog" breadcrumb, and the links inside
-articles (to other articles and to other sites). A link to a section of the page it is on scrolls there in place:
-the nav, hero and footer links on the home page (`#how-it-works`, `#faq`, `#join`, `#top`) and "In this article".
+A link opens in the same tab: the nav and its Resources menu, the footer, the buttons, the article cards, the
+"↩ Blog" breadcrumb. Two exceptions:
 
-- Put `newTab(href)` from `src/lib/links.ts` on every `<a>` and `<Link>`: `<a href={href} {...newTab(href)}>`. It
-  adds nothing to a `#section` link. `PrimaryButton` does it itself.
-- Links in article markdown get it when the article is rendered (`newTabLinks`); nothing is written in the markdown.
-- A `<Link>` that opens a new tab takes `prefetch={false}`: a new tab cannot use a prefetched page.
-- Links to other sites also send no referrer (`rel="noopener noreferrer"`); links within the site keep it.
+- **Inside a blog article** (its text and its FAQ answers) every link that leaves the page opens in a new tab, so
+  the reader keeps the article open: links to other articles, to the home page and to other sites. A `#section`
+  link scrolls in place. `renderMarkdown` in `src/lib/posts.ts` adds this when the article is rendered
+  (`newTabLinks`); nothing is written in the markdown.
+- **A link to another site** opens in a new tab wherever it is: "Brainboard" in the footer, the closing card's
+  button (`PrimaryButton external`) and the share links.
+
+New tabs for every link were tried on 10 December 2026 and taken back the same day. Do not widen this without
+asking.
 
 ## Responsive
 

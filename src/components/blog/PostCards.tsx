@@ -1,10 +1,9 @@
 import Link from "next/link";
-import { newTab } from "@/lib/links";
 import { formatDate, type Post } from "@/lib/posts";
 
 /**
  * Article cards (3, 2 or 1 columns, with space between them): date, title, author. Used by the blog index and by
- * "Read next" under every article. A card opens its article in a new tab, so there is nothing to prefetch.
+ * "Read next" under every article.
  */
 export function PostCards({ posts, heading: H = "h3", className = "" }: { posts: Post[]; heading?: "h2" | "h3"; className?: string }) {
   return (
@@ -13,8 +12,6 @@ export function PostCards({ posts, heading: H = "h3", className = "" }: { posts:
         <li key={p.slug}>
           <Link
             href={`/blog/${p.slug}`}
-            {...newTab(`/blog/${p.slug}`)}
-            prefetch={false}
             className="group flex h-full flex-col gap-3 border border-line bg-bg p-6 transition-colors duration-300 hover:border-line-strong hover:bg-card"
           >
             <time dateTime={p.date.toISOString().slice(0, 10)} className="mono-label text-[10px] tracking-[0.08em] text-subtle">

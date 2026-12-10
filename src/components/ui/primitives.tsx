@@ -1,20 +1,19 @@
 import type { ReactNode } from "react";
-import { newTab } from "@/lib/links";
 import { Icon } from "./Icon";
 
-type BtnProps = { href: string; children: ReactNode; size?: "sm" | "md" | "lg"; className?: string };
+type BtnProps = { href: string; children: ReactNode; size?: "sm" | "md" | "lg"; className?: string; external?: boolean };
 /** `onDark`: white label and a black arrow well with a white arrow (the nav and the hero). */
 type PrimaryProps = BtnProps & { onDark?: boolean };
 
 const WELL = { sm: "size-7", md: "size-9", lg: "size-10" } as const;
 const PAD = { sm: "h-10 pl-5 pr-1.5 text-[14px]", md: "h-12 pl-5 pr-1.5 text-[15px]", lg: "h-[52px] pl-5 pr-1.5 text-[15px]" } as const;
 
-/** Primary pill with the arrow in its own well (button-in-button). Opens in a new tab unless it scrolls the page. */
-export function PrimaryButton({ href, children, size = "md", className = "", onDark }: PrimaryProps) {
+/** Primary pill with the arrow in its own well (button-in-button). */
+export function PrimaryButton({ href, children, size = "md", className = "", external, onDark }: PrimaryProps) {
   return (
     <a
       href={href}
-      {...newTab(href)}
+      {...(external ? { target: "_blank", rel: "noreferrer" } : {})}
       className={`btn group inline-flex items-center gap-3 rounded-full bg-accent font-medium ${onDark ? "text-white" : "text-accent-on"} hover:shadow-[0_10px_30px_-10px_rgb(230_116_69/0.7)] ${PAD[size]} ${className}`}
     >
       <span>{children}</span>

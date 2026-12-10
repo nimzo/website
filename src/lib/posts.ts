@@ -3,7 +3,6 @@ import path from "node:path";
 import matter from "gray-matter";
 import { Marked } from "marked";
 import { codeToHtml } from "shiki";
-import { newTabLinks } from "./links";
 
 const DIR = path.join(process.cwd(), "content/blog");
 
@@ -120,7 +119,18 @@ function addHeadingIds(html: string) {
   });
 }
 
-/** Markdown to HTML. The content is written in this repo, so it is trusted. Its links open in a new tab (links.ts). */
+/**
+ * Links inside an article open in a new tab, so the reader keeps the article open: links to other articles, to the
+ * rest of the site and to other sites (those also send no referrer). A link to a section of the same article
+ * (`#faq`) scrolls there in place. Only articles do this: elsewhere a link opens in the same tab, unless it goes to
+ * another site.
+ */
+const newTabLinks = (html: string) =>
+  html.replace(/<a href="([^"]*)"/g, (a, href: string) =>
+    href.startsWith("#") ? a : `${a} target="_blank" rel="${/^https?:\/\//.test(href) ? "noopener noreferrer" : "noopener"}"`,
+  );
+
+/** Markdown to HTML. The content is written in this repo, so it is trusted. */
 export async function renderMarkdown(src: string): Promise<string> {
   "use cache"; // highlighting is async work; cache it so the page prerenders
   return newTabLinks(addHeadingIds(await md.parse(src)));

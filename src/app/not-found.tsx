@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { BlogShell } from "@/components/blog/BlogShell";
 import { Eyebrow, PrimaryButton } from "@/components/ui/primitives";
-import { newTab } from "@/lib/links";
 
 export const metadata: Metadata = { title: "Page not found", robots: { index: false, follow: true } };
 
@@ -17,7 +16,7 @@ export default function NotFound() {
         </h1>
         <p className="mt-6 text-pretty text-[17px] leading-relaxed text-muted">
           It may have moved. Every article is on the{" "}
-          <Link href="/blog" {...newTab("/blog")} prefetch={false} className="text-fg underline decoration-line-strong underline-offset-4 hover:decoration-fg">
+          <Link href="/blog" className="text-fg underline decoration-line-strong underline-offset-4 hover:decoration-fg">
             blog
           </Link>
           .
