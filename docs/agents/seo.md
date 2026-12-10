@@ -51,6 +51,8 @@ under Compare in the nav's Resources menu) with `compare_order` (its place in th
   (the landing page's), and in FAQPage data.
   Each answer starts with a sentence that answers on its own and stands alone in roughly 40 to 80 words.
 - Link to other articles with relative URLs (`/blog/slug`), never `https://nimzo.com/...` (that redirects).
+- Write plain markdown links. They open in a new tab on their own when the article is rendered (see "Links" in
+  [design.md](design.md)); a `#section` link to the same article scrolls in place.
 - `h2` and `h3` headings get ids from their text, so `/blog/slug#section` links work; renaming a heading changes
   its id.
 - Fenced code is highlighted for `hcl`, `json`, `rego`, `shell`, `yaml` and `diff`; any other language renders as

@@ -70,7 +70,8 @@ src/components/
   illos/            isometric drawings: Illo (static), LaneAnimated (hero), BentoIllo (bento), generated data files
   ui/               primitives (Frame, Guides, Eyebrow, PrimaryButton, Logo), Icon
 src/lib/            gsap.ts (plugins, named eases and durations), lenis.ts (shared Lenis instance), site.ts (site facts,
-                    page metadata, JSON-LD), posts.ts (blog articles), og.tsx (share images), llms.ts
+                    page metadata, JSON-LD), posts.ts (blog articles), links.ts (links open in a new tab), og.tsx (share
+                    images), llms.ts
 content/blog/       the blog articles, one markdown file each (see docs/agents/seo.md)
 assets/fonts/       TTF copies of the site fonts for the share images
 scripts/            illustration generators, check-layout.mjs

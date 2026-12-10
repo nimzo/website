@@ -30,7 +30,7 @@ export function Closing() {
                 With your rules applied at every step.
               </p>
               <div data-reveal>
-                <PrimaryButton href="https://nimzo.com" size="lg" external>
+                <PrimaryButton href="https://nimzo.com" size="lg">
                   Join the wait list
                 </PrimaryButton>
               </div>

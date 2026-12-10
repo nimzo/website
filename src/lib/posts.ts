@@ -3,6 +3,7 @@ import path from "node:path";
 import matter from "gray-matter";
 import { Marked } from "marked";
 import { codeToHtml } from "shiki";
+import { newTabLinks } from "./links";
 
 const DIR = path.join(process.cwd(), "content/blog");
 
@@ -119,10 +120,10 @@ function addHeadingIds(html: string) {
   });
 }
 
-/** Markdown to HTML. The content is written in this repo, so it is trusted. */
+/** Markdown to HTML. The content is written in this repo, so it is trusted. Its links open in a new tab (links.ts). */
 export async function renderMarkdown(src: string): Promise<string> {
   "use cache"; // highlighting is async work; cache it so the page prerenders
-  return addHeadingIds(await md.parse(src));
+  return newTabLinks(addHeadingIds(await md.parse(src)));
 }
 
 export type FaqItem = { q: string; a: string };

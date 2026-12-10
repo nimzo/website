@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { PrimaryButton } from "@/components/ui/primitives";
+import { newTab } from "@/lib/links";
 
 /** The card in the article's right rail. Words are the closing card's (copy review, section 8). */
 export function ArticleCta() {
@@ -11,7 +12,7 @@ export function ArticleCta() {
         <PrimaryButton href="/#join" size="sm" className="w-full justify-between">
           Join the wait list
         </PrimaryButton>
-        <Link href="/#how-it-works" className="link-u inline-flex items-center gap-1.5 py-1 text-[14px] text-fg">
+        <Link href="/#how-it-works" {...newTab("/#how-it-works")} prefetch={false} className="link-u inline-flex items-center gap-1.5 py-1 text-[14px] text-fg">
           <span aria-hidden>›</span>How it works
         </Link>
       </div>

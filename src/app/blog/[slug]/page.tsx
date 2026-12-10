@@ -9,6 +9,7 @@ import { ReadNext } from "@/components/blog/ReadNext";
 import { ShareLinks } from "@/components/blog/ShareLinks";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { FaqList } from "@/components/ui/FaqList";
+import { newTab } from "@/lib/links";
 import {
   getPost,
   getPosts,
@@ -65,7 +66,7 @@ export default async function Post({ params }: PageProps<"/blog/[slug]">) {
       {/* grid-cols-1 (minmax(0,1fr)) so long code lines scroll inside their block instead of widening the column */}
       <article className="grid grid-cols-1 xl:grid-cols-[minmax(220px,1fr)_minmax(0,680px)_minmax(220px,1fr)] xl:gap-x-8">
         <header className="mx-auto w-full max-w-[680px] xl:col-start-2 xl:row-start-1">
-          <Link href="/blog" className="inline-flex items-center gap-1.5 text-[14px] text-subtle transition-colors duration-300 hover:text-fg">
+          <Link href="/blog" {...newTab("/blog")} prefetch={false} className="inline-flex items-center gap-1.5 text-[14px] text-subtle transition-colors duration-300 hover:text-fg">
             <span aria-hidden>↩</span>Blog
           </Link>
           <h1 className="display mt-10 text-balance text-[38px] leading-[1.06] sm:text-[52px] xl:text-[56px]">{post.title}</h1>
