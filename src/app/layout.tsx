@@ -28,9 +28,10 @@ export const viewport: Viewport = { themeColor: "#ffffff" };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" data-theme="paper" className={`${geist.variable} ${geistMono.variable} ${instrument.variable}`}>
+    <html lang="en" data-theme="paper" className={`${geist.variable} ${geistMono.variable} ${instrument.variable}`} suppressHydrationWarning>
       <head>
-        {/* mark JS early so animated elements start hidden instead of flashing */}
+        {/* mark JS early so animated elements start hidden instead of flashing. The class is added before React loads,
+            so <html> never matches what React expects: suppressHydrationWarning keeps that out of the dev console. */}
         <script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('js')" }} />
         {/* Plausible, then Vercel Web Analytics (turn it on in the Vercel project's Analytics tab) */}
         <script async src="https://plausible.io/js/pa-LwzhulafeRA7fkzq0HJ6e.js" />
