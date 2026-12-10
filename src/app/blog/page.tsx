@@ -17,7 +17,7 @@ export default function BlogIndex() {
           Practical guides on infrastructure <em>factory.</em>
         </h1>
         <p className="mt-6 max-w-2xl text-pretty text-[17px] leading-relaxed text-muted">
-          IaC, policy as code and running infrastructure safely, whoever or whatever writes the change.
+          IaC, policy as code and running infrastructure safely.
         </p>
       </header>
       <PostCards posts={posts} heading="h2" className="mt-16" />
