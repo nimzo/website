@@ -32,7 +32,7 @@ const STATIONS: Station[] = [
   {
     key: "intention",
     label: "Intention",
-    title: "It starts with a pull request.",
+    title: "It starts with a request.",
     body: "A developer or an agent requests infrastructure. A Terraform or OpenTofu stack is created, as usual. Nothing new to learn.",
     illo: "change",
     illoW: 143,

@@ -5,7 +5,7 @@ import { DUR, EASE, gsap, useGSAP } from "@/lib/gsap";
 import { MOCK_W as W, bindStation, fitCanvas } from "./fit";
 
 /*
- * Station 01, "It starts with a pull request": the app's thread activity for PR #1287, built from the Figma frame
+ * Station 01, "It starts with a request": the app's thread activity for PR #1287, built from the Figma frame
  * (C2, node 115:5981) instead of a flat screenshot, so it can play out:
  *   1. a toast arrives: "Claude Code opened pull request #1287 on korva/infra"
  *   2. the toast glides into place as the first line of the thread, shedding its toast chrome, while the pane opens
