@@ -32,6 +32,8 @@ there, it is not doing its job.
 - **Page-level scroll motion:** `src/components/motion/Choreography.tsx`. Sections only carry `data-*` hooks
   (`data-reveal`, `data-split`, `data-words-scrub`, `data-sheet`, `data-deck`, …). Read the file before adding
   anything; most behaviours already have a hook.
+- **The blog has no choreography.** The one scroll motion it shares with the home page is the nav hiding in
+  articles (`src/components/motion/NavHide.tsx`, see "Nav" below).
 - **Self-contained animations** (mock-ups, drawings) live in their own component with `useGSAP` and clean up after
   themselves.
 
@@ -69,7 +71,13 @@ there, it is not doing its job.
   and the access card from the bottom, and both stay.
 - **FAQ:** accordion height animates with `swap`; opening is longer and softer than closing.
 - **Closing card:** rises into place while its orange light comes up from below.
-- **Nav:** hides while scrolling down, returns on the way up.
+- **Nav:** hides while scrolling down, returns on the way up, on the home page and in blog articles (it stays on
+  the blog index and the 404 page). It stays for the first 320px of the page, leaves in `DUR.leave` with
+  `EASE.leave` and returns in `DUR.short` with `EASE.enter`. It travels 230% of its height, so its shadow leaves the
+  screen with it. Tabbing into a hidden nav brings it back. One function does it everywhere, `hideNavOnScroll` in
+  `src/components/motion/NavHide.tsx`: Choreography calls it on the home page, the `NavHide` component in articles
+  (`<BlogShell navHides>`). It follows the page's own scroll events and reads the page's range each time (see the
+  pitfall below).
 - **Resources menu:** the panel fades in and rises 6px (0.3s, `--ease-out-soft`) and leaves in 0.2s
   (`--ease-in-soft`, the CSS twin of `EASE.leave`); the caret turns over. A mouse opens it after 60ms of hover and
   it closes 160ms after the mouse leaves, so crossing to the panel never drops it. Scrolling closes it.
@@ -93,13 +101,24 @@ there, it is not doing its job.
   lands screens short of anything below the deck. `SmoothScroll` lands on the section again each time the page
   height changes, until the reader scrolls (not on reload or back/forward, which restore the reader's place).
 - Loops must stop when off screen (`onToggle`) and reset cleanly when replayed.
+- A ScrollTrigger with `end: "max"` measures the end of the page once, and does nothing beyond that point, so it
+  goes wrong wherever the page is longer than the measure. The first FAQ answer opens after the page loads and adds
+  about 150px. The nav used such a trigger: at the end of the home page it stayed hidden for the first 230px or
+  more of a scroll up, and in an article reached with the Back button it stayed hidden half-way down the page.
+  Anything that must follow the scroll everywhere reads the range when it needs it (`hideNavOnScroll` does), or
+  refreshes after the page has changed height.
 
 ## Reduced motion
 
 With `prefers-reduced-motion: reduce`: no smooth scroll, no scrub, no pin, every element visible, the lane drawn in
-full, drawings and mock-ups show their final still frame, and the wait list form and its dimming appear at once.
-The markup of every animated component is its final frame, and the script hides and plays it; keep it that way so
-no-JS and reduced motion both show everything.
+full, drawings and mock-ups show their final still frame, the nav stays in place, and the wait list form and its
+dimming appear at once. The markup of every animated component is its final frame, and the script hides and plays
+it; keep it that way so no-JS and reduced motion both show everything.
+
+Known gap, not fixed yet: on the home page at 1280px and wider, reduced motion is not respected. The stage still
+pins and the nav still hides, because the motion branch in Choreography is a `gsap.matchMedia()` with two conditions
+(`motion` and `wide`) and such a branch runs when either one matches; it never checks `motion`. Below 1280px, and in
+blog articles at every width, reduced motion behaves as described above.
 
 ## How to check motion
 

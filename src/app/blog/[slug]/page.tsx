@@ -61,7 +61,7 @@ export default async function Post({ params }: PageProps<"/blog/[slug]">) {
   const related = relatedPosts(post);
 
   return (
-    <BlogShell after={related.length > 0 && <ReadNext posts={related} />}>
+    <BlogShell navHides after={related.length > 0 && <ReadNext posts={related} />}>
       {/* grid-cols-1 (minmax(0,1fr)) so long code lines scroll inside their block instead of widening the column */}
       <article className="grid grid-cols-1 xl:grid-cols-[minmax(220px,1fr)_minmax(0,680px)_minmax(220px,1fr)] xl:gap-x-8">
         <header className="mx-auto w-full max-w-[680px] xl:col-start-2 xl:row-start-1">

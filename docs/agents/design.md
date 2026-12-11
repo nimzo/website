@@ -47,6 +47,8 @@ when a change is visual, check the Figma frame; if code and Figma disagree, ask 
 - `Nav` and `Footer` take `home={false}` on every other page (the blog and the 404, through `BlogShell`): their
   section links become `/#how-it-works` and `/#faq`, back to the home page, and the footer drops its
   reveal and the "Example data on this page is illustrative." note (those pages show no example data). A bare `#faq` there would point at the current page (an article has its own `#faq`).
+- The nav hides while the page scrolls down on the home page and in blog articles (`<BlogShell navHides>`, which
+  gives `Nav` its `hides` prop); on the blog index and the 404 page it stays. See [motion.md](motion.md).
 - The nav's Resources menu (`ResourcesMenu`): a 340px paper card below the pill (`rounded-2xl`, hairline border,
   soft shadow), rows of an orange Phosphor Light icon and a label. Blog first, then a hairline, the "Compare" mono
   label and the "Nimzo vs …" articles (`git-diff` icon). It exists from 768px, where the nav links show.
@@ -101,6 +103,8 @@ reflow; their card must keep that aspect or crop them deliberately.
 
 - **Header:** "↩ Blog" breadcrumb, the title (`display`), then a byline (avatar, author, date, reading time); no
   description under the title (it stays in the meta tags, structured data and feeds). Centred over the reading column.
+- **Floating nav:** slides away while the reader scrolls down and returns on the way up, as on the home page. The
+  two rails keep their place (112px from the top) whether the nav is there or not, so nothing beside the text moves.
 - **From 1280px (`xl`), three columns:** a 680px reading column between two sticky rails (`minmax(220px, 1fr)`,
   at most 240px). Left: "In this article", the h2 sections with the one being read marked by an orange left border
   (`ArticleToc`). Right: the call-to-action card (`ArticleCta`, the closing card's words) and the share links (X,

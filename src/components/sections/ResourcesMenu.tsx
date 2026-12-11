@@ -41,7 +41,8 @@ export function ResourcesMenu({ compare }: { compare: MenuLink[] }) {
       close();
       button.current?.focus();
     };
-    // Scrolling closes it: on the home page the nav slides away while scrolling down and would leave the card behind.
+    // Scrolling closes it: on the home page and in articles the nav slides away while scrolling down and would
+    // leave the card behind.
     // (Not on the tail of a smooth scroll that was already running when it opened, only past a short distance.)
     const y = window.scrollY;
     const scrolled = () => Math.abs(window.scrollY - y) > 80 && close();

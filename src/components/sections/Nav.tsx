@@ -5,12 +5,15 @@ import { ResourcesMenu } from "./ResourcesMenu";
 
 const LINK = "link-u text-[14px] text-[#e5e3e1] transition-colors duration-300 hover:text-white";
 
-/** Floating pill, detached from the top. Hides while scrolling down, comes back on the way up (see Choreography). */
-export function Nav({ home = true }: { home?: boolean }) {
+/**
+ * Floating pill, detached from the top. With `hides` it slides away while the page scrolls down and comes back on
+ * the way up: the home page (set up by Choreography) and blog articles (by NavHide). `data-nav` is their hook.
+ */
+export function Nav({ home = true, hides = home }: { home?: boolean; hides?: boolean }) {
   const p = home ? "" : "/";
   const compare = comparePosts().map((post) => ({ href: `/blog/${post.slug}`, label: post.compare }));
   return (
-    <header {...(home ? { "data-nav": "" } : {})} className="pointer-events-none fixed inset-x-0 top-4 z-50 flex justify-center px-4 sm:top-6">
+    <header {...(hides ? { "data-nav": "" } : {})} className="pointer-events-none fixed inset-x-0 top-4 z-50 flex justify-center px-4 sm:top-6">
       <nav
         {...(home ? { "data-intro": "nav" } : {})}
         aria-label="Main"

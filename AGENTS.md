@@ -67,7 +67,8 @@ src/components/
   sections/         one file per page section, in page order: Nav, Hero, WorksWith, Statement, FastLane, Bento,
                     Faq, Closing, Footer; LaneRail is the page-long orange line; ResourcesMenu is the nav's
                     Resources panel
-  motion/           Choreography (all page-level scroll motion), SmoothScroll (Lenis)
+  motion/           Choreography (all page-level scroll motion), SmoothScroll (Lenis), NavHide (the nav hiding on
+                    scroll, shared by the home page and blog articles)
   mocks/            animated product mock-ups for the five "How it works" stations, plus fit.ts (scaling, playback)
   illos/            isometric drawings: Illo (static), LaneAnimated (hero), BentoIllo (bento), generated data files
   ui/               primitives (Frame, Guides, Eyebrow, PrimaryButton, Logo), Icon

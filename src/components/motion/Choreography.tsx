@@ -1,6 +1,7 @@
 "use client";
 
 import { DUR, EASE, STAGGER, ScrollTrigger, SplitText, gsap, useGSAP } from "@/lib/gsap";
+import { hideNavOnScroll } from "./NavHide";
 
 const $ = <T extends Element = HTMLElement>(s: string, root: ParentNode = document) => root.querySelector<T>(s);
 const $$ = <T extends Element = HTMLElement>(s: string, root: ParentNode = document) => Array.from(root.querySelectorAll<T>(s));
@@ -265,25 +266,13 @@ export function Choreography() {
           });
         }
 
-        /* ---------- nav: out of the way going down, back on the way up ---------- */
-        const nav = $("[data-nav]");
-        let hidden = false;
-        ScrollTrigger.create({
-          start: 0,
-          end: "max",
-          onUpdate: (self) => {
-            const hide = self.direction === 1 && self.scroll() > 320;
-            if (hide === hidden) return;
-            hidden = hide;
-            gsap.to(nav, hide
-              ? { yPercent: -160, duration: DUR.leave, ease: EASE.leave, overwrite: true }
-              : { yPercent: 0, duration: DUR.short, ease: EASE.enter, overwrite: true });
-          },
-        });
+        /* ---------- nav: out of the way going down, back on the way up (blog articles do the same) ---------- */
+        const stopNav = hideNavOnScroll($("[data-nav]"));
 
         return () => {
           ScrollTrigger.removeEventListener("refreshInit", placeLane);
           unfitDeck();
+          stopNav();
         };
       });
     });
