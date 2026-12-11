@@ -5,7 +5,7 @@ import { flushSync } from "react-dom";
 import { Icon } from "@/components/ui/Icon";
 import { PrimaryButton } from "@/components/ui/primitives";
 import { getLenis } from "@/lib/lenis";
-import { BUTTONS, CLOUDS, DEVELOPERS, IAC, INDUSTRIES, ROLES, checkAnswers, type FieldErrors, type JoinFrom, type JoinRequest } from "@/lib/waitlist";
+import { BUTTONS, CLOUDS, DEVELOPERS, HEARD, IAC, INDUSTRIES, ROLES, checkAnswers, type FieldErrors, type JoinFrom, type JoinRequest } from "@/lib/waitlist";
 import { visitDetails } from "./visit";
 
 const FAILED = "We could not save your details. Please try again.";
@@ -147,9 +147,9 @@ export function WaitlistDialog() {
     const error = errors[name as keyof FieldErrors];
     return { id: `${id}-${name}`, name, className: "field", "aria-invalid": error ? true : undefined, "aria-describedby": error ? `${id}-${name}-error` : undefined };
   };
-  const select = (name: string, options: readonly string[], required = false) => (
+  const select = (name: string, options: readonly string[]) => (
     <span className="relative">
-      <select {...field(name)} defaultValue="" required={required}>
+      <select {...field(name)} defaultValue="" required>
         <option value="">Choose</option>
         {options.map((o) => (
           <option key={o}>{o}</option>
@@ -215,31 +215,23 @@ export function WaitlistDialog() {
                   <Field id={`${id}-email`} label="Work email" error={errors.email}>
                     <input {...field("email")} type="email" inputMode="email" autoComplete="email" autoCapitalize="none" spellCheck={false} required />
                   </Field>
-                  <Field id={`${id}-company`} label="Company" error={errors.company}>
-                    <input {...field("company")} type="text" autoComplete="organization" required />
-                  </Field>
                   <Field id={`${id}-role`} label="Role" error={errors.role}>
-                    {select("role", ROLES, true)}
+                    {select("role", ROLES)}
                   </Field>
-                </div>
-
-                <div className="flex items-center gap-3">
-                  <span className="mono-label text-subtle">Optional</span>
-                  <span className="h-px flex-1 bg-line" />
-                </div>
-
-                <div className="grid gap-4 sm:grid-cols-2">
-                  <Field id={`${id}-industry`} label="Industry">
-                    {select("industry", INDUSTRIES)}
-                  </Field>
-                  <Field id={`${id}-developers`} label="Developers in the company">
+                  <Field id={`${id}-developers`} label="# of developers in your company" error={errors.developers}>
                     {select("developers", DEVELOPERS)}
                   </Field>
-                  <Field id={`${id}-iac`} label="Infrastructure as code">
+                  <Field id={`${id}-industry`} label="Industry" error={errors.industry}>
+                    {select("industry", INDUSTRIES)}
+                  </Field>
+                  <Field id={`${id}-iac`} label="IaC" error={errors.iac}>
                     {select("iac", IAC)}
                   </Field>
-                  <Field id={`${id}-cloud`} label="Cloud">
+                  <Field id={`${id}-cloud`} label="Cloud" error={errors.cloud}>
                     {select("cloud", CLOUDS)}
+                  </Field>
+                  <Field id={`${id}-heard`} label="How you heard about Nimzo" error={errors.heard}>
+                    {select("heard", HEARD)}
                   </Field>
                 </div>
 

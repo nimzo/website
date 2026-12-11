@@ -12,6 +12,8 @@ export const ROLES = [
   "Other",
 ] as const;
 
+export const DEVELOPERS = ["Fewer than 50", "50 to 199", "200 to 499", "500 or more"] as const;
+
 export const INDUSTRIES = [
   "Software and SaaS",
   "Financial services",
@@ -25,29 +27,40 @@ export const INDUSTRIES = [
   "Other",
 ] as const;
 
-export const DEVELOPERS = ["Fewer than 50", "50 to 199", "200 to 499", "500 or more"] as const;
-
 export const IAC = ["Terraform", "OpenTofu", "Terraform and OpenTofu", "Another tool", "None yet"] as const;
 
 export const CLOUDS = ["AWS", "Azure", "Google Cloud", "More than one", "Another cloud"] as const;
+
+export const HEARD = [
+  "Search engine",
+  "AI assistant",
+  "LinkedIn",
+  "Another social network",
+  "Article or newsletter",
+  "Conference or meetup",
+  "Colleague or friend",
+  "Brainboard",
+  "The Nimzo team",
+  "Other",
+] as const;
 
 /** The "Join the wait list" buttons, by where they sit. The one that opened the form is saved with the sign-up. */
 export const BUTTONS = { nav: "Nav", hero: "Hero", closing: "Closing card", article: "Article" } as const;
 export type JoinFrom = keyof typeof BUTTONS;
 
-/** What the visitor typed. The first four are required. */
+/** The form's eight questions, in its order. Every one is required. */
 export type Answers = {
   name: string;
   email: string;
-  company: string;
   role: (typeof ROLES)[number];
-  industry?: (typeof INDUSTRIES)[number];
-  developers?: (typeof DEVELOPERS)[number];
-  iac?: (typeof IAC)[number];
-  cloud?: (typeof CLOUDS)[number];
+  developers: (typeof DEVELOPERS)[number];
+  industry: (typeof INDUSTRIES)[number];
+  iac: (typeof IAC)[number];
+  cloud: (typeof CLOUDS)[number];
+  heard: (typeof HEARD)[number];
 };
 
-export type FieldErrors = Partial<Record<"name" | "email" | "company" | "role", string>>;
+export type FieldErrors = Partial<Record<keyof Answers, string>>;
 
 /**
  * What the browser adds when the form is sent (src/components/waitlist/visit.ts collects it). Nothing here is stored
@@ -83,27 +96,24 @@ const choice = <T extends string>(v: unknown, from: readonly T[]) => from.find((
 export function checkAnswers(raw: Record<string, unknown>): { ok: true; answers: Answers } | { ok: false; errors: FieldErrors } {
   const name = line(raw.name, 100);
   const email = line(raw.email, 200).toLowerCase(); // 200 characters is the longest address a Notion email column takes
-  const company = line(raw.company, 100);
   const role = choice(raw.role, ROLES);
+  const developers = choice(raw.developers, DEVELOPERS);
+  const industry = choice(raw.industry, INDUSTRIES);
+  const iac = choice(raw.iac, IAC);
+  const cloud = choice(raw.cloud, CLOUDS);
+  const heard = choice(raw.heard, HEARD);
 
+  // In the form's order: the first field listed here is the one the form moves the focus to.
   const errors: FieldErrors = {};
   if (name.length < 2) errors.name = "Enter your name.";
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) errors.email = "Enter an email address, like ada@example.com.";
-  if (!company) errors.company = "Enter your company.";
   if (!role) errors.role = "Choose your role.";
-  if (!role || Object.keys(errors).length) return { ok: false, errors };
+  if (!developers) errors.developers = "Choose the number of developers.";
+  if (!industry) errors.industry = "Choose your industry.";
+  if (!iac) errors.iac = "Choose your IaC tool.";
+  if (!cloud) errors.cloud = "Choose your cloud.";
+  if (!heard) errors.heard = "Choose how you heard about Nimzo.";
+  if (Object.keys(errors).length || !role || !developers || !industry || !iac || !cloud || !heard) return { ok: false, errors };
 
-  return {
-    ok: true,
-    answers: {
-      name,
-      email,
-      company,
-      role,
-      industry: choice(raw.industry, INDUSTRIES),
-      developers: choice(raw.developers, DEVELOPERS),
-      iac: choice(raw.iac, IAC),
-      cloud: choice(raw.cloud, CLOUDS),
-    },
-  };
+  return { ok: true, answers: { name, email, role, developers, industry, iac, cloud, heard } };
 }

@@ -75,6 +75,10 @@ new text has no obvious accent, ask which words get it rather than guessing; whe
   write when we open access."; confirmation "You're on the list." with the accent on "the list.", then "We'll write
   to (their email) when we open access." Both accents are a guess. It promises no date and no place: see "The wait
   list" in [product.md](product.md).
+- Wait list form, the labels: the product owner dictated them on 11 December 2026, in this order and all required:
+  "Name", "Work email", "Role", "# of developers in your company", "Industry", "IaC", "Cloud", "How you heard about
+  Nimzo". They are the owner's words: do not spell out "#" or "IaC", or reorder the questions, without asking. The
+  messages under an empty field follow the labels ("Choose your IaC tool.").
 - The form's line "Nimzo keeps your answers with your IP address, approximate location, browser and device details,
   and how you reached this form, to manage the wait list." is not marketing copy: it tells the visitor what is
   recorded. Reword it freely, but it must keep naming everything the site records.

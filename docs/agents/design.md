@@ -82,8 +82,8 @@ asking.
 - The same double bezel as the closing card and the hero window: a `sunken` frame with a hairline border and 28px
   corners around a `card` panel with 22px corners. The page behind is dimmed (the warm shadow colour at 50%) and
   slightly blurred.
-- Heading in `display` with one accent. Fields in two columns from 640px, one below. The four optional questions sit
-  under a mono "Optional" label and a hairline.
+- Heading in `display` with one accent. Eight fields in one grid, two columns from 640px and one below. Every field
+  is required, so none is marked: a field left empty says so under itself when the form is sent.
 - Fields (`.field` in `globals.css`): 44px high, `bg` fill, hairline border, 10px corners; `line-strong` border on
   hover, accent border and ring on focus, `block` border in error with the message under the field. Field text is
   16px, or iOS zooms the page on focus.

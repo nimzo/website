@@ -66,8 +66,10 @@ not fill (a status, notes, an owner) can be added freely. Each row's page holds 
 
 ### What is recorded
 
-From the form: name, work email, company, role; industry, developers, infrastructure as code tool and cloud when
-given.
+From the form, all required: name, work email, role, number of developers, industry, infrastructure as code tool,
+cloud, and how they heard about Nimzo. In the database these are the columns Name, Email, Role, Developers,
+Industry, Infrastructure as code, Cloud and How you heard about Nimzo. The Company column is from the form's first
+version, which asked for the company: rows from before the change have it, new rows leave it empty.
 
 Added by the site, and named in the line above the form's button:
 
