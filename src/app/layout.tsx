@@ -1,6 +1,8 @@
 import type { Metadata, Viewport } from "next";
 import { Geist, Geist_Mono, Instrument_Serif } from "next/font/google";
+import { WaitlistDialog } from "@/components/waitlist/WaitlistDialog";
 import { RSS_ALTERNATE, SITE_DESCRIPTION, SITE_NAME, SITE_TITLE, SITE_URL } from "@/lib/site";
+import { waitlistOpen } from "@/lib/waitlist-store";
 import "./globals.css";
 
 const geist = Geist({ variable: "--font-geist", subsets: ["latin"] });
@@ -44,7 +46,11 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         {/* the insights script exists only on Vercel deployments; elsewhere it would 404 */}
         {process.env.VERCEL && <script defer src="/_vercel/insights/script.js" />}
       </head>
-      <body>{children}</body>
+      <body>
+        {children}
+        {/* the wait list form, opened by every "Join the wait list" button on every page */}
+        {waitlistOpen() && <WaitlistDialog />}
+      </body>
     </html>
   );
 }

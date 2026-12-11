@@ -2,7 +2,8 @@ import Image from "next/image";
 import heroShot from "../../../public/shots/hero-threads.webp";
 import { LaneAnimated } from "@/components/illos/LaneAnimated";
 import { Icon } from "@/components/ui/Icon";
-import { Frame, Guides, PrimaryButton } from "@/components/ui/primitives";
+import { Frame, Guides } from "@/components/ui/primitives";
+import { JoinButton } from "@/components/waitlist/JoinButton";
 
 /** A leader label on the hero drawing, in the 600 x 520 stage's coordinates (from the Figma frame). */
 function Leader({ x, y, line, text, textX }: { x: number; y: number; line: number; text: string; textX: number }) {
@@ -34,9 +35,9 @@ export function Hero() {
               reviewing every change.
             </p>
             <div data-intro="cta" className="flex flex-wrap items-center gap-3 pt-2">
-              <PrimaryButton href="#join" onDark>
+              <JoinButton from="hero" href="#join" onDark>
                 Join the wait list
-              </PrimaryButton>
+              </JoinButton>
             </div>
             <p data-intro="meta" className="mono-label pt-3 font-normal text-subtle">
               Terraform and OpenTofu on GitHub · Nothing to migrate

@@ -1,4 +1,5 @@
-import { Logo, PrimaryButton } from "@/components/ui/primitives";
+import { Logo } from "@/components/ui/primitives";
+import { JoinButton } from "@/components/waitlist/JoinButton";
 import { comparePosts } from "@/lib/posts";
 import { ResourcesMenu } from "./ResourcesMenu";
 
@@ -31,9 +32,9 @@ export function Nav({ home = true }: { home?: boolean }) {
             </a>
           </li>
         </ul>
-        <PrimaryButton href={`${p}#join`} size="sm" onDark>
+        <JoinButton from="nav" href={`${p}#join`} size="sm" onDark>
           Join the wait list
-        </PrimaryButton>
+        </JoinButton>
       </nav>
     </header>
   );

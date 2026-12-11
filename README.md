@@ -17,6 +17,10 @@ npm run check:layout   # after a build: no sideways scroll at any width, no page
 
 `check:layout` uses Google Chrome; without it, run `npx playwright install chromium` once.
 
+The wait list form works on your machine with no setup: sign-ups are written to `.data/waitlist.jsonl`. On Vercel it
+needs the two variables listed in `.env.example`; see "The wait list" in
+[docs/agents/workflow.md](docs/agents/workflow.md).
+
 ## Before you change anything
 
 Read [AGENTS.md](AGENTS.md). It is the entry point for people and for coding agents (Claude Code, Codex, Cursor,

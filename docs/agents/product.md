@@ -60,12 +60,33 @@ Customer names or logos, testimonials, case studies, usage or results metrics, c
 pricing. Example repositories, stacks, people and commits are illustrative; the footer line "Example data on this
 page is illustrative." must stay on the homepage (it is hidden on the blog, which shows no example data).
 
+## The wait list
+
+The only call to action is "Join the wait list". Every such button opens the wait list form: the nav, the hero, the
+closing card and the card beside a blog article. So does a link to `/#join` in an article's text. The team decided on 9 December 2026 (Notion, "Decisions taken")
+that it is a real form saved to a database that can become the CRM later. It gauges interest: nobody has promised
+sign-ups a date, a place or a conversation, so copy must not promise one either.
+
+- **Asked:** name, work email, company and role (required); industry, developers in the company, infrastructure as
+  code tool and cloud (optional). The questions and their choices are in `src/lib/waitlist.ts`.
+- **Recorded with each sign-up, without asking:** the button and the page it came from, the first page of the visit
+  with its campaign tags, the address that led there, the IP address with the country and city it maps to, the kind
+  of device, its operating system and browser, screen size, time zone and language. Nothing is recorded about a
+  visitor who does not send the form, and nothing is stored on their device.
+- **The form says so.** The line above its button names what is kept. That line and what the site records must
+  agree: change both in the same change, and never record more than the line says.
+- **Where it goes:** the Notion database "Nimzo wait list". Setup, and the full list of what is recorded, are in
+  [workflow.md](workflow.md).
+
 ## Open questions (do not settle them in copy on your own)
 
 - **Waivers:** nimzo.com has marked waivers as planned, while the FAQ answers (from the Notion FAQ doc) describe
   them as working. Confirm with the product owner before adding more waiver claims.
-- **Primary call to action:** the buttons say "Join the wait list". The hero and nav link to `#join` (the closing
-  card); the closing card's button links to https://nimzo.com. A real sign-up target is not decided yet.
+- **Privacy policy:** the wait list form records personal data (see "The wait list") and the site has no privacy
+  policy page. The form's own line says what is kept. A policy page needs facts only the owner has (the company's
+  legal name, a contact for requests, how long sign-ups are kept): do not invent them.
+- **Wait list questions:** the questions and their choices were drafted with the form on 11 December 2026. The
+  Notion decision says the copy owner and Lucia draft the form, and they have not reviewed these yet.
 - **Resources:** the nav's "Resources" menu (Blog, and under Compare the "Nimzo vs …" articles) and the footer's
   "Blog" link go to `/blog`, the in-site blog (articles are markdown files in `content/blog/`, imported from the old
   `blog` branch). Compare lists three articles, in this order: Nimzo vs Backstage, Nimzo vs OPA and Nimzo vs

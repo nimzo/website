@@ -38,9 +38,14 @@ when a change is visual, check the Figma frame; if code and Figma disagree, ask 
 ## Components to reuse
 
 - `PrimaryButton` (orange pill with an arrow well; `onDark` gives a white label and a black well with a white arrow,
-  used in the nav and the hero), `Eyebrow`, `Frame`, `Guides`, `Logo` in `src/components/ui/primitives.tsx`.
+  used in the nav and the hero; without `href` it is a real `<button>`, the form's submit), `Eyebrow`, `Frame`,
+  `Guides`, `Logo` in `src/components/ui/primitives.tsx`.
+- `JoinButton` in `src/components/waitlist/` for every "Join the wait list" button: a `PrimaryButton` linking to
+  `/#join`, which the wait list dialog turns into "open the form" (it listens for clicks on any link to `/#join`,
+  so a link in an article's text, `[join it here](/#join)`, opens the form too). Use it rather than a hand-made link:
+  it also says which button was clicked, and falls back to the old link where the form is off.
 - `Nav` and `Footer` take `home={false}` on every other page (the blog and the 404, through `BlogShell`): their
-  section links become `/#how-it-works`, `/#faq` and `/#join`, back to the home page, and the footer drops its
+  section links become `/#how-it-works` and `/#faq`, back to the home page, and the footer drops its
   reveal and the "Example data on this page is illustrative." note (those pages show no example data). A bare `#faq` there would point at the current page (an article has its own `#faq`).
 - The nav's Resources menu (`ResourcesMenu`): a 340px paper card below the pill (`rounded-2xl`, hairline border,
   soft shadow), rows of an orange Phosphor Light icon and a label. Blog first, then a hairline, the "Compare" mono
@@ -57,11 +62,32 @@ A link opens in the same tab: the nav and its Resources menu, the footer, the bu
   the reader keeps the article open: links to other articles, to the home page and to other sites. A `#section`
   link scrolls in place. `renderMarkdown` in `src/lib/posts.ts` adds this when the article is rendered
   (`newTabLinks`); nothing is written in the markdown.
-- **A link to another site** opens in a new tab wherever it is: "Brainboard" in the footer, the closing card's
-  button (`PrimaryButton external`) and the share links.
+- **A link to another site** opens in a new tab wherever it is: "Brainboard" in the footer and the share links.
+
+A link to `/#join` is not a link in practice: it opens the wait list form over the page, in an article too (see
+"Wait list form"). Asking for a new tab (Cmd or Ctrl-click) still opens the home page at its closing card.
 
 New tabs for every link were tried on 10 December 2026 and taken back the same day. Do not widen this without
 asking.
+
+## Wait list form
+
+`src/components/waitlist/WaitlistDialog.tsx`. There is no Figma frame for it: it was built in code on 11 December
+2026 from the tokens and components above. If a frame is drawn, the frame wins.
+
+- A native `<dialog>`, one per page (mounted in `layout.tsx`), opened by every `JoinButton`. Up to 612px wide, 12px
+  from the screen edges, never taller than the screen: the form scrolls inside it and the page behind does not move.
+- The same double bezel as the closing card and the hero window: a `sunken` frame with a hairline border and 28px
+  corners around a `card` panel with 22px corners. The page behind is dimmed (the warm shadow colour at 50%) and
+  slightly blurred.
+- Heading in `display` with one accent. Fields in two columns from 640px, one below. The four optional questions sit
+  under a mono "Optional" label and a hairline.
+- Fields (`.field` in `globals.css`): 44px high, `bg` fill, hairline border, 10px corners; `line-strong` border on
+  hover, accent border and ring on focus, `block` border in error with the message under the field. Field text is
+  16px, or iOS zooms the page on focus.
+- The send button is `PrimaryButton` as a button, full width on a phone.
+- After sending, the panel shows the confirmation in place: a `pass` check, a heading, one sentence and "Close".
+- Closing: the cross, Escape, or a click on the dimmed page. What was typed is kept until the page reloads.
 
 ## Responsive
 

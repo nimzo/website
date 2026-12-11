@@ -1,21 +1,22 @@
 import type { ReactNode } from "react";
 import { Icon } from "./Icon";
 
-type BtnProps = { href: string; children: ReactNode; size?: "sm" | "md" | "lg"; className?: string; external?: boolean };
 /** `onDark`: white label and a black arrow well with a white arrow (the nav and the hero). */
-type PrimaryProps = BtnProps & { onDark?: boolean };
+type Look = { children: ReactNode; size?: "sm" | "md" | "lg"; className?: string; onDark?: boolean };
+/** `join`: the link opens the wait list form (use `JoinButton`, which sets it); its value is the button's place. */
+export type LinkButtonProps = Look & { href: string; external?: boolean; join?: string };
+/** Without `href` it is a real button: the wait list form's submit. */
+type ButtonProps = Look & { href?: undefined; type?: "button" | "submit"; disabled?: boolean };
 
 const WELL = { sm: "size-7", md: "size-9", lg: "size-10" } as const;
 const PAD = { sm: "h-10 pl-5 pr-1.5 text-[14px]", md: "h-12 pl-5 pr-1.5 text-[15px]", lg: "h-[52px] pl-5 pr-1.5 text-[15px]" } as const;
 
 /** Primary pill with the arrow in its own well (button-in-button). */
-export function PrimaryButton({ href, children, size = "md", className = "", external, onDark }: PrimaryProps) {
-  return (
-    <a
-      href={href}
-      {...(external ? { target: "_blank", rel: "noreferrer" } : {})}
-      className={`btn group inline-flex items-center gap-3 rounded-full bg-accent font-medium ${onDark ? "text-white" : "text-accent-on"} hover:shadow-[0_10px_30px_-10px_rgb(230_116_69/0.7)] ${PAD[size]} ${className}`}
-    >
+export function PrimaryButton(props: LinkButtonProps | ButtonProps) {
+  const { children, size = "md", className = "", onDark } = props;
+  const look = `btn group inline-flex items-center gap-3 rounded-full bg-accent font-medium ${onDark ? "text-white" : "text-accent-on"} hover:shadow-[0_10px_30px_-10px_rgb(230_116_69/0.7)] ${PAD[size]} ${className}`;
+  const inner = (
+    <>
       <span>{children}</span>
       <span
         className={`btn-arrow grid place-items-center rounded-full ${onDark ? "bg-black text-white" : "bg-[var(--card)] text-[var(--fg)]"} ${WELL[size]}`}
@@ -23,6 +24,23 @@ export function PrimaryButton({ href, children, size = "md", className = "", ext
       >
         <Icon name="arrowRight" size={14} />
       </span>
+    </>
+  );
+  if (props.href === undefined) {
+    return (
+      <button type={props.type ?? "button"} disabled={props.disabled} className={`${look} disabled:pointer-events-none disabled:opacity-60`}>
+        {inner}
+      </button>
+    );
+  }
+  return (
+    <a
+      href={props.href}
+      {...(props.join ? { "data-join": props.join, "aria-haspopup": "dialog" as const } : {})}
+      {...(props.external ? { target: "_blank", rel: "noreferrer" } : {})}
+      className={look}
+    >
+      {inner}
     </a>
   );
 }

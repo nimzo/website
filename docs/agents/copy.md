@@ -47,6 +47,9 @@ new text has no obvious accent, ask which words get it rather than guessing; whe
 | FAQ | `src/components/sections/Faq.tsx` (`ITEMS`) |
 | Closing card | `src/components/sections/Closing.tsx` |
 | Footer | `src/components/sections/Footer.tsx` |
+| Wait list form: heading, labels, the line about what is kept, the confirmation | `src/components/waitlist/WaitlistDialog.tsx` |
+| Wait list form: the choices of each question, the messages under a field | `src/lib/waitlist.ts` |
+| Wait list form: the two messages when a sign-up cannot be saved | `src/app/api/waitlist/route.ts` (the first is also in `WaitlistDialog.tsx`) |
 | Page titles and descriptions (search results, social cards) | `src/lib/site.ts`; rules in [seo.md](seo.md) |
 
 ## Decisions already made (do not undo without asking)
@@ -67,5 +70,13 @@ new text has no obvious accent, ask which words get it rather than guessing; whe
   [product.md](product.md), which feeds the organisation description (structured data, `llms.txt`, the manifest).
   The copy owner settled this on 10 December 2026, after "Infrastructure governance" and "Infrastructure factory
   with governance" earlier that day. Do not change it without asking.
+- Wait list form (written with the form on 11 December 2026; not in the Notion copy review, and not yet read by
+  the copy owner): heading "Join the wait list." with the accent on "wait list."; lead "Tell us who you are. We'll
+  write when we open access."; confirmation "You're on the list." with the accent on "the list.", then "We'll write
+  to (their email) when we open access." Both accents are a guess. It promises no date and no place: see "The wait
+  list" in [product.md](product.md).
+- The form's line "Nimzo keeps your answers with your IP address, approximate location, browser and device details,
+  and how you reached this form, to manage the wait list." is not marketing copy: it tells the visitor what is
+  recorded. Reword it freely, but it must keep naming everything the site records.
 - The general term "infrastructure governance" can still appear in running text where it does not name Nimzo (one
   sentence in `what-is-policy-as-code`). Leave it.

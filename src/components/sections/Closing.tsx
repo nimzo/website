@@ -1,4 +1,5 @@
-import { Frame, Guides, PrimaryButton } from "@/components/ui/primitives";
+import { Frame, Guides } from "@/components/ui/primitives";
+import { JoinButton } from "@/components/waitlist/JoinButton";
 
 export function Closing() {
   return (
@@ -30,9 +31,9 @@ export function Closing() {
                 With your rules applied at every step.
               </p>
               <div data-reveal>
-                <PrimaryButton href="https://nimzo.com" size="lg" external>
+                <JoinButton from="closing" href="https://nimzo.com" size="lg" external>
                   Join the wait list
-                </PrimaryButton>
+                </JoinButton>
               </div>
             </div>
           </div>

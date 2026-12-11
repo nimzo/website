@@ -8,7 +8,8 @@
 3. Make the smallest change that does the whole job. Reuse what exists.
 4. Verify:
    - `npm run check` (lint and production build, which type-checks).
-   - `npm run check:layout` (after the build): no sideways scroll at 14 widths, no page errors, reduced motion too.
+   - `npm run check:layout` (after the build): no sideways scroll at 14 widths, no page errors, the wait list form
+     fits the screen, reduced motion too.
    - Look at it: 1440×900, a tall screen (1866×1300), 390px, and reduced motion. Scroll into the section and back
      out. For motion, watch it or record frames.
 5. Update the docs in `docs/agents/` if a decision changed.
@@ -19,12 +20,90 @@ claiming it works.
 
 ## Deploying on Vercel
 
-The site is a standard Next.js app with no environment variables, no API routes and no database.
+The site is a standard Next.js app. Its pages are static. It has one API route, `/api/waitlist`, and two
+environment variables, both for the wait list (see "The wait list" below); without them the site deploys and works,
+with the wait list form off.
 
 1. Import the repository in Vercel (or `npx vercel` from the project folder) under the Nimzo team.
 2. Framework preset: Next.js. Build command `npm run build`, install command `npm install`, output handled by
    Vercel. Node.js 20 or newer.
 3. Every push to the production branch deploys. Run `npm run check` and `npm run check:layout` before pushing.
+
+## The wait list
+
+Every "Join the wait list" button, and any other link to `/#join`, opens a form (`src/components/waitlist/`). The
+form posts to `/api/waitlist` (`src/app/api/waitlist/route.ts`), which checks the answers again, adds what the
+request says about the visitor, and saves the sign-up (`src/lib/waitlist-store.ts`). Product rules for it are in
+[product.md](product.md).
+
+### Where sign-ups go
+
+| Where the site runs | Sign-ups go to | The form |
+| --- | --- | --- |
+| Vercel, with both variables set | the Notion database | on |
+| Vercel, without them | nowhere | off: the buttons are the plain links they were before the form existed |
+| Your machine (`npm run dev`, or a build with `npm start`) | `.data/waitlist.jsonl`, one line of JSON each, not committed | on |
+
+The variables, set in Vercel under Project > Settings > Environment Variables, then redeploy. Set them for
+Production only, or every preview deployment writes to the same list:
+
+- `WAITLIST_NOTION_TOKEN`: the secret of a Notion integration (notion.so/profile/integrations > New integration,
+  type Internal). Give it the **Insert content** capability only: the site adds rows and never needs to read the
+  list, so a leaked token cannot read it either. Then open the database in Notion, and under its "..." menu >
+  Connections, add the integration.
+- `WAITLIST_NOTION_DATA_SOURCE`: the database's data source ID (the database's menu > Manage data sources > Copy
+  data source ID).
+
+Never put the token in a committed file; `.env*` files are ignored by git, and `.env.example` lists the names.
+
+The database is "Nimzo wait list" in the Brainboard Notion workspace
+(https://app.notion.com/p/433063b2a65f814da292eae992938129). It was created as a private page of the site owner and
+holds personal data: share it with the people who work the list, not with the whole workspace. Its columns are
+filled by name (`columns()` in `waitlist-store.ts`). If a column is renamed, removed or retyped in Notion, sign-ups are still saved, as rows with
+only a name, and the server log says which column Notion refused: fix the name on one side. Columns the site does
+not fill (a status, notes, an owner) can be added freely. Each row's page holds the full record as JSON.
+
+### What is recorded
+
+From the form: name, work email, company, role; industry, developers, infrastructure as code tool and cloud when
+given.
+
+Added by the site, and named in the line above the form's button:
+
+- the button that opened the form, the page it was sent from, the first page of the visit with its query string
+  (the `utm_source`, `utm_medium` and `utm_campaign` tags get their own columns), the address that led to that page,
+  the seconds spent on the site and in the form;
+- the IP address, and the country, region and city Vercel derives from it (approximate; empty on your machine);
+- the kind of device (computer, phone or tablet), operating system, browser, processor type, phone model when the
+  browser gives one, screen and window size, time zone, languages, and the raw User-Agent.
+
+A browser never says whether a computer is a laptop or a desktop, nor its make. Deliberately not collected: anything
+that fingerprints a browser (canvas, fonts, graphics card, memory), precise location, cookies or any identifier
+stored on the device. Nothing is recorded for visitors who do not send the form, apart from the two anonymous
+Plausible events "Wait list opened" and "Wait list joined" (they carry the button's place, never a person; add them
+as goals in Plausible to see them).
+
+### Limits
+
+- Only the site's own pages can post to the route (the `Origin` header must match), as JSON, 16 KB at most.
+- A hidden field that people never see ("fax"): a script that fills it gets a normal answer and is not saved.
+- Five sign-ups per IP address every ten minutes, counted per server instance. For a real flood, add a rate limit
+  on `/api/waitlist` in Vercel's firewall.
+- The IP address is the first one in `x-forwarded-for`, which Vercel sets itself. On another host, check that its
+  proxy does the same, or a sender could write its own.
+- The same email can sign up twice: the token cannot read the list, so duplicates are not detected. Sort the
+  database by email to find them.
+- If Notion cannot be reached or refuses, the visitor is told the details were not saved and can try again; the
+  reason is in the server log without the visitor's details.
+
+### Checking it
+
+`check:layout` opens the form from the nav at every width and fails if it does not open or does not fit the screen.
+It does not send it. After changing the form, send it once on your machine at 1440px and at 390px and read the new
+line in `.data/waitlist.jsonl`. After changing `waitlist-store.ts` or the database's columns, send one sign-up on
+the deployed site and check the row in Notion: the real Notion call cannot be exercised without the token. (To test
+the store's own logic, `WAITLIST_NOTION_API` points it at a stand-in server instead of api.notion.com. Never set it
+in Vercel.)
 
 ## Handing the project over as a zip
 

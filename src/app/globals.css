@@ -202,6 +202,106 @@ html.lenis body {
   border-radius: 6px;
 }
 
+/* Wait list form (src/components/waitlist). The dialog rises 8px and fades in like the Resources menu (0.3s in, 0.2s
+   out) while the page behind it dims; with reduced motion both are instant (see the rule further down). */
+dialog.sheet,
+dialog.sheet::backdrop {
+  opacity: 0;
+  transition:
+    opacity 0.2s var(--ease-in-soft),
+    translate 0.2s var(--ease-in-soft);
+}
+/* The way out needs the dialog to stay on top of the page while it fades (`overlay`). Where a browser cannot do
+   that (Safari, Firefox), it closes at once rather than fade somewhere down the page. */
+@supports (overlay: auto) {
+  dialog.sheet,
+  dialog.sheet::backdrop {
+    transition:
+      opacity 0.2s var(--ease-in-soft),
+      translate 0.2s var(--ease-in-soft),
+      overlay 0.2s allow-discrete,
+      display 0.2s allow-discrete;
+  }
+}
+dialog.sheet {
+  translate: 0 8px;
+}
+dialog.sheet::backdrop {
+  background: rgb(41 26 13 / 0.5);
+  backdrop-filter: blur(3px);
+}
+dialog.sheet[open],
+dialog.sheet[open]::backdrop {
+  opacity: 1;
+  translate: 0 0;
+  transition-duration: 0.3s;
+  transition-timing-function: var(--ease-out-soft);
+}
+@starting-style {
+  dialog.sheet[open],
+  dialog.sheet[open]::backdrop {
+    opacity: 0;
+  }
+  dialog.sheet[open] {
+    translate: 0 8px;
+  }
+}
+/* While it is open the page behind does not scroll, and keeps its width where scrollbars take up room. That room
+   lies outside the dimmed page, so it takes the dimmed paper colour instead of staying bright. */
+html:has(dialog[open]) {
+  overflow: hidden;
+  scrollbar-gutter: stable;
+  background: color-mix(in srgb, rgb(41 26 13) 50%, var(--bg));
+}
+dialog.sheet .field {
+  width: 100%;
+  height: 44px;
+  padding: 0 12px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--bg);
+  color: var(--fg);
+  font-size: 16px; /* under 16px, iOS zooms the page when a field takes the focus */
+  transition: border-color 0.2s var(--ease-out-soft);
+}
+dialog.sheet .field:hover {
+  border-color: var(--border-strong);
+}
+dialog.sheet .field[aria-invalid="true"] {
+  border-color: var(--block);
+}
+dialog.sheet select.field {
+  appearance: none;
+  padding-right: 36px;
+}
+/* nothing chosen yet: the select reads as a placeholder, its list stays in ink */
+dialog.sheet select.field:has(option[value=""]:checked) {
+  color: var(--subtle);
+}
+dialog.sheet select.field option {
+  color: var(--fg);
+}
+/* a browser's autofill paints its own background and text colour: keep the field's */
+dialog.sheet .field:-webkit-autofill {
+  -webkit-text-fill-color: var(--fg);
+  box-shadow: 0 0 0 100px var(--bg) inset;
+}
+/* The page-wide focus ring squares corners to 6px. In the form each control keeps its shape, the ring sits on a
+   field's border, and the dialog and the confirmation, which take the focus only to be read out, show no ring. */
+dialog.sheet .field:focus-visible {
+  border-color: var(--accent);
+  border-radius: 10px;
+  outline-offset: -1px;
+}
+dialog.sheet .btn:focus-visible,
+dialog.sheet .round:focus-visible {
+  border-radius: 9999px;
+}
+dialog.sheet:focus-visible,
+dialog.sheet h2:focus-visible {
+  outline: none;
+}
+
 /* How it works, desktop with motion: a full-screen stage, one card at a time, one scroll step per card */
 @media (min-width: 1280px) and (prefers-reduced-motion: no-preference) {
   .js [data-deck] {
@@ -285,7 +385,8 @@ html.lenis body {
   }
   *,
   *::before,
-  *::after {
+  *::after,
+  ::backdrop {
     transition-duration: 0.01ms !important;
     animation-duration: 0.01ms !important;
   }
