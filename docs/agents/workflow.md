@@ -57,9 +57,9 @@ Production only, or every preview deployment writes to the same list:
 
 Never put the token in a committed file; `.env*` files are ignored by git, and `.env.example` lists the names.
 
-The database is "Nimzo wait list" in the Brainboard Notion workspace
-(https://app.notion.com/p/433063b2a65f814da292eae992938129). It was created as a private page of the site owner and
-holds personal data: share it with the people who work the list, not with the whole workspace. Its columns are
+The database is "Nimzo wait list" in the Brainboard Notion workspace, under Nimzo > Design partners list
+(https://app.notion.com/p/433063b2a65f814da292eae992938129). It holds personal data, and everyone who can open that
+page can read it: keep the page shared with the people who work the list, not with the whole workspace. Its columns are
 filled by name (`columns()` in `waitlist-store.ts`). If a column is renamed, removed or retyped in Notion, sign-ups are still saved, as rows with
 only a name, and the server log says which column Notion refused: fix the name on one side. Columns the site does
 not fill (a status, notes, an owner) can be added freely. Each row's page holds the full record as JSON.
