@@ -29,9 +29,9 @@ export function Hero() {
               Let developers safely build infrastructure <em>within your standards.</em>
             </h1>
             <p data-intro="lead" className="max-w-[520px] text-[17px] leading-[1.5] text-muted sm:text-[19px]">
-              Developers and AI agents open the pull request. Your rules, written in English or found by Nimzo on your repos, are
-              enforced deterministically. Nimzo fixes what breaks them, and clears it to merge. Your platform team stops reviewing
-              every change.
+              Developers and AI agents request infrastructure. Your rules, written in English or found by Nimzo on your repos, are
+              enforced deterministically. Nimzo fixes what breaks them, and clears it to merge or deploy. Your platform team stops
+              reviewing every change.
             </p>
             <div data-intro="cta" className="flex flex-wrap items-center gap-3 pt-2">
               <PrimaryButton href="#join" onDark>
