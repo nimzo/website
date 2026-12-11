@@ -42,15 +42,16 @@ request says about the visitor, and saves the sign-up (`src/lib/waitlist-store.t
 | --- | --- | --- |
 | Vercel, with both variables set | the Notion database | on |
 | Vercel, without them | nowhere | off: the buttons are the plain links they were before the form existed |
-| Your machine (`npm run dev`, or a build with `npm start`) | `.data/waitlist.jsonl`, one line of JSON each, not committed | on |
+| Your machine (`npm run dev`, or a build with `npm start`) | `.data/waitlist.jsonl`, one line of JSON each, not committed; or the Notion database, when both variables are in `.env.local` | on |
 
 The variables, set in Vercel under Project > Settings > Environment Variables, then redeploy. Set them for
 Production only, or every preview deployment writes to the same list:
 
-- `WAITLIST_NOTION_TOKEN`: the secret of a Notion integration (notion.so/profile/integrations > New integration,
-  type Internal). Give it the **Insert content** capability only: the site adds rows and never needs to read the
-  list, so a leaked token cannot read it either. Then open the database in Notion, and under its "..." menu >
-  Connections, add the integration.
+- `WAITLIST_NOTION_TOKEN`: the API token of a Notion internal connection (what Notion used to call an internal
+  integration). Create it in Notion's Developer portal (app.notion.com/developers/connections > New connection) and
+  copy the token from its Configuration tab. Give it the **Insert content** capability only: the site adds rows and
+  never needs to read the list, so a leaked token cannot read it either. Then give it the database: the connection's
+  Content access tab, or the database's "..." menu > Add connections.
 - `WAITLIST_NOTION_DATA_SOURCE`: the database's data source ID (the database's menu > Manage data sources > Copy
   data source ID).
 
@@ -95,15 +96,30 @@ as goals in Plausible to see them).
   database by email to find them.
 - If Notion cannot be reached or refuses, the visitor is told the details were not saved and can try again; the
   reason is in the server log without the visitor's details.
+- The connection's token can expire: Notion lets it be set to expire after 7 days to 1 year, or never. Once it
+  stops working Notion answers `401`, every visitor is told the details were not saved, and nothing is recorded
+  until the new token is in Vercel and the site is redeployed. The date is on the connection's page in the
+  Developer portal: put it in a calendar.
 
 ### Checking it
 
 `check:layout` opens the form from the nav at every width and fails if it does not open or does not fit the screen.
 It does not send it. After changing the form, send it once on your machine at 1440px and at 390px and read the new
-line in `.data/waitlist.jsonl`. After changing `waitlist-store.ts` or the database's columns, send one sign-up on
-the deployed site and check the row in Notion: the real Notion call cannot be exercised without the token. (To test
-the store's own logic, `WAITLIST_NOTION_API` points it at a stand-in server instead of api.notion.com. Never set it
-in Vercel.)
+line in `.data/waitlist.jsonl`.
+
+After changing `waitlist-store.ts` or the database's columns, send one real sign-up to Notion and check the row. On
+your machine: put the two variables in `.env.local` (git ignores it), restart `npm run dev`, send the form, and look
+for the row in the database. The form thanks you wherever the sign-up went, so the row is the proof; a new line in
+`.data/waitlist.jsonl` instead means the variables were not read. If Notion refuses, the form says the details were
+not saved and the terminal gives Notion's reason: `401` is a wrong or expired token, `403` a connection without the
+Insert content capability, `404` a connection that was not given the database or a wrong data source ID. Rows made
+this way carry your machine's own address and no country or city: those come from Vercel, so check them with one
+sign-up on the deployed site. Delete test rows in Notion by hand; the token cannot. While `.env.local` holds the
+token, every sign-up sent on your machine lands in the real list, tests included: empty the token line when you are
+done.
+
+(To test the store's own logic, `WAITLIST_NOTION_API` points it at a stand-in server instead of api.notion.com. Never
+set it in Vercel.)
 
 ## Handing the project over as a zip
 
