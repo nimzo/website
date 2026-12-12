@@ -76,8 +76,9 @@ new text has no obvious accent, ask which words get it rather than guessing; whe
   to (their email) when we open access." Both accents are a guess. It promises no date and no place: see "The wait
   list" in [product.md](product.md).
 - Wait list form, the labels: the product owner dictated them on 11 December 2026, in this order and all required:
-  "Name", "Work email", "Role", "# of developers in your company", "Industry", "IaC", "Cloud", "How you heard about
-  Nimzo". They are the owner's words: do not spell out "#" or "IaC", or reorder the questions, without asking. The
+  "Name", "Work email", "Role", "Developers in your company", "Industry", "IaC", "Cloud", "How you heard about
+  Nimzo". They are the owner's words: do not spell out "IaC", reword a label or reorder the questions without
+  asking. (The fourth was "# of developers in your company" at first; the owner shortened it the same day.) The
   messages under an empty field follow the labels ("Choose your IaC tool."). Cloud takes several answers (the
   owner's decision, the same day), so its message is "Choose at least one cloud." and its list has no "More than
   one"; its last choice is "Other", short enough to sit beside "Google Cloud" on a phone.

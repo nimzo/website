@@ -250,7 +250,7 @@ export function WaitlistDialog() {
                   <Field id={`${id}-role`} label="Role" error={errors.role}>
                     {select("role", ROLES)}
                   </Field>
-                  <Field id={`${id}-developers`} label="# of developers in your company" error={errors.developers}>
+                  <Field id={`${id}-developers`} label="Developers in your company" error={errors.developers}>
                     {select("developers", DEVELOPERS)}
                   </Field>
                   <Field id={`${id}-industry`} label="Industry" error={errors.industry}>
