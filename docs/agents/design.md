@@ -82,8 +82,14 @@ asking.
 - The same double bezel as the closing card and the hero window: a `sunken` frame with a hairline border and 28px
   corners around a `card` panel with 22px corners. The page behind is dimmed (the warm shadow colour at 50%) and
   slightly blurred.
-- Heading in `display` with one accent. Eight fields in one grid, two columns from 640px and one below. Every field
-  is required, so none is marked: a field left empty says so under itself when the form is sent.
+- Heading in `display` with one accent. Eight questions in one grid, two columns from 640px and one below; the last
+  two (Cloud and "How you heard about Nimzo") take the whole row. Every question is required, so none is marked: one
+  left empty says so under itself when the form is sent.
+- A question with several answers (Cloud) is a row of boxes to tick (`.choice` in `globals.css`), not a list: each
+  choice is the size and finish of a field, with a small square that fills with the accent and a tick when chosen,
+  and an accent border around the choice. The choices share the row's width: four across where the form has two
+  columns, two across on a phone (below about 330px the longer ones take a row each). Keep such a question to a
+  handful of short choices.
 - Fields (`.field` in `globals.css`): 44px high, `bg` fill, hairline border, 10px corners; `line-strong` border on
   hover, accent border and ring on focus, `block` border in error with the message under the field. Field text is
   16px, or iOS zooms the page on focus.

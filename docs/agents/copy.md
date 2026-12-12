@@ -78,7 +78,9 @@ new text has no obvious accent, ask which words get it rather than guessing; whe
 - Wait list form, the labels: the product owner dictated them on 11 December 2026, in this order and all required:
   "Name", "Work email", "Role", "# of developers in your company", "Industry", "IaC", "Cloud", "How you heard about
   Nimzo". They are the owner's words: do not spell out "#" or "IaC", or reorder the questions, without asking. The
-  messages under an empty field follow the labels ("Choose your IaC tool.").
+  messages under an empty field follow the labels ("Choose your IaC tool."). Cloud takes several answers (the
+  owner's decision, the same day), so its message is "Choose at least one cloud." and its list has no "More than
+  one"; its last choice is "Other", short enough to sit beside "Google Cloud" on a phone.
 - The form's line "Nimzo keeps your answers with your IP address, approximate location, browser and device details,
   and how you reached this form, to manage the wait list." is not marketing copy: it tells the visitor what is
   recorded. Reword it freely, but it must keep naming everything the site records.

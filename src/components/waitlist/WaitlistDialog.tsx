@@ -17,12 +17,30 @@ declare global {
   }
 }
 
-function Field({ id, label, error, children }: { id: string; label: string; error?: string; children: ReactNode }) {
+/**
+ * One question: its label, its control and, when the answer is missing, the message. `several`: the control is a set
+ * of boxes to tick, so the label names the set and tells a screen reader that several can be chosen (the boxes show it).
+ * `wide`: the question takes the whole row where the form has two columns.
+ */
+function Field({ id, label, error, several = false, wide = false, children }: { id: string; label: string; error?: string; several?: boolean; wide?: boolean; children: ReactNode }) {
+  const text = "text-[13px] font-medium leading-[1.2] text-fg";
   return (
-    <div className="flex flex-col gap-1.5">
-      <label htmlFor={id} className="text-[13px] font-medium leading-[1.2] text-fg">
-        {label}
-      </label>
+    <div
+      role={several ? "group" : undefined}
+      aria-labelledby={several ? `${id}-label` : undefined}
+      aria-describedby={several && error ? `${id}-error` : undefined}
+      className={`flex flex-col gap-1.5 ${wide ? "sm:col-span-2" : ""}`}
+    >
+      {several ? (
+        <span id={`${id}-label`} className={text}>
+          {label}
+          <span className="sr-only">, choose one or more</span>
+        </span>
+      ) : (
+        <label htmlFor={id} className={text}>
+          {label}
+        </label>
+      )}
       {children}
       {error && (
         <p id={`${id}-error`} className="text-[13px] leading-[1.35] text-block">
@@ -95,13 +113,16 @@ export function WaitlistDialog() {
 
   const showErrors = (found: FieldErrors) => {
     setErrors(found);
-    (form.current?.elements.namedItem(Object.keys(found)[0]) as HTMLElement | null)?.focus();
+    const first = form.current?.elements.namedItem(Object.keys(found)[0]);
+    ((first instanceof RadioNodeList ? first[0] : first) as HTMLElement | null)?.focus(); // boxes share a name: the first one
   };
 
   async function submit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
     if (status !== "idle") return;
-    const { fax = "", ...answers } = Object.fromEntries(new FormData(e.currentTarget)) as Record<string, string>;
+    const data = new FormData(e.currentTarget);
+    const { fax = "", ...typed } = Object.fromEntries(data) as Record<string, string>;
+    const answers = { ...typed, cloud: data.getAll("cloud") as string[] }; // every box ticked, not only the last one
     const checked = checkAnswers(answers);
     if (!checked.ok) return showErrors(checked.errors);
     setErrors({});
@@ -157,6 +178,17 @@ export function WaitlistDialog() {
       </select>
       <Icon name="caretDown" size={12} className="pointer-events-none absolute right-3.5 top-1/2 -translate-y-1/2 text-muted" />
     </span>
+  );
+  // One or more of the options: a box to tick for each (`.choice` in globals.css).
+  const boxes = (name: keyof FieldErrors, options: readonly string[]) => (
+    <div className="flex flex-wrap gap-2">
+      {options.map((o) => (
+        <label key={o} className="choice">
+          <input type="checkbox" name={name} value={o} aria-invalid={errors[name] ? true : undefined} aria-describedby={errors[name] ? `${id}-${name}-error` : undefined} />
+          {o}
+        </label>
+      ))}
+    </div>
   );
 
   return (
@@ -227,10 +259,10 @@ export function WaitlistDialog() {
                   <Field id={`${id}-iac`} label="IaC" error={errors.iac}>
                     {select("iac", IAC)}
                   </Field>
-                  <Field id={`${id}-cloud`} label="Cloud" error={errors.cloud}>
-                    {select("cloud", CLOUDS)}
+                  <Field id={`${id}-cloud`} label="Cloud" error={errors.cloud} several wide>
+                    {boxes("cloud", CLOUDS)}
                   </Field>
-                  <Field id={`${id}-heard`} label="How you heard about Nimzo" error={errors.heard}>
+                  <Field id={`${id}-heard`} label="How you heard about Nimzo" error={errors.heard} wide>
                     {select("heard", HEARD)}
                   </Field>
                 </div>

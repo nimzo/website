@@ -67,9 +67,14 @@ not fill (a status, notes, an owner) can be added freely. Each row's page holds 
 ### What is recorded
 
 From the form, all required: name, work email, role, number of developers, industry, infrastructure as code tool,
-cloud, and how they heard about Nimzo. In the database these are the columns Name, Email, Role, Developers,
-Industry, Infrastructure as code, Cloud and How you heard about Nimzo. The Company column is from the form's first
-version, which asked for the company: rows from before the change have it, new rows leave it empty.
+one or more clouds, and how they heard about Nimzo. In the database these are the columns Name, Email, Role,
+Developers, Industry, Infrastructure as code, Cloud provider (a multi-select) and How you heard about Nimzo. The
+Company and Cloud columns are from the form's first version, which asked for the company and for one cloud: rows
+from before the change have them, new rows leave them empty.
+
+A question that changes type gets a new column, not a retyped one (Cloud provider was added beside Cloud). The site
+that is live keeps writing the old shape until the new one is deployed, and Notion refuses a value of the wrong
+type, so retyping a column in place breaks one side or the other. Add the column, deploy, then delete the old one.
 
 Added by the site, and named in the line above the form's button:
 

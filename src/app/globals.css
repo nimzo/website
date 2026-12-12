@@ -281,6 +281,68 @@ dialog.sheet select.field:has(option[value=""]:checked) {
 dialog.sheet select.field option {
   color: var(--fg);
 }
+/* A question that takes several answers: one box to tick per choice, each the size and finish of a field. They
+   share a row and its width where there is room (four across in the wide form, two across on a phone). */
+dialog.sheet .choice {
+  display: flex;
+  flex: 1 1 0;
+  align-items: center;
+  gap: 8px;
+  min-width: max-content;
+  height: 44px;
+  padding: 0 12px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--bg);
+  color: var(--fg);
+  font-size: 16px;
+  cursor: pointer;
+  user-select: none;
+  transition: border-color 0.2s var(--ease-out-soft);
+}
+dialog.sheet .choice:hover {
+  border-color: var(--border-strong);
+}
+dialog.sheet .choice input {
+  display: grid;
+  flex: none;
+  place-content: center;
+  width: 16px;
+  height: 16px;
+  border: 1px solid var(--border-strong);
+  border-radius: 4px;
+  background: var(--card);
+  appearance: none;
+  cursor: pointer;
+  transition:
+    background-color 0.2s var(--ease-out-soft),
+    border-color 0.2s var(--ease-out-soft);
+}
+/* the tick: two sides of a small box, turned, in the ink the accent carries (as on the buttons) */
+dialog.sheet .choice input::before {
+  width: 5px;
+  height: 9px;
+  border: solid var(--accent-on);
+  border-width: 0 1.5px 1.5px 0;
+  content: "";
+  opacity: 0;
+  rotate: 45deg;
+  translate: 0 -1px;
+  transition: opacity 0.2s var(--ease-out-soft);
+}
+dialog.sheet .choice:has(input:checked) {
+  border-color: var(--accent);
+}
+dialog.sheet .choice input:checked {
+  border-color: var(--accent);
+  background: var(--accent);
+}
+dialog.sheet .choice input:checked::before {
+  opacity: 1;
+}
+dialog.sheet .choice:has(input[aria-invalid="true"]) {
+  border-color: var(--block);
+}
 /* a browser's autofill paints its own background and text colour: keep the field's */
 dialog.sheet .field:-webkit-autofill {
   -webkit-text-fill-color: var(--fg);
@@ -291,6 +353,16 @@ dialog.sheet .field:-webkit-autofill {
 dialog.sheet .field:focus-visible {
   border-color: var(--accent);
   border-radius: 10px;
+  outline-offset: -1px;
+}
+/* a box to tick wears the same ring, around the whole choice and not around its small square */
+dialog.sheet .choice input:focus-visible {
+  border-radius: 4px;
+  outline: none;
+}
+dialog.sheet .choice:has(input:focus-visible) {
+  border-color: var(--accent);
+  outline: 2px solid var(--accent);
   outline-offset: -1px;
 }
 dialog.sheet .btn:focus-visible,

@@ -29,7 +29,8 @@ export const INDUSTRIES = [
 
 export const IAC = ["Terraform", "OpenTofu", "Terraform and OpenTofu", "Another tool", "None yet"] as const;
 
-export const CLOUDS = ["AWS", "Azure", "Google Cloud", "More than one", "Another cloud"] as const;
+/** The one question that takes several answers: the form shows these as boxes to tick. */
+export const CLOUDS = ["AWS", "Azure", "Google Cloud", "Other"] as const;
 
 export const HEARD = [
   "Search engine",
@@ -48,7 +49,7 @@ export const HEARD = [
 export const BUTTONS = { nav: "Nav", hero: "Hero", closing: "Closing card", article: "Article" } as const;
 export type JoinFrom = keyof typeof BUTTONS;
 
-/** The form's eight questions, in its order. Every one is required. */
+/** The form's eight questions, in its order. Every one is required; `cloud` holds one or more. */
 export type Answers = {
   name: string;
   email: string;
@@ -56,7 +57,7 @@ export type Answers = {
   developers: (typeof DEVELOPERS)[number];
   industry: (typeof INDUSTRIES)[number];
   iac: (typeof IAC)[number];
-  cloud: (typeof CLOUDS)[number];
+  cloud: (typeof CLOUDS)[number][];
   heard: (typeof HEARD)[number];
 };
 
@@ -87,10 +88,12 @@ export type Visit = {
 };
 
 /** What the form posts to /api/waitlist. `fax` is a field people never see; a script that fills it is not saved. */
-export type JoinRequest = { answers: Record<string, string>; button: JoinFrom; fax: string; visit: Visit };
+export type JoinRequest = { answers: Record<string, string | string[]>; button: JoinFrom; fax: string; visit: Visit };
 
 const line = (v: unknown, max: number) => (typeof v === "string" ? v.replace(/\s+/g, " ").trim().slice(0, max) : "");
 const choice = <T extends string>(v: unknown, from: readonly T[]) => from.find((o) => o === v);
+/** For a question that takes several answers: the ones sent that are on its list, each once, in the list's order. */
+const choices = <T extends string>(v: unknown, from: readonly T[]) => from.filter((o) => (Array.isArray(v) ? v : [v]).includes(o));
 
 /** Cleans the answers and says what is missing. The server runs this again: it never trusts the browser's check. */
 export function checkAnswers(raw: Record<string, unknown>): { ok: true; answers: Answers } | { ok: false; errors: FieldErrors } {
@@ -100,7 +103,7 @@ export function checkAnswers(raw: Record<string, unknown>): { ok: true; answers:
   const developers = choice(raw.developers, DEVELOPERS);
   const industry = choice(raw.industry, INDUSTRIES);
   const iac = choice(raw.iac, IAC);
-  const cloud = choice(raw.cloud, CLOUDS);
+  const cloud = choices(raw.cloud, CLOUDS);
   const heard = choice(raw.heard, HEARD);
 
   // In the form's order: the first field listed here is the one the form moves the focus to.
@@ -111,9 +114,9 @@ export function checkAnswers(raw: Record<string, unknown>): { ok: true; answers:
   if (!developers) errors.developers = "Choose the number of developers.";
   if (!industry) errors.industry = "Choose your industry.";
   if (!iac) errors.iac = "Choose your IaC tool.";
-  if (!cloud) errors.cloud = "Choose your cloud.";
+  if (!cloud.length) errors.cloud = "Choose at least one cloud.";
   if (!heard) errors.heard = "Choose how you heard about Nimzo.";
-  if (Object.keys(errors).length || !role || !developers || !industry || !iac || !cloud || !heard) return { ok: false, errors };
+  if (Object.keys(errors).length || !role || !developers || !industry || !iac || !heard) return { ok: false, errors };
 
   return { ok: true, answers: { name, email, role, developers, industry, iac, cloud, heard } };
 }

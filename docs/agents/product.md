@@ -68,9 +68,10 @@ that it is a real form saved to a database that can become the CRM later. It gau
 sign-ups a date, a place or a conversation, so copy must not promise one either.
 
 - **Asked:** eight questions, all required, in this order: name, work email, role, number of developers in the
-  company, industry, IaC (the infrastructure as code tool), cloud, and how they heard about Nimzo. The last six are
-  lists to choose from. The form does not ask for the company: the work email is what says where someone works. The
-  choices are in `src/lib/waitlist.ts`, the labels in `WaitlistDialog.tsx`.
+  company, industry, IaC (the infrastructure as code tool), cloud, and how they heard about Nimzo. Name and email
+  are typed. Cloud takes one or more answers (boxes to tick). The other five are lists to choose one from. The form
+  does not ask for the company: the work email is what says where someone works. The choices are in
+  `src/lib/waitlist.ts`, the labels in `WaitlistDialog.tsx`.
 - **Recorded with each sign-up, without asking:** the button and the page it came from, the first page of the visit
   with its campaign tags, the address that led there, the IP address with the country and city it maps to, the kind
   of device, its operating system and browser, screen size, time zone and language. Nothing is recorded about a
@@ -88,10 +89,10 @@ sign-ups a date, a place or a conversation, so copy must not promise one either.
   policy page. The form's own line says what is kept. A policy page needs facts only the owner has (the company's
   legal name, a contact for requests, how long sign-ups are kept): do not invent them.
 - **Wait list choices:** the product owner set the form's eight questions, their labels and their order on 11
-  December 2026, and made every one required (the company question was dropped then). The choices under each
-  question are still the draft written with the form, and the choices for "How you heard about Nimzo" were drafted
-  the same day without a list from the owner. The Notion decision says the copy owner and Lucia draft the form, and
-  they have not reviewed the choices yet.
+  December 2026, made every one required (the company question was dropped then), and made cloud a question with
+  several answers. The choices under each question are still the draft written with the form, and the choices for
+  "How you heard about Nimzo" were drafted the same day without a list from the owner. The Notion decision says the
+  copy owner and Lucia draft the form, and they have not reviewed the choices yet.
 - **Resources:** the nav's "Resources" menu (Blog, and under Compare the "Nimzo vs …" articles) and the footer's
   "Blog" link go to `/blog`, the in-site blog (articles are markdown files in `content/blog/`, imported from the old
   `blog` branch). Compare lists three articles, in this order: Nimzo vs Backstage, Nimzo vs OPA and Nimzo vs

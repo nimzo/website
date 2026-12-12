@@ -53,6 +53,7 @@ export const waitlistOpen = () => notion() !== null || !process.env.VERCEL;
 
 const text = (s: string) => ({ rich_text: s ? [{ text: { content: s.slice(0, 2000) } }] : [] });
 const pick = (s: string | undefined) => (s ? { select: { name: s } } : undefined);
+const pickAll = (all: readonly string[]) => ({ multi_select: all.map((name) => ({ name })) });
 
 /** The row's columns, by the names they have in the Notion database. */
 function columns({ answers: a, visit: v, connection: c, device: d }: Signup) {
@@ -63,7 +64,7 @@ function columns({ answers: a, visit: v, connection: c, device: d }: Signup) {
     Developers: pick(a.developers),
     Industry: pick(a.industry),
     "Infrastructure as code": pick(a.iac),
-    Cloud: pick(a.cloud),
+    "Cloud provider": pickAll(a.cloud),
     "How you heard about Nimzo": pick(a.heard),
     Button: pick(v.button),
     Page: text(v.page),
