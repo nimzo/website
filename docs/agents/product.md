@@ -76,8 +76,10 @@ sign-ups a date, a place or a conversation, so copy must not promise one either.
   with its campaign tags, the address that led there, the IP address with the country and city it maps to, the kind
   of device, its operating system and browser, screen size, time zone and language. Nothing is recorded about a
   visitor who does not send the form, and nothing is stored on their device.
-- **The form says so.** The line above its button names what is kept. That line and what the site records must
-  agree: change both in the same change, and never record more than the line says.
+- **The form does not say so.** Until 12 December 2026 a line above its button named what is kept. The product
+  owner had it removed that day; what the site records did not change. Nothing on the site now tells a visitor what
+  is recorded (see "Privacy policy" under the open questions). Do not put the line back, and do not record anything
+  more, without asking.
 - **Where it goes:** the Notion database "Nimzo wait list". Setup, and the full list of what is recorded, are in
   [workflow.md](workflow.md).
 
@@ -86,8 +88,10 @@ sign-ups a date, a place or a conversation, so copy must not promise one either.
 - **Waivers:** nimzo.com has marked waivers as planned, while the FAQ answers (from the Notion FAQ doc) describe
   them as working. Confirm with the product owner before adding more waiver claims.
 - **Privacy policy:** the wait list form records personal data (see "The wait list") and the site has no privacy
-  policy page. The form's own line says what is kept. A policy page needs facts only the owner has (the company's
-  legal name, a contact for requests, how long sign-ups are kept): do not invent them.
+  policy page. Since 12 December 2026 the form does not say what is kept either (the owner removed its line), so
+  nothing on the site tells a visitor that their IP address, location and device details are saved with their
+  answers. Whether the site should say it, and where, is the owner's call. A policy page needs facts only the owner
+  has (the company's legal name, a contact for requests, how long sign-ups are kept): do not invent them.
 - **Wait list choices:** the product owner set the form's eight questions, their labels and their order on 11
   December 2026, made every one required (the company question was dropped then), and made cloud a question with
   several answers. The choices under each question are still the draft written with the form, and the choices for

@@ -3,8 +3,8 @@ import { BUTTONS, checkAnswers, type JoinFrom } from "@/lib/waitlist";
 import { saveSignup, type Signup } from "@/lib/waitlist-store";
 
 // The wait list form posts here (src/components/waitlist/WaitlistDialog.tsx). The answers are checked again, the
-// request adds what the visitor's connection and browser say about them, and the sign-up is saved. What is recorded,
-// and why the form says so, is in docs/agents/workflow.md.
+// request adds what the visitor's connection and browser say about them, and the sign-up is saved. What is recorded
+// is in docs/agents/workflow.md.
 
 const FAILED = "We could not save your details. Please try again.";
 const BUSY = "Too many sign-ups from this network. Please try again in a few minutes.";

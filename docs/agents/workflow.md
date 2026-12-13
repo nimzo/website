@@ -76,7 +76,8 @@ A question that changes type gets a new column, not a retyped one (Cloud provide
 that is live keeps writing the old shape until the new one is deployed, and Notion refuses a value of the wrong
 type, so retyping a column in place breaks one side or the other. Add the column, deploy, then delete the old one.
 
-Added by the site, and named in the line above the form's button:
+Added by the site, without asking. The form does not mention them: its line about what is kept was removed on 12
+December 2026 (see "The wait list" in [product.md](product.md)).
 
 - the button that opened the form, the page it was sent from, the first page of the visit with its query string
   (the `utm_source`, `utm_medium` and `utm_campaign` tags get their own columns), the address that led to that page,

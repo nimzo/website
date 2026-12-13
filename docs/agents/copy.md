@@ -47,7 +47,7 @@ new text has no obvious accent, ask which words get it rather than guessing; whe
 | FAQ | `src/components/sections/Faq.tsx` (`ITEMS`) |
 | Closing card | `src/components/sections/Closing.tsx` |
 | Footer | `src/components/sections/Footer.tsx` |
-| Wait list form: heading, labels, the line about what is kept, the confirmation | `src/components/waitlist/WaitlistDialog.tsx` |
+| Wait list form: heading, labels, the confirmation | `src/components/waitlist/WaitlistDialog.tsx` |
 | Wait list form: the choices of each question, the messages under a field | `src/lib/waitlist.ts` |
 | Wait list form: the two messages when a sign-up cannot be saved | `src/app/api/waitlist/route.ts` (the first is also in `WaitlistDialog.tsx`) |
 | Page titles and descriptions (search results, social cards) | `src/lib/site.ts`; rules in [seo.md](seo.md) |
@@ -82,8 +82,10 @@ new text has no obvious accent, ask which words get it rather than guessing; whe
   messages under an empty field follow the labels ("Choose your IaC tool."). Cloud takes several answers (the
   owner's decision, the same day), so its message is "Choose at least one cloud." and its list has no "More than
   one"; its last choice is "Other", short enough to sit beside "Google Cloud" on a phone.
-- The form's line "Nimzo keeps your answers with your IP address, approximate location, browser and device details,
-  and how you reached this form, to manage the wait list." is not marketing copy: it tells the visitor what is
-  recorded. Reword it freely, but it must keep naming everything the site records.
+- Wait list form, no line about what is recorded: until 12 December 2026 the form said, above its button, "Nimzo
+  keeps your answers with your IP address, approximate location, browser and device details, and how you reached
+  this form, to manage the wait list." The product owner had it removed. Do not put it back, or write another line
+  in its place, without asking. What the site records did not change: see "The wait list" in
+  [product.md](product.md).
 - The general term "infrastructure governance" can still appear in running text where it does not name Nimzo (one
   sentence in `what-is-policy-as-code`). Leave it.

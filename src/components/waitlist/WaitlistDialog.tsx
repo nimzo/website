@@ -55,7 +55,8 @@ function Field({ id, label, error, several = false, wide = false, children }: { 
  * The wait list form, in a dialog. One per page (layout.tsx). It opens on a click on any link to `/#join`: the
  * "Join the wait list" buttons (`JoinButton`) and the links to the wait list in an article's text. The form is put
  * in the page the first time it opens and then kept, so closing it by mistake loses nothing. What it sends, and what
- * the server adds, is in docs/agents/workflow.md; the line above the button tells the visitor.
+ * the server adds, is in docs/agents/workflow.md. The form does not say what is recorded: the owner's decision, see
+ * "The wait list" in docs/agents/product.md.
  */
 export function WaitlistDialog() {
   const dialog = useRef<HTMLDialogElement>(null);
@@ -274,10 +275,6 @@ export function WaitlistDialog() {
                 </div>
 
                 <div className="flex flex-col gap-4">
-                  <p className="text-[13px] leading-[1.5] text-muted">
-                    Nimzo keeps your answers with your IP address, approximate location, browser and device details, and how you
-                    reached this form, to manage the wait list.
-                  </p>
                   {failure && (
                     <p role="alert" className="text-[14px] leading-[1.4] text-block">
                       {failure}
