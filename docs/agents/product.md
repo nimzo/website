@@ -106,5 +106,7 @@ sign-ups a date, a place or a conversation, so copy must not promise one either.
   system, the IDE, Slack or Teams, or an AI agent; creates the infrastructure code from the team's templates,
   modules and conventions; imports cloud provider policies as well as Rego; drafts rules from pull request reviews
   and cloud providers as well as repos; deploys automatically when configured; and can replace a developer portal.
+  On 15 December 2026 the owner rewrote the home page statement ("Why Nimzo") by hand in the same direction: every
+  infrastructure request is captured, and Nimzo, "the factory", ships a change or fixes it.
   "What it is" and "How it works" above still describe the pull request check only. Keep the owner's wording where
   it is, and do not repeat these claims on other pages until this file is rewritten with the owner.

@@ -43,7 +43,11 @@ there, it is not doing its job.
   chips and product window, in sequence.
 - **Reveals:** `[data-reveal]` elements fade up as they enter (`ScrollTrigger.batch`, start `top 88%`) and leave
   quickly when you scroll back above them. `[data-split]` headings rise line by line.
-- **Statement:** read out word by word with the scroll (`[data-words-scrub]`).
+- **Statement:** read out word by word with the scroll (`[data-words-scrub]`), in reading order across its three
+  lines. The split words are kept `display: inline` (only their opacity moves), so the text wraps exactly as it does
+  unsplit. Do not let them be inline blocks again: a line can break between any two inline blocks, and a comma that
+  follows the accent then starts a line by itself at some widths (352, 616, 788, 1100 and 1380px on 15 December
+  2026).
 - **Hero drawing (`LaneAnimated`):** blocks ride the belt into the gate; blocked ones pulse orange, the gate turns
   green, a check badge pops and hovers, the block moves on. Starts at once (people scroll fast) and only runs while
   on screen.

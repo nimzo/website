@@ -1,6 +1,10 @@
 import { Frame, Guides } from "@/components/ui/primitives";
 
-/** The claim, read out word by word with the scroll. The fast lane starts at node 00 under it. */
+/**
+ * The claim, read out word by word with the scroll. The fast lane starts at node 00 under it. Three sentences, each
+ * starting on its own line: a line break in this file does not show on the page, so each sentence is its own block
+ * (and ends with a space, so the text still reads as sentences to a screen reader or a search engine).
+ */
 export function Statement() {
   return (
     <section data-theme="paper" className="relative bg-bg py-28 xl:py-[168px]">
@@ -13,10 +17,15 @@ export function Statement() {
           </div>
           <p
             data-words-scrub
-            className="display max-w-[940px] text-[30px] leading-[1.18] tracking-[-0.028em] sm:text-[38px] xl:text-[46px]"
+            className="display flex max-w-[940px] flex-col gap-[0.5em] text-[30px] leading-[1.18] tracking-[-0.028em] sm:text-[38px] xl:text-[46px]"
           >
-            Developers and agents now write infrastructure faster than anyone can review it. Nimzo keeps up.{" "}
-            <em>Every change</em> is checked against your rules, fixed if it needs it, and cleared. The same way, every time.
+            <span>
+              Every infrastructure request by developers or AI agents is captured.{" "}
+            </span>
+            <span>
+              Your rules, written in English or learned from your repos, are <em>enforced deterministically</em>, and auto-fixed when required.{" "}
+            </span>
+            <span>Nimzo, the factory, either ships it if it is safe or fixes it when it is not.</span>
           </p>
         </div>
       </Frame>

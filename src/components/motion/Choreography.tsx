@@ -101,6 +101,10 @@ export function Choreography() {
         const statement = $("[data-words-scrub]");
         if (statement) {
           const words = SplitText.create(statement, { type: "words", wordsClass: "split-word" }).words;
+          // SplitText makes every word a block of its own, and a line can break between any two blocks: a comma right
+          // after the accent ("…</em>, and") is split off as a word and would start a line by itself at some widths.
+          // Only the words' opacity moves, so they stay in the text's own flow and the lines break where plain text does.
+          gsap.set(words, { display: "inline" });
           gsap.fromTo(words, { opacity: 0.16 }, {
             opacity: 1,
             ease: "none",

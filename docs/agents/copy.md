@@ -87,5 +87,10 @@ new text has no obvious accent, ask which words get it rather than guessing; whe
   this form, to manage the wait list." The product owner had it removed. Do not put it back, or write another line
   in its place, without asking. What the site records did not change: see "The wait list" in
   [product.md](product.md).
+- Statement ("Why Nimzo"): the product owner rewrote it by hand on 15 December 2026. The words are the owner's and
+  live in `Statement.tsx`; they are not repeated here because the owner edits them there. It is three sentences, each
+  starting on its own line with half an em between them (the layout the owner asked for), and one accent, which the
+  owner places. The Notion copy review still has the earlier statement ("Developers and agents now write
+  infrastructure faster than anyone can review it. Nimzo keeps up. …"): ask before copying either one over the other.
 - The general term "infrastructure governance" can still appear in running text where it does not name Nimzo (one
   sentence in `what-is-policy-as-code`). Leave it.
