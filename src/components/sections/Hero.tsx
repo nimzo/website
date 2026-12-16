@@ -37,10 +37,9 @@ export function Hero() {
                 Join the waitlist
               </JoinButton>
             </div>
-            <p data-intro="meta" className="mono-label pt-3 font-normal text-subtle">
-              IaC on GitHub · Nothing to migrate
-              <br />
-              Runs on OPA · No Rego required
+            <p data-intro="meta" className="mono-label flex flex-col gap-1.5 pt-3 font-normal text-subtle">
+              <span>IaC on GitHub · Nothing to migrate</span>
+              <span>Runs on OPA · No Rego required</span>
             </p>
           </div>
 
