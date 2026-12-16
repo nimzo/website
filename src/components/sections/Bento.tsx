@@ -42,7 +42,7 @@ export function Bento() {
             <Eyebrow>What it runs on</Eyebrow>
           </div>
           <h2 data-split className="display text-[40px] leading-[1.02] sm:text-[52px] xl:text-[60px]">
-            Everything Nimzo <em>runs on.</em>
+            The <em>assembly</em> line.
           </h2>
         </header>
 

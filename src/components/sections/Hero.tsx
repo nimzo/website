@@ -30,9 +30,7 @@ export function Hero() {
               Let developers safely build infrastructure <em>within your standards.</em>
             </h1>
             <p data-intro="lead" className="max-w-[520px] text-[17px] leading-[1.5] text-muted sm:text-[19px]">
-              Developers and AI agents request infrastructure. Your rules, written in English or found by Nimzo on your repos, are
-              enforced deterministically. Nimzo fixes what breaks them, and clears it to merge or deploy. Your platform team stops
-              reviewing every change.
+              Infrastructure factory: A request goes in. Running infrastructure comes out, checked deterministically against your rules (using OPA) and fixed if it needs it.
             </p>
             <div data-intro="cta" className="flex flex-wrap items-center gap-3 pt-2">
               <JoinButton from="hero" href="#join" onDark>
@@ -40,7 +38,7 @@ export function Hero() {
               </JoinButton>
             </div>
             <p data-intro="meta" className="mono-label pt-3 font-normal text-subtle">
-              Terraform and OpenTofu on GitHub · Nothing to migrate
+              IaC on GitHub · Nothing to migrate
             </p>
           </div>
 

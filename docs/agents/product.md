@@ -107,6 +107,11 @@ sign-ups a date, a place or a conversation, so copy must not promise one either.
   modules and conventions; imports cloud provider policies as well as Rego; drafts rules from pull request reviews
   and cloud providers as well as repos; deploys automatically when configured; and can replace a developer portal.
   On 15 December 2026 the owner rewrote the home page statement ("Why Nimzo") by hand in the same direction: every
-  infrastructure request is captured, and Nimzo, "the factory", ships a change or fixes it.
-  "What it is" and "How it works" above still describe the pull request check only. Keep the owner's wording where
-  it is, and do not repeat these claims on other pages until this file is rewritten with the owner.
+  infrastructure request is captured, and Nimzo, "the factory", ships a change or fixes it. The same day the owner
+  rewrote the hero lead the same way ("A request goes in. Running infrastructure comes out…") and wrote "IaC" where
+  the hero's meta line and the first station named Terraform and OpenTofu. The "Nothing to migrate." card and
+  `llms.txt` still name the two tools, and the OPA comparison still says Nimzo checks Terraform and OpenTofu changes
+  only.
+  "What it is" and "How it works" above still describe the pull request check on Terraform and OpenTofu stacks only.
+  Keep the owner's wording where it is, and do not repeat these claims on other pages until this file is rewritten
+  with the owner.
