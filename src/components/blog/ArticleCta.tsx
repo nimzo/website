@@ -9,7 +9,7 @@ export function ArticleCta() {
       <p className="text-[14px] leading-[1.5] text-muted">With your rules applied at every step.</p>
       <div className="mt-1 flex flex-col items-center gap-2.5">
         <JoinButton from="article" href="/#join" size="sm" className="w-full justify-between">
-          Join the wait list
+          Join the waitlist
         </JoinButton>
         <Link href="/#how-it-works" className="link-u inline-flex items-center gap-1.5 py-1 text-[14px] text-fg">
           <span aria-hidden>›</span>How it works

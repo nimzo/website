@@ -19,7 +19,7 @@ request conflicts with a rule here, say so and ask before going ahead; do not qu
    | The product mock-ups in "How it works" or the hero window | [docs/agents/mockups.md](docs/agents/mockups.md) |
    | Deploying, moving the project, handing it over | [docs/agents/workflow.md](docs/agents/workflow.md) |
    | Titles, descriptions, structured data, sitemap, feeds, llms.txt, share images, blog articles | [docs/agents/seo.md](docs/agents/seo.md) |
-| The wait list form: what it asks, what it records, where sign-ups go | "The wait list" in [docs/agents/product.md](docs/agents/product.md) and [docs/agents/workflow.md](docs/agents/workflow.md) |
+| The waitlist form: what it asks, what it records, where sign-ups go | "The waitlist" in [docs/agents/product.md](docs/agents/product.md) and [docs/agents/workflow.md](docs/agents/workflow.md) |
 
 3. Look at the code you will touch and at what already exists in `src/components/ui/primitives.tsx`,
    `src/lib/gsap.ts` and `src/app/globals.css`. Reuse them; do not add a second way of doing the same thing.
@@ -50,7 +50,7 @@ Run these, in order, and fix what fails before you call the work done:
 
 ```bash
 npm run check          # eslint + production build (TypeScript included)
-npm run check:layout   # no sideways scroll at 14 widths, no page errors, the wait list form fits, reduced motion too
+npm run check:layout   # no sideways scroll at 14 widths, no page errors, the waitlist form fits, reduced motion too
 ```
 
 Then look at it. Start `npm run dev` and check the section you changed at 1440×900 and at 390px wide, scrolling
@@ -60,7 +60,7 @@ Reduce motion). Animations only show their problems in motion: watch them, or re
 ## Map
 
 ```
-src/app/            layout.tsx (fonts, metadata defaults, the wait list dialog), page.tsx (section order), globals.css
+src/app/            layout.tsx (fonts, metadata defaults, the waitlist dialog), page.tsx (section order), globals.css
                     (tokens, themes, deck layout, form fields), blog/ (index, articles, RSS), api/waitlist (the form
                     posts here), robots, sitemap, manifest, llms.txt, share images, not-found
 src/components/
@@ -72,7 +72,7 @@ src/components/
   mocks/            animated product mock-ups for the five "How it works" stations, plus fit.ts (scaling, playback)
   illos/            isometric drawings: Illo (static), LaneAnimated (hero), BentoIllo (bento), generated data files
   ui/               primitives (Frame, Guides, Eyebrow, PrimaryButton, Logo), Icon
-  waitlist/         the wait list form: JoinButton (every "Join the wait list" button), WaitlistDialog (the form),
+  waitlist/         the waitlist form: JoinButton (every "Join the waitlist" button), WaitlistDialog (the form),
                     visit.ts (what the browser adds to a sign-up)
 src/lib/            gsap.ts (plugins, named eases and durations), lenis.ts (shared Lenis instance), site.ts (site facts,
                     page metadata, JSON-LD), posts.ts (blog articles), og.tsx (share images), llms.ts, waitlist.ts
@@ -91,7 +91,7 @@ docs/agents/        the docs listed above
 npm install
 npm run dev            # http://localhost:3000
 npm run check          # lint + build
-npm run check:layout   # after a build: sideways scroll, page errors, the wait list form
+npm run check:layout   # after a build: sideways scroll, page errors, the waitlist form
 npm run illos          # regenerate the drawing data from scripts/
 ```
 

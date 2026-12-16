@@ -151,7 +151,7 @@ Nimzo fits the opposite case. Developers and AI agents open infrastructure chang
 
 Nothing has to be switched off first. Import the Rego you have, so the rules you already wrote carry over. Add the rules nobody codified, in plain English or drafted from your repos, and approve each one with its examples. Read the audit of your existing code to see where you stand, by stack and by policy. Then start in Check only, and move a stack to Warn and to Block when you are ready.
 
-Nimzo has a wait list. You can [join it here](/#join).
+Nimzo has a waitlist. You can [join it here](/#join).
 
 For the wider picture, see [what is policy as code](/blog/what-is-policy-as-code). For the other comparisons, read [Nimzo vs Backstage](/blog/nimzo-vs-backstage) and [Nimzo vs Checkov](/blog/nimzo-vs-checkov).
 

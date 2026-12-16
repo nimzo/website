@@ -3,9 +3,9 @@ import { Icon } from "./Icon";
 
 /** `onDark`: white label and a black arrow well with a white arrow (the nav and the hero). */
 type Look = { children: ReactNode; size?: "sm" | "md" | "lg"; className?: string; onDark?: boolean };
-/** `join`: the link opens the wait list form (use `JoinButton`, which sets it); its value is the button's place. */
+/** `join`: the link opens the waitlist form (use `JoinButton`, which sets it); its value is the button's place. */
 export type LinkButtonProps = Look & { href: string; external?: boolean; join?: string };
-/** Without `href` it is a real button: the wait list form's submit. */
+/** Without `href` it is a real button: the waitlist form's submit. */
 type ButtonProps = Look & { href?: undefined; type?: "button" | "submit"; disabled?: boolean };
 
 const WELL = { sm: "size-7", md: "size-9", lg: "size-10" } as const;

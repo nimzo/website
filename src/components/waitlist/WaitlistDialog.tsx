@@ -52,11 +52,11 @@ function Field({ id, label, error, several = false, wide = false, children }: { 
 }
 
 /**
- * The wait list form, in a dialog. One per page (layout.tsx). It opens on a click on any link to `/#join`: the
- * "Join the wait list" buttons (`JoinButton`) and the links to the wait list in an article's text. The form is put
+ * The waitlist form, in a dialog. One per page (layout.tsx). It opens on a click on any link to `/#join`: the
+ * "Join the waitlist" buttons (`JoinButton`) and the links to the waitlist in an article's text. The form is put
  * in the page the first time it opens and then kept, so closing it by mistake loses nothing. What it sends, and what
  * the server adds, is in docs/agents/workflow.md. The form does not say what is recorded: the owner's decision, see
- * "The wait list" in docs/agents/product.md.
+ * "The waitlist" in docs/agents/product.md.
  */
 export function WaitlistDialog() {
   const dialog = useRef<HTMLDialogElement>(null);
@@ -234,11 +234,10 @@ export function WaitlistDialog() {
               </div>
             ) : (
               <form ref={form} noValidate onSubmit={submit} onChange={edited} className="flex flex-col gap-6">
-                <div className="flex flex-col gap-3 pr-10">
+                <div className="pr-10">
                   <h2 id={`${id}-title`} className="display text-[30px] leading-[1.05] sm:text-[36px]">
-                    Join the <em>wait list.</em>
+                    Join the <em>waitlist.</em>
                   </h2>
-                  <p className="text-[16px] leading-[1.5] text-muted">Tell us who you are. We’ll write when we open access.</p>
                 </div>
 
                 <div className="grid gap-4 sm:grid-cols-2">
@@ -281,7 +280,7 @@ export function WaitlistDialog() {
                     </p>
                   )}
                   <PrimaryButton type="submit" disabled={status === "sending"} className="w-full justify-between sm:w-auto sm:self-start">
-                    {status === "sending" ? "Joining…" : "Join the wait list"}
+                    {status === "sending" ? "Joining…" : "Join the waitlist"}
                   </PrimaryButton>
                 </div>
               </form>

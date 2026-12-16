@@ -36,7 +36,7 @@ export function Nav({ home = true, hides = home }: { home?: boolean; hides?: boo
           </li>
         </ul>
         <JoinButton from="nav" href={`${p}#join`} size="sm" onDark>
-          Join the wait list
+          Join the waitlist
         </JoinButton>
       </nav>
     </header>

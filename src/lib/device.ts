@@ -1,5 +1,5 @@
 // Reads a browser's own description of itself (the User-Agent header and, in Chromium browsers, the "client hints")
-// into three plain facts for the wait list: the kind of device, its operating system and the browser.
+// into three plain facts for the waitlist: the kind of device, its operating system and the browser.
 // A browser never says whether a computer is a laptop or a desktop, nor its make or model; phones may give a model.
 
 /** What a Chromium browser adds to its User-Agent, when asked. Every part is optional: Safari and Firefox send none. */

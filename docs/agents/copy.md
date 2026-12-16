@@ -47,15 +47,15 @@ new text has no obvious accent, ask which words get it rather than guessing; whe
 | FAQ | `src/components/sections/Faq.tsx` (`ITEMS`) |
 | Closing card | `src/components/sections/Closing.tsx` |
 | Footer | `src/components/sections/Footer.tsx` |
-| Wait list form: heading, labels, the confirmation | `src/components/waitlist/WaitlistDialog.tsx` |
-| Wait list form: the choices of each question, the messages under a field | `src/lib/waitlist.ts` |
-| Wait list form: the two messages when a sign-up cannot be saved | `src/app/api/waitlist/route.ts` (the first is also in `WaitlistDialog.tsx`) |
+| Waitlist form: heading, labels, the confirmation | `src/components/waitlist/WaitlistDialog.tsx` |
+| Waitlist form: the choices of each question, the messages under a field | `src/lib/waitlist.ts` |
+| Waitlist form: the two messages when a sign-up cannot be saved | `src/app/api/waitlist/route.ts` (the first is also in `WaitlistDialog.tsx`) |
 | Page titles and descriptions (search results, social cards) | `src/lib/site.ts`; rules in [seo.md](seo.md) |
 
 ## Decisions already made (do not undo without asking)
 
 - No eyebrow above the hero headline. No eyebrow ("Open the lane") on the closing card.
-- Hero has one button only ("Join the wait list"); "See how it works" was removed.
+- Hero has one button only ("Join the waitlist"); "See how it works" was removed.
 - "How it works" has its eyebrow and heading ("From intention to production.") but no intro paragraph.
 - Bento: eyebrow "What it runs on", heading "The assembly line." with the accent on "assembly", no intro paragraph.
   The product owner wrote the heading by hand on 15 December 2026; until then it was "Everything Nimzo runs on.",
@@ -74,22 +74,22 @@ new text has no obvious accent, ask which words get it rather than guessing; whe
   with governance" earlier that day. Do not change it without asking. One place is shorter, by the owner's own hand:
   since 16 December 2026 the hero lead opens with "Nimzo is an infrastructure factory." Do not shorten the phrase
   anywhere else.
-- Wait list form (written with the form on 11 December 2026; not in the Notion copy review, and not yet read by
-  the copy owner): heading "Join the wait list." with the accent on "wait list."; lead "Tell us who you are. We'll
-  write when we open access."; confirmation "You're on the list." with the accent on "the list.", then "We'll write
-  to (their email) when we open access." Both accents are a guess. It promises no date and no place: see "The wait
-  list" in [product.md](product.md).
-- Wait list form, the labels: the product owner dictated them on 11 December 2026, in this order and all required:
+- Waitlist form (written with the form on 11 December 2026; not in the Notion copy review, and not yet read by
+  the copy owner): heading "Join the waitlist." with the accent on "waitlist."; no lead under it (the product owner removed
+  "Tell us who you are. We'll write when we open access." on 16 December 2026; do not put it back without asking);
+  confirmation "You're on the list." with the accent on "the list.", then "We'll write to (their email) when we open
+  access." Both accents are a guess. It promises no date and no place: see "The waitlist" in [product.md](product.md).
+- Waitlist form, the labels: the product owner dictated them on 11 December 2026, in this order and all required:
   "Name", "Work email", "Role", "Developers in your company", "Industry", "IaC", "Cloud", "How you heard about
   Nimzo". They are the owner's words: do not spell out "IaC", reword a label or reorder the questions without
   asking. (The fourth was "# of developers in your company" at first; the owner shortened it the same day.) The
   messages under an empty field follow the labels ("Choose your IaC tool."). Cloud takes several answers (the
   owner's decision, the same day), so its message is "Choose at least one cloud." and its list has no "More than
   one"; its last choice is "Other", short enough to sit beside "Google Cloud" on a phone.
-- Wait list form, no line about what is recorded: until 12 December 2026 the form said, above its button, "Nimzo
+- Waitlist form, no line about what is recorded: until 12 December 2026 the form said, above its button, "Nimzo
   keeps your answers with your IP address, approximate location, browser and device details, and how you reached
-  this form, to manage the wait list." The product owner had it removed. Do not put it back, or write another line
-  in its place, without asking. What the site records did not change: see "The wait list" in
+  this form, to manage the waitlist." The product owner had it removed. Do not put it back, or write another line
+  in its place, without asking. What the site records did not change: see "The waitlist" in
   [product.md](product.md).
 - Statement ("Why Nimzo"): the product owner rewrote it by hand on 15 December 2026. The words are the owner's and
   live in `Statement.tsx`; they are not repeated here because the owner edits them there. It is three sentences, each

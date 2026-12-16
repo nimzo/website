@@ -48,7 +48,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       </head>
       <body>
         {children}
-        {/* the wait list form, opened by every "Join the wait list" button on every page */}
+        {/* the waitlist form, opened by every "Join the waitlist" button on every page */}
         {waitlistOpen() && <WaitlistDialog />}
       </body>
     </html>

@@ -20,7 +20,7 @@ Nimzo checks every Terraform or OpenTofu pull request against the company's rule
 - Access: read access to Git repositories, write access only to commit a fix to a pull request, and optional read-only cloud access.
 - Nothing to migrate: Terraform, OpenTofu, CI/CD and tools such as Spacelift, Scalr or HCP Terraform stay in place. Nimzo imports Rego, so Checkov, Conftest, OPA and Azure Policy can stay too.
 - Not for teams that are not on infrastructure as code yet, or for security teams looking for a scanner.
-- Nimzo works with Terraform and OpenTofu on GitHub. It has a wait list: ${SITE_URL}/#join
+- Nimzo works with Terraform and OpenTofu on GitHub. It has a waitlist: ${SITE_URL}/#join
 - Built by the team behind Brainboard (https://brainboard.co).`;
 
 export function llmsTxt() {

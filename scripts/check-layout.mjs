@@ -1,6 +1,6 @@
 // Layout check: builds nothing, starts the production server, then scrolls the whole page at a range of widths and
 // fails if the page can scroll sideways anywhere, or if the page throws errors. Also runs once with reduced motion.
-// At each width it also opens the wait list form from the nav and fails if the form does not fit the screen.
+// At each width it also opens the waitlist form from the nav and fails if the form does not fit the screen.
 // Run after `npm run build`:  npm run check:layout
 // Needs Google Chrome installed (or run `npx playwright install chromium` once).
 import { spawn } from "node:child_process";
@@ -57,7 +57,7 @@ async function scan(page) {
   return worst;
 }
 
-/** Opens the wait list form from the nav button. Returns what is wrong with it, or null (also when the form is off). */
+/** Opens the waitlist form from the nav button. Returns what is wrong with it, or null (also when the form is off). */
 async function formProblem(page) {
   if (!(await page.locator("dialog.sheet").count())) return null; // no form: the build has nowhere to save sign-ups
   // The click is made in the page, not with the mouse: after a full scroll the page can be busy for a long time on a
@@ -71,7 +71,7 @@ async function formProblem(page) {
     });
     if (!open) await page.waitForTimeout(500);
   }
-  if (!open) return "the wait list form did not open from the nav button";
+  if (!open) return "the waitlist form did not open from the nav button";
   await page.waitForTimeout(500); // its entrance
   const r = await page.evaluate(() => {
     const dialog = document.querySelector("dialog.sheet");
@@ -81,8 +81,8 @@ async function formProblem(page) {
     dialog.close();
     return found;
   });
-  if (r.left < 0 || r.right > r.vw || r.top < 0 || r.bottom > r.vh) return `the wait list form sticks out of the screen: ${r.left} to ${r.right} across ${r.vw}px, ${r.top} to ${r.bottom} down ${r.vh}px`;
-  if (r.sw > r.vw) return `the page is ${r.sw}px wide in a ${r.vw}px viewport while the wait list form is open`;
+  if (r.left < 0 || r.right > r.vw || r.top < 0 || r.bottom > r.vh) return `the waitlist form sticks out of the screen: ${r.left} to ${r.right} across ${r.vw}px, ${r.top} to ${r.bottom} down ${r.vh}px`;
+  if (r.sw > r.vw) return `the page is ${r.sw}px wide in a ${r.vw}px viewport while the waitlist form is open`;
   return null;
 }
 

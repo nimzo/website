@@ -86,7 +86,7 @@ there, it is not doing its job.
   (`--ease-in-soft`, the CSS twin of `EASE.leave`); the caret turns over. A mouse opens it after 60ms of hover and
   it closes 160ms after the mouse leaves, so crossing to the panel never drops it. Scrolling closes it.
 
-- **Wait list form:** the dialog fades in and rises 8px (0.3s, `--ease-out-soft`) while the page behind dims, and
+- **Waitlist form:** the dialog fades in and rises 8px (0.3s, `--ease-out-soft`) while the page behind dims, and
   leaves in 0.2s (`--ease-in-soft`): the Resources menu's motion. It is CSS on the dialog (`dialog.sheet` in
   `globals.css`), because a native dialog enters and leaves the top layer by itself. Safari and Firefox cannot keep
   a closing dialog on top while it fades, so there it closes at once. Lenis is stopped while it is open and started
@@ -115,7 +115,7 @@ there, it is not doing its job.
 ## Reduced motion
 
 With `prefers-reduced-motion: reduce`: no smooth scroll, no scrub, no pin, every element visible, the lane drawn in
-full, drawings and mock-ups show their final still frame, the nav stays in place, and the wait list form and its
+full, drawings and mock-ups show their final still frame, the nav stays in place, and the waitlist form and its
 dimming appear at once. The markup of every animated component is its final frame, and the script hides and plays
 it; keep it that way so no-JS and reduced motion both show everything.
 

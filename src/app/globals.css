@@ -202,7 +202,7 @@ html.lenis body {
   border-radius: 6px;
 }
 
-/* Wait list form (src/components/waitlist). The dialog rises 8px and fades in like the Resources menu (0.3s in, 0.2s
+/* Waitlist form (src/components/waitlist). The dialog rises 8px and fades in like the Resources menu (0.3s in, 0.2s
    out) while the page behind it dims; with reduced motion both are instant (see the rule further down). */
 dialog.sheet,
 dialog.sheet::backdrop {

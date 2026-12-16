@@ -40,8 +40,8 @@ when a change is visual, check the Figma frame; if code and Figma disagree, ask 
 - `PrimaryButton` (orange pill with an arrow well; `onDark` gives a white label and a black well with a white arrow,
   used in the nav and the hero; without `href` it is a real `<button>`, the form's submit), `Eyebrow`, `Frame`,
   `Guides`, `Logo` in `src/components/ui/primitives.tsx`.
-- `JoinButton` in `src/components/waitlist/` for every "Join the wait list" button: a `PrimaryButton` linking to
-  `/#join`, which the wait list dialog turns into "open the form" (it listens for clicks on any link to `/#join`,
+- `JoinButton` in `src/components/waitlist/` for every "Join the waitlist" button: a `PrimaryButton` linking to
+  `/#join`, which the waitlist dialog turns into "open the form" (it listens for clicks on any link to `/#join`,
   so a link in an article's text, `[join it here](/#join)`, opens the form too). Use it rather than a hand-made link:
   it also says which button was clicked, and falls back to the old link where the form is off.
 - `Nav` and `Footer` take `home={false}` on every other page (the blog and the 404, through `BlogShell`): their
@@ -66,13 +66,13 @@ A link opens in the same tab: the nav and its Resources menu, the footer, the bu
   (`newTabLinks`); nothing is written in the markdown.
 - **A link to another site** opens in a new tab wherever it is: "Brainboard" in the footer and the share links.
 
-A link to `/#join` is not a link in practice: it opens the wait list form over the page, in an article too (see
-"Wait list form"). Asking for a new tab (Cmd or Ctrl-click) still opens the home page at its closing card.
+A link to `/#join` is not a link in practice: it opens the waitlist form over the page, in an article too (see
+"Waitlist form"). Asking for a new tab (Cmd or Ctrl-click) still opens the home page at its closing card.
 
 New tabs for every link were tried on 10 December 2026 and taken back the same day. Do not widen this without
 asking.
 
-## Wait list form
+## Waitlist form
 
 `src/components/waitlist/WaitlistDialog.tsx`. There is no Figma frame for it: it was built in code on 11 December
 2026 from the tokens and components above. If a frame is drawn, the frame wins.

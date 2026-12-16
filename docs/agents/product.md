@@ -60,9 +60,9 @@ Customer names or logos, testimonials, case studies, usage or results metrics, c
 pricing. Example repositories, stacks, people and commits are illustrative; the footer line "Example data on this
 page is illustrative." must stay on the homepage (it is hidden on the blog, which shows no example data).
 
-## The wait list
+## The waitlist
 
-The only call to action is "Join the wait list". Every such button opens the wait list form: the nav, the hero, the
+The only call to action is "Join the waitlist". Every such button opens the waitlist form: the nav, the hero, the
 closing card and the card beside a blog article. So does a link to `/#join` in an article's text. The team decided on 9 December 2026 (Notion, "Decisions taken")
 that it is a real form saved to a database that can become the CRM later. It gauges interest: nobody has promised
 sign-ups a date, a place or a conversation, so copy must not promise one either.
@@ -87,12 +87,12 @@ sign-ups a date, a place or a conversation, so copy must not promise one either.
 
 - **Waivers:** nimzo.com has marked waivers as planned, while the FAQ answers (from the Notion FAQ doc) describe
   them as working. Confirm with the product owner before adding more waiver claims.
-- **Privacy policy:** the wait list form records personal data (see "The wait list") and the site has no privacy
+- **Privacy policy:** the waitlist form records personal data (see "The waitlist") and the site has no privacy
   policy page. Since 12 December 2026 the form does not say what is kept either (the owner removed its line), so
   nothing on the site tells a visitor that their IP address, location and device details are saved with their
   answers. Whether the site should say it, and where, is the owner's call. A policy page needs facts only the owner
   has (the company's legal name, a contact for requests, how long sign-ups are kept): do not invent them.
-- **Wait list choices:** the product owner set the form's eight questions, their labels and their order on 11
+- **Waitlist choices:** the product owner set the form's eight questions, their labels and their order on 11
   December 2026, made every one required (the company question was dropped then), and made cloud a question with
   several answers. The choices under each question are still the draft written with the form, and the choices for
   "How you heard about Nimzo" were drafted the same day without a list from the owner. The Notion decision says the

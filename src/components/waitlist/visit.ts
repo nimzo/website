@@ -1,7 +1,7 @@
 import type { Visit } from "@/lib/waitlist";
 
 // The first page of this visit and the address that led to it, noted when the site's script loads and kept in memory
-// only: nothing is written to the visitor's device, and it leaves the browser only if they send the wait list form.
+// only: nothing is written to the visitor's device, and it leaves the browser only if they send the waitlist form.
 // It survives moving between pages of the site (they do not reload) and is gone when the tab reloads or closes.
 const first =
   typeof window === "undefined" ? null : { landing: location.pathname + location.search, referrer: document.referrer, at: Date.now() };

@@ -2,7 +2,7 @@ import { describeDevice, parseBrands } from "@/lib/device";
 import { BUTTONS, checkAnswers, type JoinFrom } from "@/lib/waitlist";
 import { saveSignup, type Signup } from "@/lib/waitlist-store";
 
-// The wait list form posts here (src/components/waitlist/WaitlistDialog.tsx). The answers are checked again, the
+// The waitlist form posts here (src/components/waitlist/WaitlistDialog.tsx). The answers are checked again, the
 // request adds what the visitor's connection and browser say about them, and the sign-up is saved. What is recorded
 // is in docs/agents/workflow.md.
 
@@ -124,7 +124,7 @@ export async function POST(request: Request) {
   try {
     await saveSignup(signup);
   } catch (error) {
-    console.error("wait list: a sign-up was not saved.", error instanceof Error ? error.message : error);
+    console.error("waitlist: a sign-up was not saved.", error instanceof Error ? error.message : error);
     return reply(502, { ok: false, message: FAILED });
   }
   return reply(200, { ok: true });

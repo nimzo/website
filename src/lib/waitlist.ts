@@ -1,4 +1,4 @@
-// The wait list form: its questions, and the check the browser and the server both run on the answers.
+// The waitlist form: its questions, and the check the browser and the server both run on the answers.
 // The choices below are also the options of the matching columns in the Notion database (see
 // docs/agents/workflow.md): a choice renamed here shows up there as a new option. A comma in a choice is refused there.
 
@@ -45,7 +45,7 @@ export const HEARD = [
   "Other",
 ] as const;
 
-/** The "Join the wait list" buttons, by where they sit. The one that opened the form is saved with the sign-up. */
+/** The "Join the waitlist" buttons, by where they sit. The one that opened the form is saved with the sign-up. */
 export const BUTTONS = { nav: "Nav", hero: "Hero", closing: "Closing card", article: "Article" } as const;
 export type JoinFrom = keyof typeof BUTTONS;
 

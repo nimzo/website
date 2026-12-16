@@ -34,7 +34,7 @@ export function Hero() {
             </p>
             <div data-intro="cta" className="flex flex-wrap items-center gap-3 pt-2">
               <JoinButton from="hero" href="#join" onDark>
-                Join the wait list
+                Join the waitlist
               </JoinButton>
             </div>
             <p data-intro="meta" className="mono-label pt-3 font-normal text-subtle">

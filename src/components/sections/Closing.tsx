@@ -32,7 +32,7 @@ export function Closing() {
               </p>
               <div data-reveal>
                 <JoinButton from="closing" href="https://nimzo.com" size="lg" external>
-                  Join the wait list
+                  Join the waitlist
                 </JoinButton>
               </div>
             </div>

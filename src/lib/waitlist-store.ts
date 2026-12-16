@@ -129,7 +129,7 @@ async function saveToNotion(signup: Signup, to: { token: string; source: string 
   if (res.status === 400) {
     // A column was renamed, removed or retyped in Notion. Keep the sign-up anyway: the name as the row's title
     // ("title" is that column's id whatever it is called) and the full record in its page.
-    console.error(`wait list: Notion refused the columns, so the row has its record only. ${await reason(res)}`);
+    console.error(`waitlist: Notion refused the columns, so the row has its record only. ${await reason(res)}`);
     res = await addPage({ title: { title: [{ text: { content: signup.answers.name } }] } }, record(signup), to);
   }
   if (!res.ok) throw new Error(`Notion answered ${await reason(res)}`);
@@ -147,5 +147,5 @@ export async function saveSignup(signup: Signup) {
   const to = notion();
   if (to) return saveToNotion(signup, to);
   if (!process.env.VERCEL) return saveToFile(signup);
-  throw new Error("the wait list has nowhere to save: set WAITLIST_NOTION_TOKEN and WAITLIST_NOTION_DATA_SOURCE");
+  throw new Error("the waitlist has nowhere to save: set WAITLIST_NOTION_TOKEN and WAITLIST_NOTION_DATA_SOURCE");
 }

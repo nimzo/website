@@ -8,7 +8,7 @@
 3. Make the smallest change that does the whole job. Reuse what exists.
 4. Verify:
    - `npm run check` (lint and production build, which type-checks).
-   - `npm run check:layout` (after the build): no sideways scroll at 14 widths, no page errors, the wait list form
+   - `npm run check:layout` (after the build): no sideways scroll at 14 widths, no page errors, the waitlist form
      fits the screen, reduced motion too.
    - Look at it: 1440×900, a tall screen (1866×1300), 390px, and reduced motion. Scroll into the section and back
      out. For motion, watch it or record frames.
@@ -21,17 +21,17 @@ claiming it works.
 ## Deploying on Vercel
 
 The site is a standard Next.js app. Its pages are static. It has one API route, `/api/waitlist`, and two
-environment variables, both for the wait list (see "The wait list" below); without them the site deploys and works,
-with the wait list form off.
+environment variables, both for the waitlist (see "The waitlist" below); without them the site deploys and works,
+with the waitlist form off.
 
 1. Import the repository in Vercel (or `npx vercel` from the project folder) under the Nimzo team.
 2. Framework preset: Next.js. Build command `npm run build`, install command `npm install`, output handled by
    Vercel. Node.js 20 or newer.
 3. Every push to the production branch deploys. Run `npm run check` and `npm run check:layout` before pushing.
 
-## The wait list
+## The waitlist
 
-Every "Join the wait list" button, and any other link to `/#join`, opens a form (`src/components/waitlist/`). The
+Every "Join the waitlist" button, and any other link to `/#join`, opens a form (`src/components/waitlist/`). The
 form posts to `/api/waitlist` (`src/app/api/waitlist/route.ts`), which checks the answers again, adds what the
 request says about the visitor, and saves the sign-up (`src/lib/waitlist-store.ts`). Product rules for it are in
 [product.md](product.md).
@@ -77,7 +77,7 @@ that is live keeps writing the old shape until the new one is deployed, and Noti
 type, so retyping a column in place breaks one side or the other. Add the column, deploy, then delete the old one.
 
 Added by the site, without asking. The form does not mention them: its line about what is kept was removed on 12
-December 2026 (see "The wait list" in [product.md](product.md)).
+December 2026 (see "The waitlist" in [product.md](product.md)).
 
 - the button that opened the form, the page it was sent from, the first page of the visit with its query string
   (the `utm_source`, `utm_medium` and `utm_campaign` tags get their own columns), the address that led to that page,
