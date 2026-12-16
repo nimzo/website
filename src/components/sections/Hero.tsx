@@ -38,7 +38,9 @@ export function Hero() {
               </JoinButton>
             </div>
             <p data-intro="meta" className="mono-label pt-3 font-normal text-subtle">
-              Powered by OPA · No Rego required
+              IaC on GitHub · Nothing to migrate
+              <br />
+              Runs on OPA · No Rego required
             </p>
           </div>
 

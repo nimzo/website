@@ -100,7 +100,8 @@ new text has no obvious accent, ask which words get it rather than guessing; whe
   December 2026. The words are the owner's and live in `Hero.tsx` and `FastLane.tsx` (`STATIONS`). The owner
   changed the lead and the meta line again on 16 December 2026: the lead opens with "Nimzo is an infrastructure
   factory." and ends "deterministically checked against your rules and fixed where needed", and the engine moved
-  to the meta line, which is "Powered by OPA · No Rego required". Station 01 says "An IaC stack is created",
+  to the meta line. Since later that day the meta line is two lines: "IaC on GitHub · Nothing to migrate" above
+  "Runs on OPA · No Rego required". Station 01 says "An IaC stack is created",
   station 02 adds "turned into policies", and station 03 says "A deterministic policy engine decides, not a
   model." "IaC" stands where the first station named Terraform and OpenTofu:
   do not put the two names back, or reword these lines, without asking. The Notion copy review still has the
