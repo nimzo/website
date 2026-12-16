@@ -72,7 +72,8 @@ new text has no obvious accent, ask which words get it rather than guessing; whe
   [product.md](product.md), which feeds the organisation description (structured data, `llms.txt`, the manifest).
   The copy owner settled this on 10 December 2026, after "Infrastructure governance" and "Infrastructure factory
   with governance" earlier that day. Do not change it without asking. One place is shorter, by the owner's own hand:
-  since 15 December 2026 the hero lead opens with "Infrastructure factory:". Do not shorten the phrase anywhere else.
+  since 16 December 2026 the hero lead opens with "Nimzo is an infrastructure factory." Do not shorten the phrase
+  anywhere else.
 - Wait list form (written with the form on 11 December 2026; not in the Notion copy review, and not yet read by
   the copy owner): heading "Join the wait list." with the accent on "wait list."; lead "Tell us who you are. We'll
   write when we open access."; confirmation "You're on the list." with the accent on "the list.", then "We'll write
@@ -96,10 +97,12 @@ new text has no obvious accent, ask which words get it rather than guessing; whe
   owner places. The Notion copy review still has the earlier statement ("Developers and agents now write
   infrastructure faster than anyone can review it. Nimzo keeps up. …"): ask before copying either one over the other.
 - Hero lead and meta line, and the bodies of stations 01 to 03: the product owner rewrote them by hand on 15
-  December 2026. The words are the owner's and live in `Hero.tsx` and `FastLane.tsx` (`STATIONS`). The lead opens
-  with "Infrastructure factory:" and names the engine ("using OPA"). The meta line is "IaC on GitHub · Nothing to
-  migrate". Station 01 says "An IaC stack is created", station 02 adds "turned into policies", and station 03 says
-  "A deterministic policy engine decides, not a model." "IaC" stands where these lines named Terraform and OpenTofu:
+  December 2026. The words are the owner's and live in `Hero.tsx` and `FastLane.tsx` (`STATIONS`). The owner
+  changed the lead and the meta line again on 16 December 2026: the lead opens with "Nimzo is an infrastructure
+  factory." and ends "deterministically checked against your rules and fixed where needed", and the engine moved
+  to the meta line, which is "Powered by OPA · No Rego required". Station 01 says "An IaC stack is created",
+  station 02 adds "turned into policies", and station 03 says "A deterministic policy engine decides, not a
+  model." "IaC" stands where the first station named Terraform and OpenTofu:
   do not put the two names back, or reword these lines, without asking. The Notion copy review still has the
   earlier text of all of them: ask before copying either one over the other.
 - The general term "infrastructure governance" can still appear in running text where it does not name Nimzo (one

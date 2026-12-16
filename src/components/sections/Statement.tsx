@@ -25,7 +25,7 @@ export function Statement() {
             <span>
               Your rules, written in English or learned from your repos, are <em>enforced deterministically</em>, and auto-fixed when required.{" "}
             </span>
-            <span>Nimzo, the factory, either ships it if it is safe or fixes it when it is not.</span>
+            <span>Nimzo, the factory, either ships it if safe, or fixes it if needed.</span>
           </p>
         </div>
       </Frame>

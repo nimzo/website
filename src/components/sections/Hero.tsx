@@ -30,7 +30,7 @@ export function Hero() {
               Let developers safely build infrastructure <em>within your standards.</em>
             </h1>
             <p data-intro="lead" className="max-w-[520px] text-[17px] leading-[1.5] text-muted sm:text-[19px]">
-              Infrastructure factory: A request goes in. Running infrastructure comes out, checked deterministically against your rules (using OPA) and fixed if it needs it.
+              Nimzo is an infrastructure factory. A request goes in. Running infrastructure comes out, deterministically checked against your rules and fixed where needed.
             </p>
             <div data-intro="cta" className="flex flex-wrap items-center gap-3 pt-2">
               <JoinButton from="hero" href="#join" onDark>
@@ -38,7 +38,7 @@ export function Hero() {
               </JoinButton>
             </div>
             <p data-intro="meta" className="mono-label pt-3 font-normal text-subtle">
-              IaC on GitHub · Nothing to migrate
+              Powered by OPA · No Rego required
             </p>
           </div>
 

@@ -109,7 +109,9 @@ sign-ups a date, a place or a conversation, so copy must not promise one either.
   On 15 December 2026 the owner rewrote the home page statement ("Why Nimzo") by hand in the same direction: every
   infrastructure request is captured, and Nimzo, "the factory", ships a change or fixes it. The same day the owner
   rewrote the hero lead the same way ("A request goes in. Running infrastructure comes out…") and wrote "IaC" where
-  the hero's meta line and the first station named Terraform and OpenTofu. The "Nothing to migrate." card and
+  the hero's meta line and the first station named Terraform and OpenTofu. On 16 December 2026 the owner replaced
+  the meta line with "Powered by OPA · No Rego required" and shortened the statement's last sentence to "ships it
+  if safe, or fixes it if needed". The "Nothing to migrate." card and
   `llms.txt` still name the two tools, and the OPA comparison still says Nimzo checks Terraform and OpenTofu changes
   only.
   "What it is" and "How it works" above still describe the pull request check on Terraform and OpenTofu stacks only.
