@@ -57,7 +57,7 @@ Production only, or every preview deployment writes to the same list:
 
 Never put the token in a committed file; `.env*` files are ignored by git, and `.env.example` lists the names.
 
-The database is "Nimzo wait list" in the Brainboard Notion workspace, under Nimzo > Design partners list
+The database is "Nimzo website wait list" in the Brainboard Notion workspace, under Nimzo > Design partners list
 (https://app.notion.com/p/433063b2a65f814da292eae992938129). It holds personal data, and everyone who can open that
 page can read it: keep the page shared with the people who work the list, not with the whole workspace. Its columns are
 filled by name (`columns()` in `waitlist-store.ts`). If a column is renamed, removed or retyped in Notion, sign-ups are still saved, as rows with
@@ -68,13 +68,16 @@ not fill (a status, notes, an owner) can be added freely. Each row's page holds 
 
 From the form, all required: name, work email, role, number of developers, industry, infrastructure as code tool,
 one or more clouds, and how they heard about Nimzo. In the database these are the columns Name, Email, Role,
-Developers, Industry, Infrastructure as code, Cloud provider (a multi-select) and How you heard about Nimzo. The
-Company and Cloud columns are from the form's first version, which asked for the company and for one cloud: rows
-from before the change have them, new rows leave them empty.
+Developers, Industry, Infrastructure as code, Cloud provider (a multi-select) and How you heard about Nimzo: the
+first eight columns of the "All sign-ups" view, in the form's order. Four are not named like the form's labels
+(Work email, Developers in your company, IaC, Cloud); each one's description in Notion gives the label. The database
+has no other answer columns. Company and Cloud, from the form's first version (it asked for the company and for one
+cloud), were deleted on 21 December 2026, when no row had a value in either.
 
-A question that changes type gets a new column, not a retyped one (Cloud provider was added beside Cloud). The site
-that is live keeps writing the old shape until the new one is deployed, and Notion refuses a value of the wrong
-type, so retyping a column in place breaks one side or the other. Add the column, deploy, then delete the old one.
+A question that changes type gets a new column, not a retyped one (Cloud provider was added beside Cloud, and Cloud
+was deleted ten days later). The site that is live keeps writing the old shape until the new one is deployed, and
+Notion refuses a value of the wrong type, so retyping a column in place breaks one side or the other. Add the
+column, deploy, then delete the old one.
 
 Added by the site, without asking. The form does not mention them: its line about what is kept was removed on 12
 December 2026 (see "The waitlist" in [product.md](product.md)).

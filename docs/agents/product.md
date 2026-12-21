@@ -80,8 +80,8 @@ sign-ups a date, a place or a conversation, so copy must not promise one either.
   owner had it removed that day; what the site records did not change. Nothing on the site now tells a visitor what
   is recorded (see "Privacy policy" under the open questions). Do not put the line back, and do not record anything
   more, without asking.
-- **Where it goes:** the Notion database "Nimzo wait list". Setup, and the full list of what is recorded, are in
-  [workflow.md](workflow.md).
+- **Where it goes:** the Notion database "Nimzo website wait list". Setup, and the full list of what is recorded,
+  are in [workflow.md](workflow.md).
 
 ## Open questions (do not settle them in copy on your own)
 
