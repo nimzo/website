@@ -538,6 +538,7 @@ dialog.sheet h1:focus-visible {
   font-size: 14px;
   line-height: 1.6;
   color: #d4d4d4;
+  color-scheme: dark; /* its scrollbar is drawn for a dark box */
 }
 .prose-nimzo pre code {
   background: none;
