@@ -89,6 +89,10 @@ December 2026 (see "The waitlist" in [product.md](product.md)).
 - the kind of device (computer, phone or tablet), operating system, browser, processor type, phone model when the
   browser gives one, screen and window size, time zone, languages, and the raw User-Agent.
 
+The `utm_*` tags leave the address bar once Plausible and Vercel have counted the visit (`src/lib/strip-utm.ts`), so a
+copied link does not carry them. The form still records them, from the address the page was requested with. After a
+reload they are gone.
+
 A browser never says whether a computer is a laptop or a desktop, nor its make. Deliberately not collected: anything
 that fingerprints a browser (canvas, fonts, graphics card, memory), precise location, cookies or any identifier
 stored on the device. Nothing is recorded for visitors who do not send the form, apart from the two anonymous

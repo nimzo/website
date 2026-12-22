@@ -3,8 +3,13 @@ import type { Visit } from "@/lib/waitlist";
 // The first page of this visit and the address that led to it, noted when the site's script loads and kept in memory
 // only: nothing is written to the visitor's device, and it leaves the browser only if they send the waitlist form.
 // It survives moving between pages of the site (they do not reload) and is gone when the tab reloads or closes.
-const first =
-  typeof window === "undefined" ? null : { landing: location.pathname + location.search, referrer: document.referrer, at: Date.now() };
+// The landing address is the one the page was requested with: the utm_* tags leave the address bar after the page loads
+// (src/lib/strip-utm.ts), possibly before this runs.
+const landing = () => {
+  const { pathname, search } = new URL(performance.getEntriesByType("navigation")[0]?.name ?? location.href);
+  return pathname + search;
+};
+const first = typeof window === "undefined" ? null : { landing: landing(), referrer: document.referrer, at: Date.now() };
 
 type UAData = { getHighEntropyValues?: (hints: string[]) => Promise<Record<string, string | undefined>> };
 
