@@ -73,7 +73,8 @@ there, it is not doing its job.
   matching chip lit; an orange scan reads the audit sheet row by row; the gate takes a block in, turns it orange and
   sends it out with a check; the three slabs close into one and open again. The rule card slides in from the corner
   and the access card from the bottom, and both stay.
-- **FAQ:** accordion height animates with `swap`; opening is longer and softer than closing.
+- **FAQ:** accordion height animates with `swap`; opening is longer and softer than closing, and with reduced motion
+  it changes at once. A closed answer is `hidden="until-found"`, so find-in-page still finds it and opens it.
 - **Closing card:** rises into place while its orange light comes up from below.
 - **Nav:** hides while scrolling down, returns on the way up, on the home page and in blog articles (it stays on
   the blog index and the 404 page). It stays for the first 320px of the page, leaves in `DUR.leave` with
@@ -119,10 +120,9 @@ full, drawings and mock-ups show their final still frame, the nav stays in place
 dimming appear at once. The markup of every animated component is its final frame, and the script hides and plays
 it; keep it that way so no-JS and reduced motion both show everything.
 
-Known gap, not fixed yet: on the home page at 1280px and wider, reduced motion is not respected. The stage still
-pins and the nav still hides, because the motion branch in Choreography is a `gsap.matchMedia()` with two conditions
-(`motion` and `wide`) and such a branch runs when either one matches; it never checks `motion`. Below 1280px, and in
-blog articles at every width, reduced motion behaves as described above.
+The motion branch in Choreography is a `gsap.matchMedia()` with two conditions (`motion` and `wide`), and such a
+branch runs when either one matches, so it returns at once when `motion` is false. Without that check, reduced motion
+at 1280px and wider still pinned the stage and hid the nav.
 
 ## How to check motion
 

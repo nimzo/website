@@ -95,7 +95,8 @@ export function Hero() {
                 src={heroShot}
                 alt="Nimzo threads for the Korva workspace: pull requests from people and agents with their status, and the open thread for pull request #1287, “Add invoice export bucket”, where two policies block the merge and a fix is ready."
                 sizes="(min-width: 1440px) 1184px, 92vw"
-                priority
+                loading="eager"
+                fetchPriority="high"
                 className="block h-auto w-full"
               />
             </div>

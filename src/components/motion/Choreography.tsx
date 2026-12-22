@@ -39,7 +39,9 @@ export function Choreography() {
       });
 
       mm.add({ motion: "(prefers-reduced-motion: no-preference)", wide: "(min-width: 1280px)" }, (ctx) => {
-        const { wide } = ctx.conditions as { wide: boolean };
+        const { motion, wide } = ctx.conditions as { motion: boolean; wide: boolean };
+        // a branch with several conditions runs when any one of them matches: a wide screen alone is no reason to move
+        if (!motion) return;
 
         /* ---------- page enter: the hero builds itself ---------- */
         const intro = (k: string) => $$(`[data-intro="${k}"]`);

@@ -61,7 +61,7 @@ function Field({ id, label, error, several = false, wide = false, children }: { 
 export function WaitlistDialog() {
   const dialog = useRef<HTMLDialogElement>(null);
   const form = useRef<HTMLFormElement>(null);
-  const thanks = useRef<HTMLHeadingElement>(null);
+  const thanks = useRef<HTMLHeadingElement>(null); // the dialog is its own window: its heading is an h1
   const opened = useRef(0);
   const pressedOutside = useRef(false);
   const id = useId();
@@ -218,9 +218,9 @@ export function WaitlistDialog() {
                 <span className="grid size-10 place-items-center rounded-[11px] bg-pass-soft text-pass">
                   <Icon name="checkCircle" size={22} />
                 </span>
-                <h2 id={`${id}-title`} ref={thanks} tabIndex={-1} className="display text-[30px] leading-[1.05] sm:text-[36px]">
+                <h1 id={`${id}-title`} ref={thanks} tabIndex={-1} className="display text-[30px] leading-[1.05] sm:text-[36px]">
                   You’re on <em>the list.</em>
-                </h2>
+                </h1>
                 <p className="max-w-[440px] text-[16px] leading-[1.5] text-muted">
                   We’ll write to <span className="break-all text-fg">{email}</span> when we open access.
                 </p>
@@ -235,9 +235,9 @@ export function WaitlistDialog() {
             ) : (
               <form ref={form} noValidate onSubmit={submit} onChange={edited} className="flex flex-col gap-6">
                 <div className="pr-10">
-                  <h2 id={`${id}-title`} className="display text-[30px] leading-[1.05] sm:text-[36px]">
+                  <h1 id={`${id}-title`} className="display text-[30px] leading-[1.05] sm:text-[36px]">
                     Join the <em>waitlist.</em>
-                  </h2>
+                  </h1>
                 </div>
 
                 <div className="grid gap-4 sm:grid-cols-2">
