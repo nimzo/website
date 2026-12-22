@@ -1,27 +1,43 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { DUR, EASE, gsap, useGSAP } from "@/lib/gsap";
 
 export type FaqEntry = { q: string; a: string[] };
 
-function Item({ q, a, html, open, onToggle, id }: { q: string; a: string[]; html?: boolean; open: boolean; onToggle: () => void; id: string }) {
+function Item({ q, a, html, open, onToggle, onFound, id }: { q: string; a: string[]; html?: boolean; open: boolean; onToggle: () => void; onFound: () => void; id: string }) {
   const panel = useRef<HTMLDivElement>(null);
+  const isOpen = useRef(open);
 
-  // Height follows content; opening is longer and softer than closing.
+  // Height follows content; opening is longer and softer than closing. With reduced motion it changes at once.
+  // A closed answer is hidden="until-found": out of the tab order and the accessibility tree, but the browser's
+  // find-in-page still matches it and opens it (`beforematch`). Where until-found is unsupported it acts as plain hidden.
   useGSAP(
     () => {
       const el = panel.current!;
+      isOpen.current = open;
+      const d = window.matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 1;
       if (open) {
-        gsap.fromTo(el, { height: el.offsetHeight }, { height: "auto", duration: DUR.short, ease: EASE.swap });
-        gsap.fromTo(el.firstElementChild, { autoAlpha: 0, y: 8 }, { autoAlpha: 1, y: 0, duration: DUR.short, ease: EASE.enter, delay: 0.08 });
+        el.removeAttribute("hidden");
+        gsap.fromTo(el, { height: el.offsetHeight }, { height: "auto", duration: DUR.short * d, ease: EASE.swap });
+        gsap.fromTo(el.firstElementChild, { autoAlpha: 0, y: 8 }, { autoAlpha: 1, y: 0, duration: DUR.short * d, ease: EASE.enter, delay: 0.08 * d });
       } else {
-        gsap.to(el, { height: 0, duration: DUR.leave, ease: EASE.swap });
-        gsap.to(el.firstElementChild, { autoAlpha: 0, duration: DUR.micro, ease: EASE.leave });
+        gsap.to(el, { height: 0, duration: DUR.leave * d, ease: EASE.swap, onComplete: () => !isOpen.current && el.setAttribute("hidden", "until-found") });
+        gsap.to(el.firstElementChild, { opacity: 0, duration: DUR.micro * d, ease: EASE.leave });
       }
     },
     { dependencies: [open], scope: panel },
   );
+
+  useEffect(() => {
+    const el = panel.current!;
+    const found = () => {
+      gsap.set(el, { height: "auto" }); // the browser scrolls to the match right after this event
+      onFound();
+    };
+    el.addEventListener("beforematch", found);
+    return () => el.removeEventListener("beforematch", found);
+  }, [onFound]);
 
   return (
     <div className="border-b border-line">
@@ -59,7 +75,7 @@ export function FaqList({ items, html = false, idPrefix = "faq" }: { items: FaqE
   return (
     <>
       {items.map((it, i) => (
-        <Item key={it.q} id={`${idPrefix}-${i}`} q={it.q} a={it.a} html={html} open={open === i} onToggle={() => setOpen(open === i ? -1 : i)} />
+        <Item key={it.q} id={`${idPrefix}-${i}`} q={it.q} a={it.a} html={html} open={open === i} onToggle={() => setOpen(open === i ? -1 : i)} onFound={() => setOpen(i)} />
       ))}
     </>
   );
