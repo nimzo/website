@@ -370,7 +370,7 @@ dialog.sheet .round:focus-visible {
   border-radius: 9999px;
 }
 dialog.sheet:focus-visible,
-dialog.sheet h2:focus-visible {
+dialog.sheet h1:focus-visible {
   outline: none;
 }
 
