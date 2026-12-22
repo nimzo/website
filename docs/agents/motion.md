@@ -119,10 +119,9 @@ full, drawings and mock-ups show their final still frame, the nav stays in place
 dimming appear at once. The markup of every animated component is its final frame, and the script hides and plays
 it; keep it that way so no-JS and reduced motion both show everything.
 
-Known gap, not fixed yet: on the home page at 1280px and wider, reduced motion is not respected. The stage still
-pins and the nav still hides, because the motion branch in Choreography is a `gsap.matchMedia()` with two conditions
-(`motion` and `wide`) and such a branch runs when either one matches; it never checks `motion`. Below 1280px, and in
-blog articles at every width, reduced motion behaves as described above.
+The motion branch in Choreography is a `gsap.matchMedia()` with two conditions (`motion` and `wide`), and such a
+branch runs when either one matches, so it returns at once when `motion` is false. Without that check, reduced motion
+at 1280px and wider still pinned the stage and hid the nav.
 
 ## How to check motion
 
