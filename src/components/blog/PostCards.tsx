@@ -17,8 +17,8 @@ const DRAWINGS: Record<string, IlloName> = {
 
 /**
  * Article cards, in 3, 2 or 1 columns: date, title, author. Used by the blog index and by "Read next" under every
- * article. `feature`: the first card leads. It says so when its article is the `featured` one, it shows the description,
- * and from 576px of its own width a larger title and a drawing.
+ * article. `feature`: the first card leads. It shows the description, and from 576px of its own width a larger title and
+ * a drawing.
  */
 export function PostCards({ posts, heading: H = "h3", feature = false, className = "" }: { posts: Post[]; heading?: "h2" | "h3"; feature?: boolean; className?: string }) {
   // The first card takes the room the others would leave empty, so the grid always ends flush: before ten cards in three
@@ -38,15 +38,9 @@ export function PostCards({ posts, heading: H = "h3", feature = false, className
             <Link href={`/blog/${p.slug}`} className={`group flex h-full flex-col gap-8 ${TILE} transition-colors duration-300 hover:bg-bg`}>
               <span className="flex flex-1 flex-col @xl:flex-row @xl:items-center @xl:justify-between @xl:gap-8">
                 <span className="flex max-w-[460px] flex-col gap-3 self-stretch">
-                  <span className="mono-label flex flex-wrap items-center gap-x-3 gap-y-1.5 text-muted">
-                    {leads && p.featured && (
-                      <span className="flex items-center gap-2 text-fg">
-                        <span className="size-1.5 rounded-full bg-accent" />
-                        Featured
-                      </span>
-                    )}
-                    <time dateTime={p.date.toISOString().slice(0, 10)}>{formatDate(p.date)}</time>
-                  </span>
+                  <time dateTime={p.date.toISOString().slice(0, 10)} className="mono-label text-muted">
+                    {formatDate(p.date)}
+                  </time>
                   <H className={`text-pretty text-[22px] font-medium leading-[1.25] tracking-[-0.02em] text-fg ${leads ? "@xl:text-balance @xl:text-[28px] @xl:leading-[1.06] @xl:tracking-[-0.035em] @2xl:text-[34px]" : ""}`}>{p.title}</H>
                   {leads && <span className="text-pretty text-[15px] leading-[1.5] text-muted @xl:pt-1">{p.description}</span>}
                 </span>

@@ -158,10 +158,11 @@ every article as a card (`PostCards`), and the closing card.
 
 - A card is the home page's card, as one link: date, title, author and a round arrow button. On hover the card's ground
   goes from `tile` to `bg` and the button fills with ink. 3, 2 or 1 columns.
-- The first card leads. It is the article marked `featured` (see "Writing an article" in [seo.md](seo.md)), and its card
-  says so before the date, beside an orange dot; when no article is marked it is the newest one. It always shows the
-  article's description, and from 576px of its own width a larger title (28px, 34px from 672px) and a drawing chosen by
-  the article's first tag (`DRAWINGS`).
+- The first card leads. It is the article marked `featured` (see "Writing an article" in [seo.md](seo.md)), or the
+  newest one when none is marked. It always shows the article's description, and from 576px of its own width a larger
+  title (28px, 34px from 672px) and a drawing chosen by the article's first tag (`DRAWINGS`). Its place and its size are
+  all that says it is featured: the product owner had the word "Featured" and its orange dot taken off on 23 December
+  2026.
 - The grid ends flush however many articles there are. The card that leads is never the size of the others: with three
   columns it is two of them wide, or two wide and two rows high, or a whole row; with two columns it is a whole row, and
   the last card is one too when it would stand alone. Under "Read next" no card leads: the first one only takes the

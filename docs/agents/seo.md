@@ -57,10 +57,10 @@ in `PICTURES` in `src/components/blog/Author.tsx`; someone who is not there gets
 someone's name, and show their face, only when they ask for it. An article without the line is by "Nimzo team", the
 company: its mark, and the organisation in the structured data.
 
-`featured: true` puts an article first on the blog index, with "Featured" on its card, and keeps it there when newer
-ones come out. One article has it at a time: to feature another, move the line. (If two have it, the newer one leads. If
-none has it, the newest article leads, without the word.) It changes the index only: the sitemap, the feed and
-`llms.txt` stay in the order of the dates.
+`featured: true` puts an article first on the blog index, on the large card, and keeps it there when newer ones come
+out. One article has it at a time: to feature another, move the line. (If two have it, the newer one leads. If none has
+it, the newest article does.) It changes the index only: the sitemap, the feed and `llms.txt` stay in the order of the
+dates.
 
 The first of the `tags` counts most: it is the article's section for search engines, and it picks the drawing on the
 card that leads the index (`DRAWINGS` in `PostCards.tsx`; a tag with no line there gets the drawing of a request). All

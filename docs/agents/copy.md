@@ -57,7 +57,6 @@ check:design` says so for the page it looks at.
 | Waitlist form: the two messages when a sign-up cannot be saved | `src/app/api/waitlist/route.ts` (the first is also in `WaitlistDialog.tsx`) |
 | Page titles and descriptions (search results, social cards) | `src/lib/site.ts`; rules in [seo.md](seo.md) |
 | Blog index heading and lead | `src/app/blog/page.tsx` |
-| "Featured", on the blog index's first card | `src/components/blog/PostCards.tsx` |
 | An article, its title and the title's accent | `content/blog/*.md` |
 | The words in an article's diagrams | `src/components/blog/ArticleFigure.tsx`; a diagram's title and caption are in the article |
 | The card beside an article (it repeats the closing card) | `src/components/blog/ArticleCta.tsx` |
@@ -145,7 +144,8 @@ check:design` says so for the page it looks at.
 - "Infrastructure factory", the blog's featured article (23 December 2026): the product owner's own text, with only its
   slips of spelling and grammar corrected, and the owner's own two diagrams. Do not reword either without asking. These
   words were added with it and the owner has not read them yet: the accent on "factory", the description, the three
-  tags, "Featured" on its card, and "cleared or approved" on the first diagram's last arrow, which only a phone shows.
+  tags, and "cleared or approved" on the first diagram's last arrow, which only a phone shows. Its card said "Featured"
+  for a few hours; the owner had the word removed. Do not put it back without asking.
 - Blog, the author: every article is signed by the same person, with their picture, as the product owner asked on 23
   December 2026. Until then they were by "Nimzo team".
 - The general term "infrastructure governance" can still appear in running text where it does not name Nimzo (one
