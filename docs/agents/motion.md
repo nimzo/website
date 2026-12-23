@@ -59,8 +59,9 @@ there, it is not doing its job.
   2026).
 - **Hero drawing (`LaneAnimated`):** a line of four steps that work at the same time; then the belt moves every
   block one slot on, and it starts again.
-  1. A request card lands on one of three docks (a ticketing system, the IDE, a chat). The dock's sign lights up,
-     and so do its name and icon on the "Request captured" chip. The card slides to the middle dock.
+  1. A request card lands on one of three docks (a ticketing system, the IDE, a chat). The dock's sign turns black
+     and its icon white (the product owner's choice of 23 December 2026; the icon was orange until then), and its
+     name and icon light up on the "Request captured" chip. The card slides to the middle dock.
   2. On the build pad the card rises into a block while three lines of code are drawn on it.
   3. Under the gate a beam of light reads the block from top to bottom, and the gate gives its verdict. The gate's
      chip ("Deterministic policy check") says it in words: the verdict's name lights and its tile lands like a

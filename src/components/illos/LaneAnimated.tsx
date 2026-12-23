@@ -562,7 +562,7 @@ export function LaneAnimated({ className = "", dock = 2 }: { className?: string;
       </g>
       <IlloPaths paths={L.front} />
       <IlloPaths paths={L.frameFront} />
-      {/* the signs behind the docks face the viewer; the one whose request came in last is lit */}
+      {/* the signs behind the docks face the viewer; the one whose request came in last is lit: dark, its icon in white */}
       {SIGNS.map(([x, y], k) => (
         <g key={k} transform={`translate(${x} ${y})`}>
           <g data-sign={k}>
@@ -570,7 +570,7 @@ export function LaneAnimated({ className = "", dock = 2 }: { className?: string;
             <path d={SIGN_ICONS[k]} fill="var(--illo-edge)" transform={icon(16)} />
             <g data-on opacity={k === dock ? 1 : 0}>
               <circle r={SIGN_R} fill="var(--illo-edge)" stroke="var(--illo-edge)" strokeWidth={1.25} vectorEffect="non-scaling-stroke" />
-              <path d={SIGN_ICONS[k]} fill="var(--accent)" transform={icon(16)} />
+              <path d={SIGN_ICONS[k]} fill="var(--card)" transform={icon(16)} />
             </g>
           </g>
         </g>
