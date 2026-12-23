@@ -139,7 +139,7 @@ reflow; their card must keep that aspect or crop them deliberately.
   avatar with the name centred beside it, no tagline). For "Nimzo team" the avatar, here and in the byline, is
   `nimzo-mark-light.svg`: the mark in the footer logo's colours, for light backgrounds.
 - **Read next:** a band across the page section, ruled by two hairlines 40px apart (`inset-x-0`), a mono label with
-  an orange tick, and three related articles as cards (`PostCards`: bordered, square-cornered cards with a 16px gap,
+  an orange tick, and three related articles as cards (`PostCards`: bordered cards with `rounded-2xl` corners and a 16px gap,
   20px from 1024px; 3, 2 or 1 columns; date, title, author). The blog index lists every article with the same cards.
 - Tables in articles: cells wrap between words only (never inside a word), the first column (row labels) stays on
   one line, and a table wider than the reading column scrolls sideways inside its own box. Up to 640px the labels

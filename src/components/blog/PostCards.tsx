@@ -12,7 +12,7 @@ export function PostCards({ posts, heading: H = "h3", className = "" }: { posts:
         <li key={p.slug}>
           <Link
             href={`/blog/${p.slug}`}
-            className="group flex h-full flex-col gap-3 border border-line bg-bg p-6 transition-colors duration-300 hover:border-line-strong hover:bg-card"
+            className="group flex h-full flex-col gap-3 rounded-2xl border border-line bg-bg p-6 transition-colors duration-300 hover:border-line-strong hover:bg-card"
           >
             <time dateTime={p.date.toISOString().slice(0, 10)} className="mono-label text-[10px] tracking-[0.08em] text-subtle">
               {formatDate(p.date)}
