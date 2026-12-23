@@ -133,7 +133,7 @@ function Drawing({ name, width, svgRef }: { name: BentoIlloName; width: number; 
       viewBox={d.viewBox}
       width={width}
       height={Math.round((width * d.h) / d.w)}
-      className="illo"
+      className="illo h-auto max-w-full"
       data-illo={name}
       aria-hidden="true"
       focusable="false"

@@ -50,7 +50,8 @@ Run these, in order, and fix what fails before you call the work done:
 
 ```bash
 npm run check          # eslint + production build (TypeScript included)
-npm run check:layout   # no sideways scroll at 14 widths, no page errors, the waitlist form fits, reduced motion too
+npm run check:layout   # home, blog index and an article: no sideways scroll at 14 widths, nothing cut off by the
+                       # screen's edge, no page errors, the waitlist form fits, reduced motion too
 ```
 
 Then look at it. Start `npm run dev` and check the section you changed at 1440×900 and at 390px wide, scrolling
@@ -91,7 +92,7 @@ docs/agents/        the docs listed above
 npm install
 npm run dev            # http://localhost:3000
 npm run check          # lint + build
-npm run check:layout   # after a build: sideways scroll, page errors, the waitlist form
+npm run check:layout   # after a build: sideways scroll, cut-off content, page errors, the waitlist form
 npm run illos          # regenerate the drawing data from scripts/
 ```
 

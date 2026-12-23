@@ -43,8 +43,9 @@ One example workspace, followed through the whole page:
   timeline)` (see [motion.md](motion.md)).
 - The markup is the final frame. The script sets the start state and plays the sequence; reduced motion shows the
   final frame.
-- Mock-ups are `aria-hidden`; the station's `alt` text in `FastLane.tsx` describes what the mock-up shows. Update it
-  when the content changes.
+- Mock-ups are `aria-hidden`; the box around them is an image to a screen reader, named by the station's `alt` text in
+  `FastLane.tsx`, which describes what the mock-up shows. Update it when the content changes: it is not visible on
+  the page, so nothing else will tell you it is out of date.
 
 `public/shots/*.webp` are 2× exports of the same screens from Figma (the hero window, the bento rule card's older
 version, and still fallbacks). Re-export them from Figma rather than editing them.

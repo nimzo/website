@@ -116,7 +116,10 @@ asking.
 
 ## Responsive
 
-Check every visual change at 390px, 768px, 1280px and 1440px at least, and run `npm run check:layout`. Mock-ups are
+Check every visual change at 390px, 768px, 1280px and 1440px at least, and run `npm run check:layout`. A grid whose
+children have a fixed width (a drawing, a mock-up, a long code line) needs `grid-cols-1` on a phone: without it the
+one column is as wide as its widest child and runs off the screen, cut off rather than scrolled. The bento cards did
+this under 398px until 23 December 2026. Mock-ups are
 drawn on a 676×626 canvas and scaled to their card (`fitCanvas` in `src/components/mocks/fit.ts`), so they never
 reflow; their card must keep that aspect or crop them deliberately.
 

@@ -62,7 +62,7 @@ const STATIONS: Station[] = [
     illoW: 168,
     shot: s3,
     mock: "verdict",
-    alt: "Two blocking findings on modules/billing/s3.tf: the invoice bucket accepts public ACLs, and it uses S3-managed keys instead of the billing KMS key.",
+    alt: "Two runs check modules/billing/s3.tf against “S3 buckets are not public”: run #1 sets the ACL to public-read, run #2 to authenticated-read. The values differ; the reason and the verdict are the same, blocked.",
     glows: [[-147, 54, 989, 752], [544, 567, 1042, 793]],
   },
   {
@@ -178,7 +178,7 @@ export function FastLane() {
 
                   <div className="relative min-h-[320px] sm:min-h-[460px] lg:min-h-0">
                     {s.mock ? (
-                      <div data-card-shot className="absolute inset-0">
+                      <div data-card-shot role="img" aria-label={s.alt} className="absolute inset-0">
                         {s.mock === "intention" ? (
                           <IntentionMock />
                         ) : s.mock === "rules" ? (

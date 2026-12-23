@@ -8,8 +8,9 @@
 3. Make the smallest change that does the whole job. Reuse what exists.
 4. Verify:
    - `npm run check` (lint and production build, which type-checks).
-   - `npm run check:layout` (after the build): no sideways scroll at 14 widths, no page errors, the waitlist form
-     fits the screen, reduced motion too.
+   - `npm run check:layout` (after the build), on the home page, the blog index and one article: no sideways scroll
+     at 14 widths, nothing cut off by the edge of the screen, no page errors, the waitlist form fits the screen,
+     reduced motion too. A new kind of page goes in the script's `PATHS`.
    - Look at it: 1440×900, a tall screen (1866×1300), 390px, and reduced motion. Scroll into the section and back
      out. For motion, watch it or record frames.
 5. Update the docs in `docs/agents/` if a decision changed.

@@ -46,7 +46,8 @@ export function Bento() {
           </h2>
         </header>
 
-        <div data-reveal-group data-bento className="mt-16 grid gap-4 md:grid-cols-2 xl:grid-cols-3">
+        {/* grid-cols-1 (minmax(0,1fr)): without it a phone's one column is as wide as the widest drawing and leaves the screen */}
+        <div data-reveal-group data-bento className="mt-16 grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-3">
           <div className="flex flex-col gap-4">
             <Card title="Rules from what you already have." body="Write a rule in a sentence, bring your Rego, or let Nimzo draft rules from what your repos already do." className="min-h-[411px]">
               {/* a rule Nimzo drafted from Korva's pull request comments: anchored bottom right, cropped by the card */}
