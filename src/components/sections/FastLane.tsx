@@ -6,7 +6,7 @@ import s4 from "../../../public/shots/station-4-fix.webp";
 import s5 from "../../../public/shots/station-5-production.webp";
 import { Illo } from "@/components/illos/Illo";
 import type { IlloName } from "@/components/illos/data";
-import { Section, SectionHead } from "@/components/ui/primitives";
+import { Section, SectionHead, StageCard } from "@/components/ui/primitives";
 import { IntentionMock } from "@/components/mocks/IntentionMock";
 import { RulesMock } from "@/components/mocks/RulesMock";
 import { VerdictMock } from "@/components/mocks/VerdictMock";
@@ -24,7 +24,7 @@ type Station = {
   /** a live, animated rebuild of the shot (replaces the image) */
   mock?: "intention" | "rules" | "verdict" | "fix" | "production";
   alt: string;
-  /** The two orange glows inside the card, in the 1106 x 430 core's coordinates (from Figma). */
+  /** Where the card's two orange glows are (see StageCard). */
   glows: [number, number, number, number][];
 };
 
@@ -91,14 +91,6 @@ const STATIONS: Station[] = [
   },
 ];
 
-const glowStyle = ([x, y, w, h]: number[]) => ({
-  left: `${(x / 1106) * 100}%`,
-  top: `${(y / 430) * 100}%`,
-  width: `${(w / 1106) * 100}%`,
-  height: `${(h / 430) * 100}%`,
-  background: "radial-gradient(closest-side, rgb(255 86 17 / 0.4), rgb(230 116 69 / 0))",
-});
-
 export function FastLane() {
   return (
     <Section id="how-it-works" ground="graphite">
@@ -140,57 +132,48 @@ export function FastLane() {
       <ol data-stations className="flex flex-col gap-5 [perspective:1800px]">
         {STATIONS.map((s, i) => (
           <li key={s.key} data-station={i} className="relative">
-            <article
-              data-card
-              className="rounded-[30px] border border-line bg-card p-1.5 shadow-[0_30px_60px_-30px_rgb(0_0_0/0.6)] will-change-transform"
-            >
-              <div className="relative grid overflow-hidden rounded-[24px] bg-sunken lg:h-[626px] lg:grid-cols-[430px_1fr]">
-                {s.glows.map((g, k) => (
-                  <span key={k} aria-hidden data-card-glow className="pointer-events-none absolute rounded-full" style={glowStyle(g)} />
-                ))}
-
-                <div className="relative flex flex-col justify-between gap-10 p-8 sm:p-10">
-                  <div className="flex items-center gap-3">
-                    <span className="mono-label font-medium text-subtle">{String(i + 1).padStart(2, "0")} / 05</span>
-                    <span className="h-px w-6 bg-line-strong" />
-                    <span className="mono-label tracking-[0.1em] text-accent-ink">{s.label}</span>
-                  </div>
-                  <div data-card-copy className="flex flex-col gap-4">
-                    <div className="pb-2">
-                      <Illo name={s.illo} width={s.illoW} />
-                    </div>
-                    <h3 className="display text-[28px] leading-[1.06] tracking-[-0.028em] sm:text-[34px]">{s.title}</h3>
-                    <p className="max-w-[350px] text-[16px] leading-[1.5] text-muted">{s.body}</p>
-                  </div>
+            <StageCard data-card glows={s.glows} cells="lg:h-[626px] lg:grid-cols-[430px_1fr]" className="will-change-transform">
+              <div className="relative flex flex-col justify-between gap-10 p-8 sm:p-10">
+                <div className="flex items-center gap-3">
+                  <span className="mono-label font-medium text-subtle">{String(i + 1).padStart(2, "0")} / 05</span>
+                  <span className="h-px w-6 bg-line-strong" />
+                  <span className="mono-label tracking-[0.1em] text-accent-ink">{s.label}</span>
                 </div>
-
-                <div className="relative min-h-[320px] sm:min-h-[460px] lg:min-h-0">
-                  {s.mock ? (
-                    <div data-card-shot role="img" aria-label={s.alt} className="absolute inset-0">
-                      {s.mock === "intention" ? (
-                        <IntentionMock />
-                      ) : s.mock === "rules" ? (
-                        <RulesMock />
-                      ) : s.mock === "verdict" ? (
-                        <VerdictMock />
-                      ) : s.mock === "fix" ? (
-                        <FixMock />
-                      ) : (
-                        <ProductionMock />
-                      )}
-                    </div>
-                  ) : (
-                  <Image
-                    data-card-shot
-                    src={s.shot}
-                    alt={s.alt}
-                    sizes="(min-width: 1024px) 676px, 92vw"
-                    className="absolute inset-0 h-full w-full object-cover object-left-top"
-                  />
-                  )}
+                <div data-card-copy className="flex flex-col gap-4">
+                  <div className="pb-2">
+                    <Illo name={s.illo} width={s.illoW} />
+                  </div>
+                  <h3 className="display text-[28px] leading-[1.06] tracking-[-0.028em] sm:text-[34px]">{s.title}</h3>
+                  <p className="max-w-[350px] text-[16px] leading-[1.5] text-muted">{s.body}</p>
                 </div>
               </div>
-            </article>
+
+              <div className="relative min-h-[320px] sm:min-h-[460px] lg:min-h-0">
+                {s.mock ? (
+                  <div data-card-shot role="img" aria-label={s.alt} className="absolute inset-0">
+                    {s.mock === "intention" ? (
+                      <IntentionMock />
+                    ) : s.mock === "rules" ? (
+                      <RulesMock />
+                    ) : s.mock === "verdict" ? (
+                      <VerdictMock />
+                    ) : s.mock === "fix" ? (
+                      <FixMock />
+                    ) : (
+                      <ProductionMock />
+                    )}
+                  </div>
+                ) : (
+                <Image
+                  data-card-shot
+                  src={s.shot}
+                  alt={s.alt}
+                  sizes="(min-width: 1024px) 676px, 92vw"
+                  className="absolute inset-0 h-full w-full object-cover object-left-top"
+                />
+                )}
+              </div>
+            </StageCard>
           </li>
         ))}
       </ol>

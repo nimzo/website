@@ -67,8 +67,9 @@ measured on the home page. This file records what was decided and why.
 ## Components to reuse
 
 - `Section` (ground, space above and below, guides, frame), `SectionHead` (eyebrow, heading, lead), `Card` and its look
-  for a card that is a link (`TILE`), and `ArrowLink` (a quiet link with the site's arrow, or `back` to a list), all in
-  `src/components/ui/primitives.tsx`. The home page's FAQ, bento and "How it works" are made of them too.
+  for a card that is a link (`TILE`), `StageCard` (the dark card with orange glows that holds the product) and
+  `ArrowLink` (a quiet link with the site's arrow, or `back` to a list), all in `src/components/ui/primitives.tsx`. The
+  home page's FAQ, bento and "How it works" are made of them too.
 - `PageShell` in `src/components/sections/`: the nav, the closing card, the footer and the shared motion around every
   page but the home page.
 - `PrimaryButton` (orange pill with an arrow well; `onDark` gives a white label and a black well with a white arrow,
@@ -80,8 +81,8 @@ measured on the home page. This file records what was decided and why.
   it also says which button was clicked, and falls back to the old link where the form is off.
 - `Nav`, `Footer` and `Closing` take `home={false}` on every other page (`PageShell` gives it): the section links
   become `/#how-it-works` and `/#faq`, back to the home page, the closing card loses its `join` id, and the footer drops
-  the "Example data on this page is illustrative." note (those pages show no example data). A bare `#faq` there would
-  point at the current page (an article has its own `#faq`).
+  the "Example data on this page is illustrative." note (a page that does show example data says so itself, under the
+  picture). A bare `#faq` there would point at the current page (an article has its own `#faq`).
 - The nav hides while the page scrolls down on the home page and in blog articles (`<PageShell navHides>`, which
   gives `Nav` its `hides` prop); on the blog index and the 404 page it stays. See [motion.md](motion.md).
 - The nav's Resources menu (`ResourcesMenu`): a 340px paper card below the pill (`rounded-2xl`, hairline border,
@@ -134,12 +135,11 @@ asking.
 
 ## Responsive
 
-Check every visual change at 390px, 768px, 1280px and 1440px at least, and run `npm run check:layout`. A grid whose
+The sizes to look at are in [workflow.md](workflow.md), and `npm run check:layout` measures the rest. A grid whose
 children have a fixed width (a drawing, a mock-up, a long code line) needs `grid-cols-1` on a phone: without it the
 one column is as wide as its widest child and runs off the screen, cut off rather than scrolled. The bento cards did
-this under 398px until 23 December 2026. Mock-ups are
-drawn on a 676×626 canvas and scaled to their card (`fitCanvas` in `src/components/mocks/fit.ts`), so they never
-reflow; their card must keep that aspect or crop them deliberately.
+this under 398px until 23 December 2026. Mock-ups are drawn on a 676×626 canvas and scaled to their card (`fitCanvas`
+in `src/components/mocks/fit.ts`), so they never reflow; their card must keep that aspect or crop them deliberately.
 
 ## On paper
 

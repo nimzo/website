@@ -5,14 +5,21 @@
 1. Read [AGENTS.md](../../AGENTS.md) and the doc for the area you touch.
 2. Find the design: the Figma frame for that section (see [design.md](design.md)) and, for words, the Notion copy
    review (see [copy.md](copy.md)).
-3. Make the smallest change that does the whole job. Reuse what exists.
+3. Make the smallest change that does the whole job. Reuse what exists: a page, a section or a component is built the
+   way the [nimzo-ui skill](../../.claude/skills/nimzo-ui/SKILL.md) says.
 4. Verify:
    - `npm run check` (lint and production build, which type-checks).
-   - `npm run check:layout` (after the build), on the home page, the blog index and one article: no sideways scroll
-     at 14 widths, nothing cut off by the edge of the screen, no page errors, the waitlist form fits the screen,
-     reduced motion too. A new kind of page goes in the script's `PATHS`.
-   - Look at it: 1440×900, a tall screen (1866×1300), 390px, and reduced motion. Scroll into the section and back
-     out. For motion, watch it or record frames.
+   - `npm run check:design` (after the build): text sizes, colours and side margins of the home page, one accent per
+     heading, headings in order, controls with a name and room to tap, nothing hidden without a script, with reduced
+     motion or after the Back button, a complete `<head>`.
+   - `npm run check:layout` (after the build): no sideways scroll at 14 widths, nothing cut off by the edge of the
+     screen, no page errors, the waitlist form fits the screen, reduced motion too.
+   - Both open one page of each kind (`PATHS` at the top of each script): add a new kind of page to both. While you work
+     on one page, check it alone, on the server you have running (`check:layout` takes the same two variables):
+     `ORIGIN=http://localhost:3000 PATHS=/blog npm run check:design`.
+   - Look at it at 1440×900 and 390px, with reduced motion too; at 768 and 1280px when the layout changes there; on a
+     tall screen (1866×1300) when something moves. Scroll into the section and back out. For motion, watch it or record
+     frames.
 5. Update the docs in `docs/agents/` if a decision changed.
 6. Commit with a plain message that says what changed and why. No AI attribution lines.
 
@@ -28,7 +35,8 @@ with the waitlist form off.
 1. Import the repository in Vercel (or `npx vercel` from the project folder) under the Nimzo team.
 2. Framework preset: Next.js. Build command `npm run build`, install command `npm install`, output handled by
    Vercel. Node.js 20 or newer.
-3. Every push to the production branch deploys. Run `npm run check` and `npm run check:layout` before pushing.
+3. Every push to the production branch deploys. Run `npm run check`, `npm run check:design` and `npm run check:layout`
+   before pushing.
 
 ## Analytics
 
@@ -173,7 +181,7 @@ zip -r nimzo-homepage.zip . -x "node_modules/*" ".next/*" ".vercel/*" "*.tsbuild
 ## Tools that help
 
 - `playwright-core` is a dev dependency: use it (with Google Chrome installed) to screenshot or record the page.
-  `scripts/check-layout.mjs` is a working example.
+  `scripts/check-layout.mjs` is a working example, and `scripts/browser.mjs` starts the server and the browser.
 - Figma: the file key is `ehIJfBJlUor8ZlB5R7SpE9`. With the Figma MCP server, read a frame's design context and
   screenshot before building it.
 - Notion: the copy review and FAQ pages linked in [copy.md](copy.md).

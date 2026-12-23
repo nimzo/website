@@ -50,6 +50,11 @@ Frontmatter: `title`, `accent` (the words of the title set in the orange serif, 
 `primary_keyword`, `draft`, and on "Nimzo vs …" comparisons only, `compare` (the short label that lists the article
 under Compare in the nav's Resources menu) with `compare_order` (its place in that list, lowest first).
 
+The first of the `tags` counts most: it is the article's section for search engines, and it picks the drawing on the
+newest article's card (`DRAWINGS` in `PostCards.tsx`; a tag with no line there gets the drawing of a request). All of
+them are the article's keywords and the label of its share image, and "Read next" shows the articles that share the most
+of them. Write a tag exactly as the other articles do.
+
 - Open with a complete answer to the title's question in the first paragraph; answer engines quote it.
 - End with `## FAQ` and one `### Question` per entry. The page shows them under an h2 "FAQ" as the FAQ accordion
   (the landing page's), and in FAQPage data.
@@ -102,9 +107,8 @@ decision for the design owner.
 
 ## Checking
 
-`npm run check:design` reads the `<head>` of the home page, the blog index and one article: a title of 60 characters at
-most (the home page's excepted), a description of 140 to 160, a canonical address, a share image, and structured data
-with a breadcrumb.
+`npm run check:design` reads the `<head>` of one page of each kind: a title of 60 characters at most (the home page's
+excepted), a description of 140 to 160, a canonical address, a share image, and structured data with a breadcrumb.
 
 After `npm run build`, start `npx next start` and check `/robots.txt`, `/sitemap.xml`, `/blog/rss.xml`, `/llms.txt`,
 the `<head>` of `/`, `/blog` and one article, and the three `opengraph-image` URLs. Validate structured data with

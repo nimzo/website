@@ -2,39 +2,15 @@
 // fails if the page can scroll sideways anywhere, or if the page throws errors. Also runs with reduced motion, where
 // it also looks for content cut off by the edge of the screen. At each width it also opens the waitlist form from the
 // nav and fails if the form does not fit the screen. Add every new kind of page to PATHS.
-// Run after `npm run build`:  npm run check:layout   (one page only: PATHS=/blog npm run check:layout)
+// Run after `npm run build`:  npm run check:layout
+// One page, on a server that is already running:  ORIGIN=http://localhost:3000 PATHS=/blog npm run check:layout
 // Needs Google Chrome installed (or run `npx playwright install chromium` once).
-import { spawn } from "node:child_process";
-import { chromium } from "playwright-core";
+import { launch, serve } from "./browser.mjs";
 
 const PORT = Number(process.env.PORT ?? 4567);
-const URL = `http://localhost:${PORT}`;
 const PATHS = (process.env.PATHS ?? "/,/blog,/blog/nimzo-vs-opa").split(",");
 const LANES = 4; // pages checked at the same time
 const WIDTHS = [320, 375, 390, 430, 600, 768, 820, 1024, 1180, 1280, 1366, 1440, 1600, 1920];
-
-const server = spawn("npx", ["next", "start", "-p", String(PORT)], { stdio: "ignore" });
-const stop = () => server.kill("SIGTERM");
-process.on("exit", stop);
-
-async function waitForServer() {
-  for (let i = 0; i < 60; i++) {
-    try {
-      const res = await fetch(URL);
-      if (res.ok) return;
-    } catch {}
-    await new Promise((r) => setTimeout(r, 500));
-  }
-  throw new Error(`server did not start on ${URL}`);
-}
-
-async function launch() {
-  try {
-    return await chromium.launch({ channel: "chrome" });
-  } catch {
-    return await chromium.launch(); // a Playwright-installed Chromium
-  }
-}
 
 /** Scrolls the page top to bottom and returns the widest the page got, plus anything sticking out past the viewport. */
 async function scan(page) {
@@ -116,13 +92,13 @@ async function formProblem(page) {
 
 let failures = 0;
 
-async function check(browser, { path, w, reduced }) {
+async function check(browser, origin, { path, w, reduced }) {
   const ctx = await browser.newContext({ viewport: { width: w, height: 900 }, reducedMotion: reduced ? "reduce" : "no-preference" });
   const page = await ctx.newPage();
   const errors = [];
   page.on("pageerror", (e) => errors.push(e.message));
   page.on("console", (m) => m.type() === "error" && errors.push(m.text()));
-  await page.goto(URL + path, { waitUntil: "networkidle" });
+  await page.goto(origin + path, { waitUntil: "networkidle" });
   await page.waitForTimeout(500);
   const worst = await scan(page);
   const problems = [];
@@ -140,19 +116,16 @@ async function check(browser, { path, w, reduced }) {
 }
 
 try {
-  await waitForServer();
-  const browser = await launch();
+  const [origin, browser] = await Promise.all([process.env.ORIGIN ?? serve(PORT), launch()]);
   const runs = PATHS.flatMap((path) => [...WIDTHS.map((w) => ({ path, w, reduced: false })), { path, w: 1440, reduced: true }, { path, w: 390, reduced: true }]);
   await Promise.all(
     Array.from({ length: LANES }, async () => {
-      for (let run = runs.shift(); run; run = runs.shift()) await check(browser, run);
+      for (let run = runs.shift(); run; run = runs.shift()) await check(browser, origin, run);
     }),
   );
   await browser.close();
 } catch (e) {
   failures++;
   console.error(e.message);
-} finally {
-  stop();
 }
 process.exit(failures ? 1 : 0);

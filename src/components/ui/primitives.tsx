@@ -175,6 +175,31 @@ export function Card({ title, body, heading: H = "h3", className = "", children,
   );
 }
 
+/**
+ * The dark card that holds the product on a graphite section: a double bezel, lit from behind by orange glows. Its
+ * children are the cells of a grid (`cells`: its height and columns). `glows`: where the light is, as x, y, width and
+ * height in the 1106 x 430 card of the Figma file.
+ */
+export function StageCard({ glows, cells = "", className = "", children, ...rest }: { glows: [number, number, number, number][]; cells?: string } & ComponentProps<"article">) {
+  const share = (length: number, of: number) => `${(length / of) * 100}%`;
+  return (
+    <article className={`rounded-[30px] border border-line bg-card p-1.5 shadow-[0_30px_60px_-30px_rgb(0_0_0/0.6)] ${className}`} {...rest}>
+      <div className={`relative grid overflow-hidden rounded-[24px] bg-sunken ${cells}`}>
+        {glows.map(([x, y, w, h]) => (
+          <span
+            key={`${x} ${y}`}
+            aria-hidden
+            data-card-glow
+            className="pointer-events-none absolute rounded-full"
+            style={{ left: share(x, 1106), top: share(y, 430), width: share(w, 1106), height: share(h, 430), background: "radial-gradient(closest-side, rgb(255 86 17 / 0.4), rgb(230 116 69 / 0))" }}
+          />
+        ))}
+        {children}
+      </div>
+    </article>
+  );
+}
+
 /** A quiet link with the site's arrow: after the words, or before them and turned round for the way `back` to a list. */
 export function ArrowLink({ href, back = false, className = "", children }: { href: string; back?: boolean; className?: string; children: ReactNode }) {
   const arrow = <Icon name="arrowRight" size={14} className={`transition-transform duration-500 ease-out-soft ${back ? "rotate-180 group-hover:-translate-x-0.5" : "group-hover:translate-x-0.5"}`} />;
