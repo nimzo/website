@@ -6,6 +6,10 @@ Figma file "Nimzo.com" (`ehIJfBJlUor8ZlB5R7SpE9`). The page is option **C, "Fast
 The mock-up content lives in the duplicate **"C2 - Realistic story"** (frame `115:5576`). Design first, code second:
 when a change is visual, check the Figma frame; if code and Figma disagree, ask which one wins.
 
+There is no frame for the blog or the 404. They are built from the home page's parts, and so is any new page: the
+[nimzo-ui skill](../../.claude/skills/nimzo-ui/SKILL.md) says how, with the type scale, the spacing and the surfaces
+measured on the home page. This file records what was decided and why.
+
 ## Tokens and themes
 
 - All colours are CSS variables in `src/app/globals.css`, from the Figma variable collection "Site v3".
@@ -14,16 +18,24 @@ when a change is visual, check the Figma frame; if code and Figma disagree, ask 
   component works in both. Add a role to both themes rather than hard-coding a colour.
 - Accent orange `#e67445` is the only accent. Blacks and greys are neutral (Tailwind "neutral" family), never
   blue-tinted; the graphite theme is `#171717` / `#262626` / `#0a0a0a`.
-- Section backgrounds: hero, bento, FAQ and closing are white; works-with, statement and footer use paper
-  (`#f4efe8`); "How it works" is graphite. Bento cards are `#f7f6f4`.
-- Contrast has not been audited yet, by decision during design. Do not change colours just to raise contrast
-  without asking, but do not lower readability either.
+- Section backgrounds: hero, bento, FAQ and closing are white, and so is every section of the blog and the 404;
+  works-with, statement and footer use paper (`#f4efe8`); "How it works" is graphite.
+- A card on a white section is `tile` (`#f7f6f4`), with no border and no shadow. In graphite the same role (`#202020`)
+  is the dark panel inside a light card.
+- Contrast was measured on 23 December 2026 ("Contrast" in the skill's
+  [home-page.md](../../.claude/skills/nimzo-ui/references/home-page.md)). No colour was changed.
+  Two things on the home page are below the 4.5 to 1 that WCAG asks of small text: the white label on the orange button
+  in the nav and the hero (3.0), and the words in `subtle`, among them the hero's meta line (3.8) and the footer's small
+  print (3.3). Both are the design owner's to settle: do not change colours just to raise contrast without asking, but do
+  not lower readability either. A new page does not repeat them: its sentences are in `muted`, and its orange buttons
+  keep their dark label.
 
 ## Type
 
 - Geist (UI and headings), Geist Mono (small uppercase labels, `mono-label` class), Instrument Serif italic (one
   accent phrase per heading, via `<em>` inside `.display`). Loaded with `next/font` in `layout.tsx`.
 - Headings use the `display` class (weight 500, tight tracking). Do not animate font weight.
+- The sizes are those of the home page ("Type" in the skill). `npm run check:design` fails on any other.
 
 ## Layout
 
@@ -54,6 +66,11 @@ when a change is visual, check the Figma frame; if code and Figma disagree, ask 
 
 ## Components to reuse
 
+- `Section` (ground, space above and below, guides, frame), `SectionHead` (eyebrow, heading, lead), `Card` and its look
+  for a card that is a link (`TILE`), and `ArrowLink` (a quiet link with the site's arrow, or `back` to a list), all in
+  `src/components/ui/primitives.tsx`. The home page's FAQ, bento and "How it works" are made of them too.
+- `PageShell` in `src/components/sections/`: the nav, the closing card, the footer and the shared motion around every
+  page but the home page.
 - `PrimaryButton` (orange pill with an arrow well; `onDark` gives a white label and a black well with a white arrow,
   used in the nav and the hero; without `href` it is a real `<button>`, the form's submit), `Eyebrow`, `Frame`,
   `Guides`, `Logo` in `src/components/ui/primitives.tsx`.
@@ -61,10 +78,11 @@ when a change is visual, check the Figma frame; if code and Figma disagree, ask 
   `/#join`, which the waitlist dialog turns into "open the form" (it listens for clicks on any link to `/#join`,
   so a link in an article's text, `[join it here](/#join)`, opens the form too). Use it rather than a hand-made link:
   it also says which button was clicked, and falls back to the old link where the form is off.
-- `Nav` and `Footer` take `home={false}` on every other page (the blog and the 404, through `BlogShell`): their
-  section links become `/#how-it-works` and `/#faq`, back to the home page, and the footer drops its
-  reveal and the "Example data on this page is illustrative." note (those pages show no example data). A bare `#faq` there would point at the current page (an article has its own `#faq`).
-- The nav hides while the page scrolls down on the home page and in blog articles (`<BlogShell navHides>`, which
+- `Nav`, `Footer` and `Closing` take `home={false}` on every other page (`PageShell` gives it): the section links
+  become `/#how-it-works` and `/#faq`, back to the home page, the closing card loses its `join` id, and the footer drops
+  the "Example data on this page is illustrative." note (those pages show no example data). A bare `#faq` there would
+  point at the current page (an article has its own `#faq`).
+- The nav hides while the page scrolls down on the home page and in blog articles (`<PageShell navHides>`, which
   gives `Nav` its `hides` prop); on the blog index and the 404 page it stays. See [motion.md](motion.md).
 - The nav's Resources menu (`ResourcesMenu`): a 340px paper card below the pill (`rounded-2xl`, hairline border,
   soft shadow), rows of an orange Phosphor Light icon and a label. Blog first, then a hairline, the "Compare" mono
@@ -74,8 +92,8 @@ when a change is visual, check the Figma frame; if code and Figma disagree, ask 
 
 ## Links
 
-A link opens in the same tab: the nav and its Resources menu, the footer, the buttons, the article cards, the
-"↩ Blog" breadcrumb. Two exceptions:
+A link opens in the same tab: the nav and its Resources menu, the footer, the buttons, the article cards, the way back
+to the blog above an article's title. Two exceptions:
 
 - **Inside a blog article** (its text and its FAQ answers) every link that leaves the page opens in a new tab, so
   the reader keeps the article open: links to other articles, to the home page and to other sites. A `#section`
@@ -123,30 +141,49 @@ this under 398px until 23 December 2026. Mock-ups are
 drawn on a 676×626 canvas and scaled to their card (`fitCanvas` in `src/components/mocks/fit.ts`), so they never
 reflow; their card must keep that aspect or crop them deliberately.
 
-## Blog article page
+## The blog and the 404
 
-`src/app/blog/[slug]/page.tsx`, modelled on the Infisical blog's article layout, in this site's tokens and type.
+Rebuilt from the home page's parts on 23 December 2026, when the product owner asked for the home page's rules to be
+applied to the blog. Until then the blog had its own title sizes, bordered cards on paper and greys.
 
-- **Header:** "↩ Blog" breadcrumb, the title (`display`), then a byline (avatar, author, date, reading time); no
-  description under the title (it stays in the meta tags, structured data and feeds). Centred over the reading column.
+**Index** (`src/app/blog/page.tsx`): one section, with the "Blog" eyebrow, the heading and its accent, the lead, then
+every article as a card (`PostCards`), and the closing card.
+
+- A card is the home page's card, as one link: date, title, author and a round arrow button. On hover the card's ground
+  goes from `tile` to `bg` and the button fills with ink. 3, 2 or 1 columns.
+- The first card takes the columns the last row would leave empty, so the grid ends flush however many articles there
+  are. On the index it is also the featured one: from 576px of its own width it shows the article's description, and
+  from 672px a larger title and a drawing, chosen by the article's first tag (`DRAWINGS`).
+
+**Article** (`src/app/blog/[slug]/page.tsx`), modelled on the Infisical blog's article layout, in this site's tokens and
+type.
+
+- **Header:** the way back ("Blog", with an arrow before it), the title at the size of a home page heading with its one
+  accent (the article's `accent`, see [copy.md](copy.md)), then a byline (avatar, author, date, reading time); no
+  description under the title (it stays in the meta tags, structured data and feeds). It is centred over the reading
+  column, and from 1280px it starts at that column's left edge and may run over the right rail's, so a long title keeps
+  its 680px where the column is narrower.
 - **Floating nav:** slides away while the reader scrolls down and returns on the way up, as on the home page. The
   two rails keep their place (112px from the top) whether the nav is there or not, so nothing beside the text moves.
 - **From 1280px (`xl`), three columns:** a 680px reading column between two sticky rails (`minmax(220px, 1fr)`,
-  at most 240px). Left: "In this article", the h2 sections with the one being read marked by an orange left border
-  (`ArticleToc`). Right: the call-to-action card (`ArticleCta`, the closing card's words) and the share links (X,
-  LinkedIn, Hacker News). At 1280px the reading column narrows to about 536px so the rails fit.
+  at most 240px). Left: "In this article", the h2 sections beside the home page's orange lane, filled down to the one
+  being read (`ArticleToc`). Right: the call-to-action card (`ArticleCta`, the closing card's words) and the share links
+  (X, LinkedIn, Hacker News). At 1280px the reading column narrows to about 536px so the rails fit.
 - **Below 1280px:** one column; no rails, no call-to-action card; the share links follow the article. The grid is
   `grid-cols-1` so long code lines scroll inside their block instead of widening the column (the page clips sideways
   overflow, so a too-wide column would be cut off, not scrolled).
 - **End of the article:** the FAQ (h2 "FAQ", the landing page's accordion), then the author card (`AuthorCard`: the
   avatar with the name centred beside it, no tagline). For "Nimzo team" the avatar, here and in the byline, is
   `nimzo-mark-light.svg`: the mark in the footer logo's colours, for light backgrounds.
-- **Read next:** a band across the page section, ruled by two hairlines 40px apart (`inset-x-0`), a mono label with
-  an orange tick, and three related articles as cards (`PostCards`: bordered cards with `rounded-2xl` corners and a 16px gap,
-  20px from 1024px; 3, 2 or 1 columns; date, title, author). The blog index lists every article with the same cards.
-- Tables in articles: cells wrap between words only (never inside a word), the first column (row labels) stays on
-  one line, and a table wider than the reading column scrolls sideways inside its own box. Up to 640px the labels
-  wrap between words (at least 7.5rem wide) and the other columns keep at least 10.5rem, so a comparison scrolls
-  sideways instead of shrinking to a word or two per line.
+- **Read next** (`ReadNext`): a section like any other, with its eyebrow and its heading, and three related articles as
+  the index's cards. Then the closing card.
+- Tables in articles sit in a box of their own (`.table-box`: a hairline and 12px corners), which `renderMarkdown` adds.
+  A table wider than the reading column scrolls sideways inside it, with the keyboard too. Cells wrap between words only
+  (never inside a word) and the first column (row labels) stays on one line. Up to 640px the labels wrap between words
+  (at least 7.5rem wide) and the other columns keep at least 10.5rem, so a comparison scrolls sideways instead of
+  shrinking to a word or two per line.
 - Share icons: X and Y Combinator come from `simple-icons`; LinkedIn is not in `simple-icons`, so `ShareLinks.tsx`
   carries Phosphor's LinkedinLogo path (fill weight, MIT).
+
+**404** (`src/app/not-found.tsx`): the eyebrow, the heading, one sentence and one button. It has no closing card (there
+is nothing to conclude), and it fills the screen, so the footer still ends at the bottom.

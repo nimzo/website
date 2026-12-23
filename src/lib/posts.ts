@@ -9,6 +9,8 @@ const DIR = path.join(process.cwd(), "content/blog");
 export type Post = {
   slug: string;
   title: string;
+  /** Frontmatter `accent`: the words of the title set in the orange serif, as they are written in the title. */
+  accent?: string;
   description: string;
   date: Date;
   /** Frontmatter `updated`, when an article is revised; falls back to `date`. */
@@ -40,6 +42,7 @@ export function getPosts(): Post[] {
         {
           slug: String(data.slug ?? f.replace(/\.md$/, "")),
           title: String(data.title),
+          accent: data.accent ? String(data.accent) : undefined,
           description: String(data.description ?? ""),
           date,
           updated: data.updated ? new Date(data.updated) : date,
@@ -64,6 +67,12 @@ export const comparePosts = () =>
 
 export function getPost(slug: string): Post | undefined {
   return getPosts().find((p) => p.slug === slug);
+}
+
+/** The title around its accent: the words before it, the accent, the words after. Without one, the whole title comes first. */
+export function titleParts({ title, accent = "" }: Post): [before: string, accent: string, after: string] {
+  const at = accent ? title.lastIndexOf(accent) : -1;
+  return at < 0 ? [title, "", ""] : [title.slice(0, at), accent, title.slice(at + accent.length)];
 }
 
 /** Up to `n` other posts, the ones sharing the most tags first, then the newest. */
@@ -130,10 +139,23 @@ const newTabLinks = (html: string) =>
     href.startsWith("#") ? a : `${a} target="_blank" rel="${/^https?:\/\//.test(href) ? "noopener noreferrer" : "noopener"}"`,
   );
 
+/**
+ * A table wider than the text scrolls sideways in a box of its own. The box takes the keyboard's focus, so it scrolls
+ * without a mouse too, and it is named by the heading above it.
+ */
+function boxTables(html: string) {
+  let heading = "";
+  return html.replace(/<h[23] id="([^"]+)">|<table>|<\/table>/g, (tag, id?: string) => {
+    if (id) heading = id;
+    if (tag === "<table>") return `<div class="table-box" role="region" tabindex="0"${heading && ` aria-labelledby="${heading}"`}><table>`;
+    return tag === "</table>" ? "</table></div>" : tag;
+  });
+}
+
 /** Markdown to HTML. The content is written in this repo, so it is trusted. */
 export async function renderMarkdown(src: string): Promise<string> {
   "use cache"; // highlighting is async work; cache it so the page prerenders
-  return newTabLinks(addHeadingIds(await md.parse(src)));
+  return newTabLinks(boxTables(addHeadingIds(await md.parse(src))));
 }
 
 export type FaqItem = { q: string; a: string };

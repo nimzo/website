@@ -1,5 +1,6 @@
 ---
 title: "Nimzo vs Checkov: the report and the decision"
+accent: "the decision"
 slug: "nimzo-vs-checkov"
 description: "Checkov scans infrastructure code against 1,000+ built-in policies and reports. Nimzo decides whether a change ships under your own rules, and drafts the fix."
 date: 2026-12-09

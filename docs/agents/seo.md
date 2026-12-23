@@ -44,7 +44,8 @@ node it points to.
 
 ## Writing an article (content/blog/*.md)
 
-Frontmatter: `title`, `slug`, `description`, `date`, optional `updated` (set it when you revise an article; it feeds
+Frontmatter: `title`, `accent` (the words of the title set in the orange serif, see "The orange italic accent" in
+[copy.md](copy.md)), `slug`, `description`, `date`, optional `updated` (set it when you revise an article; it feeds
 `dateModified`, the sitemap and the feed), `author` (default "Nimzo team", shown as the company), `tags`,
 `primary_keyword`, `draft`, and on "Nimzo vs …" comparisons only, `compare` (the short label that lists the article
 under Compare in the nav's Resources menu) with `compare_order` (its place in that list, lowest first).
@@ -100,6 +101,10 @@ The hero headline, lead and product window stay hidden by CSS until the page hyd
 decision for the design owner.
 
 ## Checking
+
+`npm run check:design` reads the `<head>` of the home page, the blog index and one article: a title of 60 characters at
+most (the home page's excepted), a description of 140 to 160, a canonical address, a share image, and structured data
+with a breadcrumb.
 
 After `npm run build`, start `npx next start` and check `/robots.txt`, `/sitemap.xml`, `/blog/rss.xml`, `/llms.txt`,
 the `<head>` of `/`, `/blog` and one article, and the three `opengraph-image` URLs. Validate structured data with

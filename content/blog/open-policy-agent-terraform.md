@@ -1,5 +1,6 @@
 ---
 title: "Open Policy Agent (OPA) for Terraform: a practical guide"
+accent: "a practical guide"
 slug: "open-policy-agent-terraform"
 description: "Learn how to use Open Policy Agent with Terraform: export plan JSON, write Rego rules, run Conftest in CI, and unit test your policies before apply."
 date: 2026-11-18

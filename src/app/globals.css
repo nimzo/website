@@ -7,6 +7,7 @@
   --bg: #f4efe8;
   --card: #fffdfa;
   --sunken: #ebe4da;
+  --tile: #f7f6f4; /* a card on a white section */
   --inverse: #14100d;
   --border: #ddd3c6;
   --border-strong: #bfb3a4;
@@ -44,6 +45,7 @@
   --bg: #171717;
   --card: #262626;
   --sunken: #0a0a0a;
+  --tile: #202020; /* a dark panel inside a light card */
   --inverse: #f5f5f5;
   --border: #363636;
   --border-strong: #525252;
@@ -80,6 +82,7 @@
   --color-bg: var(--bg);
   --color-card: var(--card);
   --color-sunken: var(--sunken);
+  --color-tile: var(--tile);
   --color-inverse: var(--inverse);
   --color-line: var(--border);
   --color-line-strong: var(--border-strong);
@@ -199,7 +202,12 @@ html.lenis body {
 :focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 3px;
-  border-radius: 6px;
+}
+/* in the base layer, so a control with corners of its own (a pill, a card) keeps them inside the ring */
+@layer base {
+  :focus-visible {
+    border-radius: 6px;
+  }
 }
 
 /* Waitlist form (src/components/waitlist). The dialog rises 8px and fades in like the Resources menu (0.3s in, 0.2s
@@ -348,8 +356,8 @@ dialog.sheet .field:-webkit-autofill {
   -webkit-text-fill-color: var(--fg);
   box-shadow: 0 0 0 100px var(--bg) inset;
 }
-/* The page-wide focus ring squares corners to 6px. In the form each control keeps its shape, the ring sits on a
-   field's border, and the dialog and the confirmation, which take the focus only to be read out, show no ring. */
+/* In the form the focus ring sits on a field's border, and the dialog and the confirmation, which take the focus only
+   to be read out, show no ring. */
 dialog.sheet .field:focus-visible {
   border-color: var(--accent);
   border-radius: 10px;
@@ -439,20 +447,31 @@ dialog.sheet h1:focus-visible {
 [data-node-label].is-on {
   color: var(--fg);
 }
+/* A heading's lines rise out of masks (SplitText). Each mask is a little wider and deeper than its line, or it would
+   cut the letters that lean or hang out of it (the last "g" of "running"). */
 .split-line {
   padding-bottom: 0.06em;
   margin-bottom: -0.06em;
 }
+.split-line-mask {
+  margin-inline: -0.15em;
+  padding-inline: 0.15em;
+}
 
-/* Before the script runs, elements that animate in stay visible (no flash of hidden content without JS) */
-.js [data-reveal],
-.js [data-intro] {
+/* The home page builds itself on arrival: what animates in is hidden until its script (Choreography) is ready, and
+   stays visible without JavaScript. Every other page shows its first screen at once (see PageMotion). */
+.js [data-intro],
+.js [data-choreography] [data-reveal] {
   visibility: hidden;
+}
+/* something Tab has moved into shows, even if it has not scrolled in yet */
+[data-reveal]:focus-within {
+  opacity: 1 !important;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .js [data-reveal],
-  .js [data-intro] {
+  .js [data-intro],
+  .js [data-choreography] [data-reveal] {
     visibility: visible;
   }
   *,
@@ -461,10 +480,21 @@ dialog.sheet h1:focus-visible {
   ::backdrop {
     transition-duration: 0.01ms !important;
     animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important; /* or a spinner would keep turning, only faster */
   }
 }
 
-/* Blog articles: rendered markdown, on paper */
+/* on paper nothing scrolls in: print it all */
+@media print {
+  [data-reveal],
+  .split-line {
+    opacity: 1 !important;
+    transform: none !important;
+    visibility: visible !important;
+  }
+}
+
+/* Blog articles: rendered markdown. Its headings are two sizes of the home page: a station's title, a card's title. */
 .prose-nimzo {
   color: var(--muted);
   font-size: 17px;
@@ -478,19 +508,25 @@ dialog.sheet h1:focus-visible {
 .prose-nimzo h3 {
   color: var(--fg);
   font-weight: 500;
-  letter-spacing: -0.025em;
   text-wrap: balance;
   scroll-margin-top: 110px; /* a link to #section lands below the floating nav */
 }
 .prose-nimzo h2 {
-  margin-top: 3rem;
+  margin-top: 3.5rem;
   font-size: 28px;
-  line-height: 1.2;
+  line-height: 1.1;
+  letter-spacing: -0.035em;
 }
 .prose-nimzo h3 {
-  margin-top: 2rem;
-  font-size: 21px;
-  line-height: 1.3;
+  margin-top: 2.25rem;
+  font-size: 22px;
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+}
+@media (min-width: 640px) {
+  .prose-nimzo h2 {
+    font-size: 34px;
+  }
 }
 .prose-nimzo a {
   color: var(--accent-ink);
@@ -558,22 +594,33 @@ dialog.sheet h1:focus-visible {
   border-top: 1px solid var(--border);
   margin-block: 2.5rem;
 }
-.prose-nimzo table {
-  display: block;
+/* a table wider than the text scrolls sideways in this box (renderMarkdown puts it there) */
+.prose-nimzo .table-box {
   overflow-x: auto;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+}
+.prose-nimzo table {
   border-collapse: collapse;
   width: 100%;
   font-size: 15px;
+  line-height: 1.5;
 }
 .prose-nimzo th,
 .prose-nimzo td {
-  border: 1px solid var(--border);
-  padding: 0.6rem 0.8rem;
+  border: 0 solid var(--border);
+  padding: 0.75rem 1rem;
   text-align: left;
   vertical-align: top;
   /* .prose-nimzo breaks anywhere (long URLs); in a cell that lets the browser squeeze a column to a few letters,
      so cells wrap between words only, and a table too wide for the column scrolls inside its own box */
   overflow-wrap: normal;
+}
+.prose-nimzo tr > * + * {
+  border-left-width: 1px;
+}
+.prose-nimzo td {
+  border-top-width: 1px;
 }
 /* the first column holds the row labels (tool names, stages, symbols): keep each on one line */
 .prose-nimzo th:first-child,
@@ -594,9 +641,12 @@ dialog.sheet h1:focus-visible {
   }
 }
 .prose-nimzo th {
-  background: var(--sunken);
-  color: var(--fg);
+  background: var(--tile);
   font-weight: 500;
+}
+.prose-nimzo th,
+.prose-nimzo td:first-child {
+  color: var(--fg);
 }
 
 /* Answers inside the FAQ accordion on blog articles (rendered markdown) */

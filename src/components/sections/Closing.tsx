@@ -1,9 +1,12 @@
 import { Frame, Guides } from "@/components/ui/primitives";
 import { JoinButton } from "@/components/waitlist/JoinButton";
 
-export function Closing() {
+/**
+ * The card every page ends with, before the footer. On the home page it is also where a plain link to `/#join` lands.
+ */
+export function Closing({ home = true }: { home?: boolean }) {
   return (
-    <section id="join" data-theme="paper" className="relative bg-white pb-24 pt-12 xl:pb-[130px]">
+    <section id={home ? "join" : undefined} data-theme="paper" className="relative bg-white pb-24 pt-12 xl:pb-[130px]">
       <Guides />
       <Frame>
         <div
@@ -31,7 +34,7 @@ export function Closing() {
                 With your rules applied at every step.
               </p>
               <div data-reveal>
-                <JoinButton from="closing" href="https://nimzo.com" size="lg" external>
+                <JoinButton from="closing" href={home ? "https://nimzo.com" : "/#join"} size="lg" external={home}>
                   Join the waitlist
                 </JoinButton>
               </div>

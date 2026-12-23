@@ -1,14 +1,14 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArticleCta } from "@/components/blog/ArticleCta";
 import { ArticleToc } from "@/components/blog/ArticleToc";
 import { AuthorCard, Byline } from "@/components/blog/Author";
-import { BlogShell } from "@/components/blog/BlogShell";
 import { ReadNext } from "@/components/blog/ReadNext";
 import { ShareLinks } from "@/components/blog/ShareLinks";
+import { PageShell } from "@/components/sections/PageShell";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { FaqList } from "@/components/ui/FaqList";
+import { ArrowLink, Section } from "@/components/ui/primitives";
 import {
   getPost,
   getPosts,
@@ -17,6 +17,7 @@ import {
   relatedPosts,
   renderMarkdown,
   splitFaq,
+  titleParts,
   toText,
   wordCount,
   type Post as PostData,
@@ -59,54 +60,63 @@ export default async function Post({ params }: PageProps<"/blog/[slug]">) {
   const minutes = readingMinutes(post.body);
   const toc = [...h2Sections(html), ...(faq.length ? [{ id: "faq", text: "FAQ" }] : [])];
   const related = relatedPosts(post);
+  const [before, accent, after] = titleParts(post);
 
   return (
-    <BlogShell navHides after={related.length > 0 && <ReadNext posts={related} />}>
-      {/* grid-cols-1 (minmax(0,1fr)) so long code lines scroll inside their block instead of widening the column */}
-      <article className="grid grid-cols-1 xl:grid-cols-[minmax(220px,1fr)_minmax(0,680px)_minmax(220px,1fr)] xl:gap-x-8">
-        <header className="mx-auto w-full max-w-[680px] xl:col-start-2 xl:row-start-1">
-          <Link href="/blog" className="inline-flex items-center gap-1.5 text-[14px] text-subtle transition-colors duration-300 hover:text-fg">
-            <span aria-hidden>↩</span>Blog
-          </Link>
-          <h1 className="display mt-10 text-balance text-[38px] leading-[1.06] sm:text-[52px] xl:text-[56px]">{post.title}</h1>
-          <div className="mt-8">
-            <Byline post={post} minutes={minutes} />
-          </div>
-        </header>
+    <PageShell navHides>
+      <Section first>
+        {/* grid-cols-1 (minmax(0,1fr)) so long code lines scroll inside their block instead of widening the column */}
+        <article className="grid grid-cols-1 xl:grid-cols-[minmax(220px,1fr)_minmax(0,680px)_minmax(220px,1fr)] xl:gap-x-8">
+          {/* over two columns, so the title keeps its width where the middle column is narrower */}
+          <header className="mx-auto w-full max-w-[680px] xl:col-span-2 xl:col-start-2 xl:row-start-1 xl:mx-0">
+            <ArrowLink href="/blog" back>
+              Blog
+            </ArrowLink>
+            <h1 className="display mt-8 text-balance text-[40px] leading-[1.02] sm:text-[52px] xl:text-[60px]">
+              {before}
+              {accent && <em>{accent}</em>}
+              {after}
+            </h1>
+            <div className="mt-8">
+              <Byline post={post} minutes={minutes} />
+            </div>
+          </header>
 
-        <aside className="hidden xl:col-start-1 xl:row-start-2 xl:mt-16 xl:block xl:max-w-[240px]">
-          <div className={RAIL_TOP}>
-            <ArticleToc items={toc} />
-          </div>
-        </aside>
+          <aside className="hidden xl:col-start-1 xl:row-start-2 xl:mt-16 xl:block xl:max-w-[240px]">
+            <div className={RAIL_TOP}>
+              <ArticleToc items={toc} />
+            </div>
+          </aside>
 
-        <div className="mx-auto mt-12 w-full max-w-[680px] xl:col-start-2 xl:row-start-2 xl:mt-16">
-          <div className="prose-nimzo" dangerouslySetInnerHTML={{ __html: html }} />
-          {faq.length > 0 && (
-            <section aria-labelledby="faq" className="mt-12">
-              {/* same size and weight as the article's own h2 headings (.prose-nimzo h2) */}
-              <h2 id="faq" className="scroll-mt-[110px] text-[28px] font-medium leading-[1.2] tracking-[-0.025em] text-fg">
-                FAQ
-              </h2>
-              <div className="mt-6 border-t border-line-strong">
-                <FaqList items={faq.map((f, i) => ({ q: f.q, a: [faqHtml[i]] }))} html idPrefix="post-faq" />
-              </div>
-            </section>
-          )}
-          <AuthorCard post={post} rule={faq.length === 0} />
-          <div className="mt-10 flex items-center justify-between gap-4 border-t border-line pt-6 xl:hidden">
-            <p className="mono-label text-[10px] tracking-[0.1em] text-subtle">Share</p>
-            <ShareLinks url={url} title={post.title} />
+          <div className="mx-auto mt-12 w-full max-w-[680px] xl:col-start-2 xl:row-start-2 xl:mt-16">
+            <div className="prose-nimzo" dangerouslySetInnerHTML={{ __html: html }} />
+            {faq.length > 0 && (
+              <section aria-labelledby="faq">
+                {/* one of the article's own h2 headings */}
+                <div className="prose-nimzo">
+                  <h2 id="faq">FAQ</h2>
+                </div>
+                <div className="mt-6 border-t border-line-strong">
+                  <FaqList items={faq.map((f, i) => ({ q: f.q, a: [faqHtml[i]] }))} html idPrefix="post-faq" />
+                </div>
+              </section>
+            )}
+            <AuthorCard post={post} rule={faq.length === 0} />
+            <div className="mt-10 flex items-center justify-between gap-4 border-t border-line pt-6 xl:hidden">
+              <p className="mono-label text-muted">Share</p>
+              <ShareLinks url={url} title={post.title} />
+            </div>
           </div>
-        </div>
 
-        <aside className="hidden xl:col-start-3 xl:row-start-2 xl:mt-16 xl:block xl:w-full xl:max-w-[240px] xl:justify-self-end">
-          <div className={RAIL_TOP}>
-            <ArticleCta />
-            <ShareLinks url={url} title={post.title} className="mt-3 justify-center" />
-          </div>
-        </aside>
-      </article>
+          <aside className="hidden xl:col-start-3 xl:row-start-2 xl:mt-16 xl:block xl:w-full xl:max-w-[240px] xl:justify-self-end">
+            <div className={RAIL_TOP}>
+              <ArticleCta />
+              <ShareLinks url={url} title={post.title} className="mt-3 justify-center" />
+            </div>
+          </aside>
+        </article>
+      </Section>
+      {related.length > 0 && <ReadNext posts={related} />}
 
       <JsonLd
         graph={[
@@ -151,6 +161,6 @@ export default async function Post({ params }: PageProps<"/blog/[slug]">) {
             : []),
         ]}
       />
-    </BlogShell>
+    </PageShell>
   );
 }

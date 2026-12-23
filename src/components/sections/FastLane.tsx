@@ -6,7 +6,7 @@ import s4 from "../../../public/shots/station-4-fix.webp";
 import s5 from "../../../public/shots/station-5-production.webp";
 import { Illo } from "@/components/illos/Illo";
 import type { IlloName } from "@/components/illos/data";
-import { Eyebrow, Frame, Guides } from "@/components/ui/primitives";
+import { Section, SectionHead } from "@/components/ui/primitives";
 import { IntentionMock } from "@/components/mocks/IntentionMock";
 import { RulesMock } from "@/components/mocks/RulesMock";
 import { VerdictMock } from "@/components/mocks/VerdictMock";
@@ -101,113 +101,100 @@ const glowStyle = ([x, y, w, h]: number[]) => ({
 
 export function FastLane() {
   return (
-    <section
-      id="how-it-works"
-      data-theme="graphite"
-      data-sheet
-      className="relative bg-bg py-24 text-fg [border-radius:28px] xl:rounded-[40px] xl:py-[150px]"
-    >
-      <Guides rule={false} />
-      <Frame>
-        <header className="flex flex-col gap-6">
-          <div data-reveal>
-            <Eyebrow tone="card">How it works</Eyebrow>
-          </div>
-          <h2 data-split className="display text-[40px] leading-[1.02] sm:text-[52px] xl:text-[64px]">
-            From intention to <em>production.</em>
-          </h2>
-        </header>
+    <Section id="how-it-works" ground="graphite">
+      <SectionHead eyebrow="How it works" tone="card" size="lg">
+        From intention to <em>production.</em>
+      </SectionHead>
 
-        {/* the page-long lane hands over here to the stage's own rail */}
-        <div data-lane-end aria-hidden className="h-0" />
-        {/* desktop with motion: a full-screen stage, one card per scroll step (layout in globals.css); otherwise a plain list */}
-        <div data-deck className="relative mt-14">
-          {/* the stage's rail: the active node always sits at the middle, level with the card; the nodes slide up past it */}
-          <div aria-hidden data-deck-rail className="absolute inset-y-0 left-[-53px] hidden w-44 overflow-clip">
-            <span data-deck-fill className="absolute left-1 top-0 h-full w-[3px] origin-top scale-y-0 rounded-full bg-accent" />
-            <div data-deck-nodes className="absolute inset-0">
-              {/* the faint track moves with the nodes and ends at 05 */}
-              <span
-                className="absolute left-1 top-0 -z-10 w-[3px] rounded-full bg-accent/20"
-                style={{ height: `calc(50% + ${STATIONS.length - 1} * var(--node-gap))` }}
-              />
-              {STATIONS.map((s, i) => (
-                <div
-                  key={s.key}
-                  data-node-row
-                  className="absolute left-0 flex -translate-y-1/2 items-center gap-3.5"
-                  style={{ top: `calc(50% + ${i} * var(--node-gap))` }}
-                >
-                  <span
-                    data-node
-                    className="relative size-[11px] rounded-full border-2 border-[#5a3a2c] bg-bg transition-[background-color,border-color,box-shadow] duration-500"
-                  />
-                  <span data-node-label className="mono-label whitespace-nowrap text-[10px] text-subtle transition-colors duration-500">
-                    {String(i + 1).padStart(2, "0")} {s.label}
-                  </span>
-                </div>
-              ))}
-            </div>
-          </div>
-        <ol data-stations className="flex flex-col gap-5 [perspective:1800px]">
-          {STATIONS.map((s, i) => (
-            <li key={s.key} data-station={i} className="relative">
-              <article
-                data-card
-                className="rounded-[30px] border border-line bg-card p-1.5 shadow-[0_30px_60px_-30px_rgb(0_0_0/0.6)] will-change-transform"
+      {/* the page-long lane hands over here to the stage's own rail */}
+      <div data-lane-end aria-hidden className="h-0" />
+      {/* desktop with motion: a full-screen stage, one card per scroll step (layout in globals.css); otherwise a plain list */}
+      <div data-deck className="relative mt-14">
+        {/* the stage's rail: the active node always sits at the middle, level with the card; the nodes slide up past it */}
+        <div aria-hidden data-deck-rail className="absolute inset-y-0 left-[-53px] hidden w-44 overflow-clip">
+          <span data-deck-fill className="absolute left-1 top-0 h-full w-[3px] origin-top scale-y-0 rounded-full bg-accent" />
+          <div data-deck-nodes className="absolute inset-0">
+            {/* the faint track moves with the nodes and ends at 05 */}
+            <span
+              className="absolute left-1 top-0 -z-10 w-[3px] rounded-full bg-accent/20"
+              style={{ height: `calc(50% + ${STATIONS.length - 1} * var(--node-gap))` }}
+            />
+            {STATIONS.map((s, i) => (
+              <div
+                key={s.key}
+                data-node-row
+                className="absolute left-0 flex -translate-y-1/2 items-center gap-3.5"
+                style={{ top: `calc(50% + ${i} * var(--node-gap))` }}
               >
-                <div className="relative grid overflow-hidden rounded-[24px] bg-sunken lg:h-[626px] lg:grid-cols-[430px_1fr]">
-                  {s.glows.map((g, k) => (
-                    <span key={k} aria-hidden data-card-glow className="pointer-events-none absolute rounded-full" style={glowStyle(g)} />
-                  ))}
+                <span
+                  data-node
+                  className="relative size-[11px] rounded-full border-2 border-[#5a3a2c] bg-bg transition-[background-color,border-color,box-shadow] duration-500"
+                />
+                <span data-node-label className="mono-label whitespace-nowrap text-[10px] text-subtle transition-colors duration-500">
+                  {String(i + 1).padStart(2, "0")} {s.label}
+                </span>
+              </div>
+            ))}
+          </div>
+        </div>
+      <ol data-stations className="flex flex-col gap-5 [perspective:1800px]">
+        {STATIONS.map((s, i) => (
+          <li key={s.key} data-station={i} className="relative">
+            <article
+              data-card
+              className="rounded-[30px] border border-line bg-card p-1.5 shadow-[0_30px_60px_-30px_rgb(0_0_0/0.6)] will-change-transform"
+            >
+              <div className="relative grid overflow-hidden rounded-[24px] bg-sunken lg:h-[626px] lg:grid-cols-[430px_1fr]">
+                {s.glows.map((g, k) => (
+                  <span key={k} aria-hidden data-card-glow className="pointer-events-none absolute rounded-full" style={glowStyle(g)} />
+                ))}
 
-                  <div className="relative flex flex-col justify-between gap-10 p-8 sm:p-10">
-                    <div className="flex items-center gap-3">
-                      <span className="mono-label font-medium text-subtle">{String(i + 1).padStart(2, "0")} / 05</span>
-                      <span className="h-px w-6 bg-line-strong" />
-                      <span className="mono-label tracking-[0.1em] text-accent-ink">{s.label}</span>
-                    </div>
-                    <div data-card-copy className="flex flex-col gap-4">
-                      <div className="pb-2">
-                        <Illo name={s.illo} width={s.illoW} />
-                      </div>
-                      <h3 className="display text-[28px] leading-[1.06] tracking-[-0.028em] sm:text-[34px]">{s.title}</h3>
-                      <p className="max-w-[350px] text-[16px] leading-[1.5] text-muted">{s.body}</p>
-                    </div>
+                <div className="relative flex flex-col justify-between gap-10 p-8 sm:p-10">
+                  <div className="flex items-center gap-3">
+                    <span className="mono-label font-medium text-subtle">{String(i + 1).padStart(2, "0")} / 05</span>
+                    <span className="h-px w-6 bg-line-strong" />
+                    <span className="mono-label tracking-[0.1em] text-accent-ink">{s.label}</span>
                   </div>
-
-                  <div className="relative min-h-[320px] sm:min-h-[460px] lg:min-h-0">
-                    {s.mock ? (
-                      <div data-card-shot role="img" aria-label={s.alt} className="absolute inset-0">
-                        {s.mock === "intention" ? (
-                          <IntentionMock />
-                        ) : s.mock === "rules" ? (
-                          <RulesMock />
-                        ) : s.mock === "verdict" ? (
-                          <VerdictMock />
-                        ) : s.mock === "fix" ? (
-                          <FixMock />
-                        ) : (
-                          <ProductionMock />
-                        )}
-                      </div>
-                    ) : (
-                    <Image
-                      data-card-shot
-                      src={s.shot}
-                      alt={s.alt}
-                      sizes="(min-width: 1024px) 676px, 92vw"
-                      className="absolute inset-0 h-full w-full object-cover object-left-top"
-                    />
-                    )}
+                  <div data-card-copy className="flex flex-col gap-4">
+                    <div className="pb-2">
+                      <Illo name={s.illo} width={s.illoW} />
+                    </div>
+                    <h3 className="display text-[28px] leading-[1.06] tracking-[-0.028em] sm:text-[34px]">{s.title}</h3>
+                    <p className="max-w-[350px] text-[16px] leading-[1.5] text-muted">{s.body}</p>
                   </div>
                 </div>
-              </article>
-            </li>
-          ))}
-        </ol>
-        </div>
-      </Frame>
-    </section>
+
+                <div className="relative min-h-[320px] sm:min-h-[460px] lg:min-h-0">
+                  {s.mock ? (
+                    <div data-card-shot role="img" aria-label={s.alt} className="absolute inset-0">
+                      {s.mock === "intention" ? (
+                        <IntentionMock />
+                      ) : s.mock === "rules" ? (
+                        <RulesMock />
+                      ) : s.mock === "verdict" ? (
+                        <VerdictMock />
+                      ) : s.mock === "fix" ? (
+                        <FixMock />
+                      ) : (
+                        <ProductionMock />
+                      )}
+                    </div>
+                  ) : (
+                  <Image
+                    data-card-shot
+                    src={s.shot}
+                    alt={s.alt}
+                    sizes="(min-width: 1024px) 676px, 92vw"
+                    className="absolute inset-0 h-full w-full object-cover object-left-top"
+                  />
+                  )}
+                </div>
+              </div>
+            </article>
+          </li>
+        ))}
+      </ol>
+      </div>
+    </Section>
   );
 }

@@ -1,5 +1,6 @@
 ---
 title: "Terraform drift detection: how to find and fix drift"
+accent: "find and fix drift"
 slug: "terraform-drift-detection"
 description: "Learn how Terraform drift detection works: find drift with plan -refresh-only, schedule checks in CI, and decide whether to revert or codify each change."
 date: 2026-11-18

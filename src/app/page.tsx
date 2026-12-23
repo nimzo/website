@@ -20,7 +20,7 @@ export default function Home() {
     <>
       <SmoothScroll />
       <Nav />
-      <main className="relative overflow-x-clip">
+      <main data-choreography className="relative overflow-x-clip">
         <LaneRail />
         <Hero />
         <WorksWith />

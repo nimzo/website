@@ -1,12 +1,12 @@
 "use client";
 
 import { DUR, EASE, STAGGER, ScrollTrigger, SplitText, gsap, useGSAP } from "@/lib/gsap";
-import { hideNavOnScroll } from "./NavHide";
+import { hideNavOnScroll, openSheet, raiseClosing, revealOnScroll, riseOnScroll } from "./PageMotion";
 
 const $ = <T extends Element = HTMLElement>(s: string, root: ParentNode = document) => root.querySelector<T>(s);
 const $$ = <T extends Element = HTMLElement>(s: string, root: ParentNode = document) => Array.from(root.querySelectorAll<T>(s));
 
-/** Puts the fast-lane rail between node 00 (statement) and station 05 (production). */
+/** Puts the fast-lane rail between node 00 (statement) and the stage of "How it works". */
 function placeLane() {
   const lane = $("[data-lane]");
   const box = $("[data-lane-box]");
@@ -22,7 +22,8 @@ function placeLane() {
 }
 
 /**
- * Every scroll and load animation on the page, in one place.
+ * Every scroll and load animation on the home page, in one place. The ones the other pages have too are functions of
+ * PageMotion.
  * Cadence: things enter with a long soft landing (EASE.enter / EASE.expo) and leave faster with an
  * accelerating ease (EASE.leave), so going back up feels lighter than arriving. Scrubbed parts follow the scroll 1:1.
  */
@@ -78,26 +79,9 @@ export function Choreography() {
         });
         gsap.to("[data-hero-stage]", { y: -60, ease: "none", scrollTrigger: { trigger: "#top", start: "top top", end: "60% top", scrub: true } });
 
-        /* ---------- reveals: enter soft, leave quick ---------- */
-        const reveals = $$("[data-reveal]");
-        gsap.set(reveals, { autoAlpha: 0, y: 36 });
-        ScrollTrigger.batch(reveals, {
-          start: "top 88%",
-          onEnter: (els) => gsap.to(els, { autoAlpha: 1, y: 0, duration: DUR.base, ease: EASE.enter, stagger: STAGGER.base, overwrite: true }),
-          onLeaveBack: (els) => gsap.to(els, { autoAlpha: 0, y: 24, duration: DUR.leave, ease: EASE.leave, stagger: STAGGER.tight, overwrite: true }),
-        });
-
-        /* ---------- headings: lines rise out of a mask ---------- */
-        $$("[data-split]").forEach((el) => {
-          const split = SplitText.create(el, { type: "lines", mask: "lines", linesClass: "split-line" });
-          const t = gsap.timeline({ paused: true }).from(split.lines, { yPercent: 108, duration: DUR.long, ease: EASE.expo, stagger: STAGGER.loose });
-          ScrollTrigger.create({
-            trigger: el,
-            start: "top 86%",
-            onEnter: () => t.timeScale(1).play(),
-            onLeaveBack: () => t.timeScale(2.2).reverse(),
-          });
-        });
+        /* ---------- reveals enter soft and leave quick, headings rise out of a mask (every page: PageMotion) ---------- */
+        revealOnScroll($$("[data-reveal]"));
+        riseOnScroll($$("[data-split]"));
 
         /* ---------- statement: read out word by word with the scroll ---------- */
         const statement = $("[data-words-scrub]");
@@ -116,20 +100,7 @@ export function Choreography() {
         }
 
         /* ---------- light to dark: the graphite sheet opens to full width, closes as it leaves ---------- */
-        const sheet = $("[data-sheet]");
-        if (sheet && wide) {
-          gsap.fromTo(sheet, { clipPath: "inset(0% 4.5% 0% 4.5% round 40px)" }, {
-            clipPath: "inset(0% 0% 0% 0% round 40px)",
-            ease: "none",
-            scrollTrigger: { trigger: sheet, start: "top bottom", end: "top 20%", scrub: true },
-          });
-          gsap.to(sheet, {
-            clipPath: "inset(0% 4.5% 0% 4.5% round 40px)",
-            ease: "none",
-            immediateRender: false,
-            scrollTrigger: { trigger: sheet, start: "bottom 80%", end: "bottom top", scrub: true },
-          });
-        }
+        if (wide) $$("[data-sheet]").forEach(openSheet);
 
         /* ---------- stations ---------- */
         const stations = $$("[data-station]");
@@ -256,21 +227,7 @@ export function Choreography() {
         }
 
         /* ---------- closing card rises into place, its light comes up from below ---------- */
-        const closing = $("[data-closing]");
-        if (closing) {
-          gsap.fromTo(closing, { scale: 0.92, y: 70 }, {
-            scale: 1,
-            y: 0,
-            ease: "none",
-            scrollTrigger: { trigger: closing, start: "top bottom", end: "top 35%", scrub: true },
-          });
-          gsap.fromTo("[data-closing-glow]", { yPercent: 30, autoAlpha: 0.2 }, {
-            yPercent: 0,
-            autoAlpha: 1,
-            ease: "none",
-            scrollTrigger: { trigger: closing, start: "top 85%", end: "center 55%", scrub: true },
-          });
-        }
+        $$("[data-closing]").forEach(raiseClosing);
 
         /* ---------- nav: out of the way going down, back on the way up (blog articles do the same) ---------- */
         const stopNav = hideNavOnScroll($("[data-nav]"));

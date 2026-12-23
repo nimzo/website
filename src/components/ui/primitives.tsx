@@ -1,4 +1,5 @@
-import type { ReactNode } from "react";
+import Link from "next/link";
+import type { ComponentProps, ReactNode } from "react";
 import { Icon } from "./Icon";
 
 /** `onDark`: white label and a black arrow well with a white arrow (the nav and the hero). */
@@ -95,4 +96,93 @@ export function Guides({ rule = true }: { rule?: boolean }) {
 /** Content frame: 1200 wide inside the 1440 page, fluid below. */
 export function Frame({ children, className = "" }: { children: ReactNode; className?: string }) {
   return <div className={`relative mx-auto w-full max-w-[1440px] px-5 sm:px-8 lg:px-14 xl:px-[120px] ${className}`}>{children}</div>;
+}
+
+const GROUND = {
+  white: { "data-theme": "paper", look: "bg-white" },
+  paper: { "data-theme": "paper", look: "bg-bg" },
+  graphite: { "data-theme": "graphite", "data-sheet": "", look: "rounded-[28px] bg-bg text-fg xl:rounded-[40px]" },
+} as const;
+
+/**
+ * One band of a page: its ground, the space above and below, the blueprint guides and the content frame. `first`: the
+ * band under the floating nav, with the hero's space above it and no rule on top. `graphite` is the dark sheet with
+ * round corners that opens to full width as it arrives.
+ */
+export function Section({ ground = "white", first = false, className = "", children, ...rest }: { ground?: keyof typeof GROUND; first?: boolean } & ComponentProps<"section">) {
+  const { look, ...theme } = GROUND[ground];
+  const space = first ? "pb-24 pt-[104px] sm:pt-[146px] xl:pb-[130px]" : "py-24 xl:py-[150px]";
+  return (
+    <section {...theme} className={`relative ${look} ${space} ${className}`} {...rest}>
+      <Guides rule={!first && ground !== "graphite"} />
+      <Frame>{children}</Frame>
+    </section>
+  );
+}
+
+type SectionHeadProps = {
+  eyebrow: string;
+  /** The heading, with its one accent in an `<em>`. */
+  children: ReactNode;
+  /** One or two sentences under the heading: a page's first section only. */
+  lead?: ReactNode;
+  /** `h1` on a page's first section. */
+  as?: "h1" | "h2";
+  /** The heading's id, for a section that is named by it (`aria-labelledby`). */
+  id?: string;
+  /** `card`: the eyebrow for a graphite section. */
+  tone?: "ink" | "card";
+  /** `lg`: 64px instead of 60 from 1280px, for a graphite section. */
+  size?: "md" | "lg";
+  className?: string;
+};
+
+/** How a section opens: the eyebrow, then its heading at 40, 52 and 60px (phone, 640px, 1280px). */
+export function SectionHead({ eyebrow, children, lead, as: H = "h2", id, tone, size = "md", className = "" }: SectionHeadProps) {
+  return (
+    <header className={`flex flex-col gap-6 ${className}`}>
+      <div data-reveal>
+        <Eyebrow tone={tone}>{eyebrow}</Eyebrow>
+      </div>
+      <H id={id} data-split className={`display text-[40px] leading-[1.02] sm:text-[52px] ${size === "lg" ? "xl:text-[64px]" : "xl:text-[60px]"}`}>
+        {children}
+      </H>
+      {lead && (
+        <p data-reveal className="max-w-[520px] text-pretty text-[17px] leading-[1.5] text-muted sm:text-[19px]">
+          {lead}
+        </p>
+      )}
+    </header>
+  );
+}
+
+/** A card's look on a white section: its own ground, 16px corners, 26px inside, no border and no shadow. Cards sit 16px apart (`gap-4`). */
+export const TILE = "rounded-2xl bg-tile p-[26px]";
+
+/**
+ * A card: a title, one or two sentences under it, then what it shows (a drawing, chips, a mock-up it may crop).
+ * `heading`: `h2` for cards that come right after the page's h1.
+ */
+export function Card({ title, body, heading: H = "h3", className = "", children, ...rest }: { title: string; body?: ReactNode; heading?: "h2" | "h3" } & Omit<ComponentProps<"article">, "title">) {
+  return (
+    <article data-reveal className={`relative flex flex-col gap-7 overflow-hidden ${TILE} ${className}`} {...rest}>
+      <div className="flex flex-col gap-2.5">
+        <H className="text-[22px] font-medium leading-[1.25] tracking-[-0.02em]">{title}</H>
+        {body && <p className="text-[15px] leading-[1.5] text-muted">{body}</p>}
+      </div>
+      {children}
+    </article>
+  );
+}
+
+/** A quiet link with the site's arrow: after the words, or before them and turned round for the way `back` to a list. */
+export function ArrowLink({ href, back = false, className = "", children }: { href: string; back?: boolean; className?: string; children: ReactNode }) {
+  const arrow = <Icon name="arrowRight" size={14} className={`transition-transform duration-500 ease-out-soft ${back ? "rotate-180 group-hover:-translate-x-0.5" : "group-hover:translate-x-0.5"}`} />;
+  return (
+    <Link href={href} className={`group inline-flex w-fit items-center gap-2 text-[14px] text-muted transition-colors duration-300 hover:text-fg ${className}`}>
+      {back && arrow}
+      {children}
+      {!back && arrow}
+    </Link>
+  );
 }

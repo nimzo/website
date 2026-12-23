@@ -1,5 +1,6 @@
 ---
 title: "Terraform best practices: modules, structure and tagging"
+accent: "best practices"
 slug: "terraform-best-practices"
 description: "Terraform best practices for module and folder structure, default_tags tagging, remote state with locking, version pinning and naming, with HCL examples."
 date: 2026-11-18

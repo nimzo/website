@@ -7,7 +7,7 @@ const LINK = "link-u text-[14px] text-[#e5e3e1] transition-colors duration-300 h
 
 /**
  * Floating pill, detached from the top. With `hides` it slides away while the page scrolls down and comes back on
- * the way up: the home page (set up by Choreography) and blog articles (by NavHide). `data-nav` is their hook.
+ * the way up: the home page (set up by Choreography) and blog articles (by PageMotion). `data-nav` is their hook.
  * Under 344px it is a little tighter, or the button's label would wrap onto two lines.
  */
 export function Nav({ home = true, hides = home }: { home?: boolean; hides?: boolean }) {
@@ -20,7 +20,7 @@ export function Nav({ home = true, hides = home }: { home?: boolean; hides?: boo
         aria-label="Main"
         className="pointer-events-auto flex items-center gap-3 rounded-full border border-[#34302c] bg-black py-2 pl-[18px] pr-2 min-[344px]:gap-4 min-[344px]:pl-[22px] shadow-[0_16px_40px_-8px_rgb(41_26_13/0.08),0_2px_6px_rgb(41_26_13/0.05)] sm:gap-7"
       >
-        <a href={home ? "#top" : "/"} aria-label="Nimzo, back to top" className="shrink-0">
+        <a href={home ? "#top" : "/"} aria-label={home ? "Nimzo, back to top" : "Nimzo, home page"} className="shrink-0">
           <Logo on="dark" height={21} />
         </a>
         <ul className="hidden items-center gap-[26px] md:flex">

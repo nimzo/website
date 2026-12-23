@@ -6,18 +6,17 @@ const cols = (p: string) => [
 ];
 
 /**
- * On the home page the section links glide in place and the columns reveal. Elsewhere (`home={false}`, the blog and
- * the 404) the links go back to the home page's sections: a bare `#faq` would point at the current page.
+ * On the home page the section links glide in place. Elsewhere (`home={false}`, the blog and the 404) they go back to
+ * the home page's sections: a bare `#faq` would point at the current page.
  */
 export function Footer({ home = true }: { home?: boolean }) {
-  const reveal = home ? { "data-reveal": "" } : {};
   const COLS = cols(home ? "" : "/");
   return (
     <footer data-theme="paper" className="relative bg-bg pb-10 pt-[88px]">
       <Guides />
       <Frame>
-        <div {...(home ? { "data-reveal-group": "" } : {})} className="flex flex-col justify-between gap-12 md:flex-row">
-          <div {...reveal} className="flex flex-col gap-4">
+        <div className="flex flex-col justify-between gap-12 md:flex-row">
+          <div data-reveal className="flex flex-col gap-4">
             <Logo height={22} />
             <p className="text-[15px] text-muted">Cloud infrastructure factory with governance</p>
             <p className="text-[13px] text-subtle">
@@ -29,9 +28,7 @@ export function Footer({ home = true }: { home?: boolean }) {
           </div>
           <div className="flex gap-24">
             {COLS.map((c) => (
-              // key before the spread: after it, the compiler falls back to createElement and the dev build logs a
-              // missing-key warning for the <p> on every render
-              <div key={c.title} {...reveal} className="flex flex-col gap-3">
+              <div key={c.title} data-reveal className="flex flex-col gap-3">
                 <p className="mono-label pb-1.5 text-[10px] tracking-[0.1em] text-subtle">{c.title}</p>
                 {c.links.map(([label, href]) => (
                   <a

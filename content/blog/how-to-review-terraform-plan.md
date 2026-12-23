@@ -1,5 +1,6 @@
 ---
 title: "How to review a Terraform plan before you apply"
+accent: "before you apply"
 slug: "how-to-review-terraform-plan"
 description: "How to review a Terraform plan: save it with -out, read the +, -, ~ and -/+ symbols, catch replacements and destroys, and check terraform show -json."
 date: 2026-11-18

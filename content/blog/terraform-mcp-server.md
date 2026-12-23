@@ -1,5 +1,6 @@
 ---
 title: "Terraform MCP server: setup, tools and guardrails"
+accent: "guardrails"
 slug: "terraform-mcp-server"
 description: "What the Terraform MCP server does, how to run it with Claude or Cursor, which tools it exposes, and the guardrails agent-written Terraform still needs."
 date: 2026-11-18

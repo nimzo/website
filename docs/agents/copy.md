@@ -31,6 +31,10 @@ Headings and the statement use one accent phrase each, set in Instrument Serif i
 `<em>` inside an element with the `display` class. One accent per heading, never more. When copy changes and the
 new text has no obvious accent, ask which words get it rather than guessing; when you do guess, say so.
 
+An article's title is a heading too. Its accent is the `accent` line of the article's frontmatter: the words exactly as
+the title has them. A title without the line, or whose words no longer match it, has no accent, and `npm run
+check:design` says so for the page it looks at.
+
 ## Where each piece of copy lives
 
 | Section | File |
@@ -52,6 +56,11 @@ new text has no obvious accent, ask which words get it rather than guessing; whe
 | Waitlist form: the choices of each question, the messages under a field | `src/lib/waitlist.ts` |
 | Waitlist form: the two messages when a sign-up cannot be saved | `src/app/api/waitlist/route.ts` (the first is also in `WaitlistDialog.tsx`) |
 | Page titles and descriptions (search results, social cards) | `src/lib/site.ts`; rules in [seo.md](seo.md) |
+| Blog index heading and lead | `src/app/blog/page.tsx` |
+| An article, its title and the title's accent | `content/blog/*.md` |
+| The card beside an article (it repeats the closing card) | `src/components/blog/ArticleCta.tsx` |
+| "Read next." under an article | `src/components/blog/ReadNext.tsx` |
+| 404 page | `src/app/not-found.tsx` |
 
 ## Decisions already made (do not undo without asking)
 
@@ -124,5 +133,8 @@ new text has no obvious accent, ask which words get it rather than guessing; whe
   name the three clouds were made with the drawing and have not been read by the copy owner yet. One thing is not
   settled: station 03's mock-up calls the same verdict "Blocked", and the product's own word for the mode is
   "Block", so the page now has two words for a change the gate stops. Ask the owner before changing either.
+- Blog, the accents and one heading (23 December 2026, when the blog took the home page's design): the accent of each
+  article's title, and "Read next." as a heading, with the accent on "next." and the eyebrow "Blog" above it. All of
+  them are a guess, and the copy owner has not read them yet. No other word of the blog or the 404 changed.
 - The general term "infrastructure governance" can still appear in running text where it does not name Nimzo (one
   sentence in `what-is-policy-as-code`). Leave it.

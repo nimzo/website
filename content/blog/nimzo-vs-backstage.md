@@ -1,5 +1,6 @@
 ---
 title: "Nimzo vs Backstage: the portal and the infrastructure factory"
+accent: "the infrastructure factory"
 slug: "nimzo-vs-backstage"
 description: "Backstage gives developers a catalog, templates and docs. Nimzo is the infrastructure factory that allows developers to build infrastructure with your rules. What each one covers, and how they fit."
 date: 2026-12-09

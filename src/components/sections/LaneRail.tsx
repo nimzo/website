@@ -1,6 +1,6 @@
 /**
- * The fast lane: one orange line on the left guide, from node 00 under the statement to PRODUCTION in the closing card.
- * Placement and the scroll-follow are set by Choreography (it measures the start and end nodes).
+ * The fast lane: one orange line on the left guide, from node 00 beside the statement to the stage of "How it works",
+ * whose own rail takes over there. Placement and the scroll-follow are set by Choreography (it measures both ends).
  */
 export function LaneRail() {
   return (

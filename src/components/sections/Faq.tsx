@@ -1,5 +1,5 @@
 import { FaqList, type FaqEntry } from "@/components/ui/FaqList";
-import { Frame, Guides } from "@/components/ui/primitives";
+import { Section, SectionHead } from "@/components/ui/primitives";
 
 // From the "Nimzo's Homepage FAQ" page in Notion (Marketing). Each answer opens with a complete answer on its own.
 export const ITEMS: FaqEntry[] = [
@@ -51,26 +51,15 @@ export const ITEMS: FaqEntry[] = [
 
 export function Faq() {
   return (
-    <section id="faq" data-theme="paper" className="relative bg-white py-24 xl:py-[150px]">
-      <Guides />
-      <Frame>
-        <div className="grid gap-12 lg:grid-cols-[420px_1fr] lg:gap-24">
-          <div className="flex flex-col gap-7">
-            <div data-reveal>
-              <span className="inline-flex items-center gap-2 rounded-full bg-inverse py-[5px] pl-2.5 pr-3 text-white">
-                <span className="size-1.5 rounded-full bg-accent" />
-                <span className="mono-label">FAQ</span>
-              </span>
-            </div>
-            <h2 data-split className="display text-[40px] leading-[1.02] sm:text-[52px] xl:text-[60px]">
-              Questions, <em>answered.</em>
-            </h2>
-          </div>
-          <div data-reveal className="border-t border-line-strong">
-            <FaqList items={ITEMS} />
-          </div>
+    <Section id="faq">
+      <div className="grid gap-12 lg:grid-cols-[420px_1fr] lg:gap-24">
+        <SectionHead eyebrow="FAQ">
+          Questions, <em>answered.</em>
+        </SectionHead>
+        <div data-reveal className="border-t border-line-strong">
+          <FaqList items={ITEMS} />
         </div>
-      </Frame>
-    </section>
+      </div>
+    </Section>
   );
 }

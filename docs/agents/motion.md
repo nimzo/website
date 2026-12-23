@@ -29,11 +29,15 @@ there, it is not doing its job.
 
 ## Where motion lives
 
-- **Page-level scroll motion:** `src/components/motion/Choreography.tsx`. Sections only carry `data-*` hooks
-  (`data-reveal`, `data-split`, `data-words-scrub`, `data-sheet`, `data-deck`, …). Read the file before adding
-  anything; most behaviours already have a hook.
-- **The blog has no choreography.** The one scroll motion it shares with the home page is the nav hiding in
-  articles (`src/components/motion/NavHide.tsx`, see "Nav" below).
+- **What every page shares:** `src/components/motion/PageMotion.tsx`. One function per behaviour: the reveals, the
+  headings' lines, the graphite section opening, the closing card, the nav.
+- **The home page's own scenes:** `src/components/motion/Choreography.tsx`. It calls the shared functions and adds the
+  intro, the statement, the orange lane and the stage.
+- **Every other page** gets the shared functions from the `PageMotion` component, which `PageShell` adds. There is one
+  difference with the home page: whatever is on the first screen when the page opens is left alone. Whoever comes to
+  read an article reads at once; only what is further down is hidden, then shown as it scrolls in.
+- Sections only carry `data-*` hooks (`data-reveal`, `data-split`, `data-words-scrub`, `data-sheet`, `data-deck`, …).
+  Read the two files before adding anything; most behaviours already have a hook.
 - **Self-contained animations** (mock-ups, drawings) live in their own component with `useGSAP` and clean up after
   themselves.
 
@@ -43,6 +47,11 @@ there, it is not doing its job.
   chips and product window, in sequence.
 - **Reveals:** `[data-reveal]` elements fade up as they enter (`ScrollTrigger.batch`, start `top 88%`) and leave
   quickly when you scroll back above them. `[data-split]` headings rise line by line.
+  - They are hidden by opacity, never by `visibility`, so what has not scrolled in yet can still be reached with Tab and
+    found with the browser's search. Something Tab moves into shows at once (`[data-reveal]:focus-within`).
+  - Each line rises out of a mask 0.15em wider than the line on both sides (`.split-line-mask`). A mask as wide as the
+    line cuts the letters that lean out of it: the last "g" of "running", in the closing card, had lost its ear until
+    23 December 2026.
 - **Statement:** read out word by word with the scroll (`[data-words-scrub]`), in reading order across its three
   lines. The split words are kept `display: inline` (only their opacity moves), so the text wraps exactly as it does
   unsplit. Do not let them be inline blocks again: a line can break between any two inline blocks, and a comma that
@@ -110,9 +119,8 @@ there, it is not doing its job.
   the blog index and the 404 page). It stays for the first 320px of the page, leaves in `DUR.leave` with
   `EASE.leave` and returns in `DUR.short` with `EASE.enter`. It travels 230% of its height, so its shadow leaves the
   screen with it. Tabbing into a hidden nav brings it back. One function does it everywhere, `hideNavOnScroll` in
-  `src/components/motion/NavHide.tsx`: Choreography calls it on the home page, the `NavHide` component in articles
-  (`<BlogShell navHides>`). It follows the page's own scroll events and reads the page's range each time (see the
-  pitfall below).
+  `PageMotion.tsx`: Choreography calls it on the home page, the `PageMotion` component in articles (`<PageShell
+  navHides>`). It follows the page's own scroll events and reads the page's range each time (see the pitfall below).
 - **Resources menu:** the panel fades in and rises 6px (0.3s, `--ease-out-soft`) and leaves in 0.2s
   (`--ease-in-soft`, the CSS twin of `EASE.leave`); the caret turns over. A mouse opens it after 60ms of hover and
   it closes 160ms after the mouse leaves, so crossing to the panel never drops it. Scrolling closes it.
@@ -148,7 +156,11 @@ there, it is not doing its job.
 With `prefers-reduced-motion: reduce`: no smooth scroll, no scrub, no pin, every element visible, the lane drawn in
 full, drawings and mock-ups show their final still frame, the nav stays in place, and the waitlist form and its
 dimming appear at once. The markup of every animated component is its final frame, and the script hides and plays
-it; keep it that way so no-JS and reduced motion both show everything.
+it; keep it that way so no-JS and reduced motion both show everything. CSS loops (the mock-ups' spinners and shimmering
+rows) stop too: `globals.css` shortens every CSS animation to nothing and lets it run once. Shortening alone left 17 of
+them turning, faster, until 23 December 2026.
+
+Paper has no scroll either: when a page is printed, what has not scrolled in yet is shown (`@media print`).
 
 The motion branch in Choreography is a `gsap.matchMedia()` with two conditions (`motion` and `wide`), and such a
 branch runs when either one matches, so it returns at once when `motion` is false. Without that check, reduced motion

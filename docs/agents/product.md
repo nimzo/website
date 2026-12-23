@@ -63,9 +63,10 @@ page is illustrative." must stay on the homepage (it is hidden on the blog, whic
 ## The waitlist
 
 The only call to action is "Join the waitlist". Every such button opens the waitlist form: the nav, the hero, the
-closing card and the card beside a blog article. So does a link to `/#join` in an article's text. The team decided on 9 December 2026 (Notion, "Decisions taken")
-that it is a real form saved to a database that can become the CRM later. It gauges interest: nobody has promised
-sign-ups a date, a place or a conversation, so copy must not promise one either.
+closing card (at the end of the home page and of every blog page) and the card beside a blog article. So does a link to
+`/#join` in an article's text. The team decided on 9 December 2026 (Notion, "Decisions taken") that it is a real form
+saved to a database that can become the CRM later. It gauges interest: nobody has promised sign-ups a date, a place or a
+conversation, so copy must not promise one either.
 
 - **Asked:** eight questions, all required, in this order: name, work email, role, number of developers in the
   company, industry, IaC (the infrastructure as code tool), cloud, and how they heard about Nimzo. Name and email

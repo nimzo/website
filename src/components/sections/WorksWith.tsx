@@ -19,7 +19,7 @@ export function WorksWith() {
     <section data-theme="paper" className="relative bg-bg py-[34px]">
       <Guides />
       <Frame>
-        <div data-reveal-group className="flex flex-col gap-5 lg:flex-row lg:items-center lg:justify-between">
+        <div className="flex flex-col gap-5 lg:flex-row lg:items-center lg:justify-between">
           <p data-reveal className="mono-label max-w-[150px] leading-[1.5] text-subtle">
             Works with what you already run
           </p>

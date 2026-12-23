@@ -1,5 +1,6 @@
 ---
 title: "What is policy as code? Examples and tools"
+accent: "policy as code?"
 slug: "what-is-policy-as-code"
 description: "Policy as code turns security and compliance rules into code that checks every change. See real examples and compare OPA, Conftest, Kyverno and Sentinel."
 date: 2026-11-18

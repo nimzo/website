@@ -1,7 +1,7 @@
 # Illustrations
 
-The isometric line drawings (hero lane, station headers, bento) are computed, not drawn by hand. They match the
-`Illo/*` components in the Figma file.
+The isometric line drawings (hero lane, station headers, bento, and the first card of the blog index, which reuses
+them) are computed, not drawn by hand. They match the `Illo/*` components in the Figma file.
 
 ## Style
 
