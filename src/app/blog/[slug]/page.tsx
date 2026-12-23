@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { ArticleCta } from "@/components/blog/ArticleCta";
+import { ArticleFigure } from "@/components/blog/ArticleFigure";
 import { ArticleToc } from "@/components/blog/ArticleToc";
-import { AuthorCard, Byline } from "@/components/blog/Author";
+import { AuthorCard, Byline, PICTURES } from "@/components/blog/Author";
 import { ReadNext } from "@/components/blog/ReadNext";
 import { ShareLinks } from "@/components/blog/ShareLinks";
 import { PageShell } from "@/components/sections/PageShell";
@@ -10,6 +11,7 @@ import { JsonLd } from "@/components/seo/JsonLd";
 import { FaqList } from "@/components/ui/FaqList";
 import { ArrowLink, Section } from "@/components/ui/primitives";
 import {
+  articleParts,
   getPost,
   getPosts,
   h2Sections,
@@ -32,7 +34,8 @@ export function generateStaticParams() {
 const searchTitle = (title: string) => (title.includes("Nimzo") || `${title} · Nimzo`.length > 60 ? title : `${title} · Nimzo`);
 
 /** "Nimzo team" is the company itself; any other name is a person. */
-const authorLd = (post: PostData) => (post.author === "Nimzo team" ? { "@id": ORG_ID } : { "@type": "Person", name: post.author });
+const authorLd = ({ author }: PostData) =>
+  author === "Nimzo team" ? { "@id": ORG_ID } : { "@type": "Person", name: author, ...(PICTURES[author] && { image: abs(PICTURES[author].src) }) };
 
 export async function generateMetadata({ params }: PageProps<"/blog/[slug]">): Promise<Metadata> {
   const post = getPost((await params).slug);
@@ -42,7 +45,7 @@ export async function generateMetadata({ params }: PageProps<"/blog/[slug]">): P
     socialTitle: post.title,
     description: post.description,
     path: `/blog/${post.slug}`,
-    article: { publishedTime: post.date.toISOString(), modifiedTime: post.updated.toISOString(), tags: post.tags },
+    article: { author: post.author, publishedTime: post.date.toISOString(), modifiedTime: post.updated.toISOString(), tags: post.tags },
   });
 }
 
@@ -89,9 +92,11 @@ export default async function Post({ params }: PageProps<"/blog/[slug]">) {
           </aside>
 
           <div className="mx-auto mt-12 w-full max-w-[680px] xl:col-start-2 xl:row-start-2 xl:mt-16">
-            <div className="prose-nimzo" dangerouslySetInnerHTML={{ __html: html }} />
+            {articleParts(html).map((part, i) =>
+              "html" in part ? <div key={i} className="prose-nimzo" dangerouslySetInnerHTML={{ __html: part.html }} /> : <ArticleFigure key={i} {...part} />,
+            )}
             {faq.length > 0 && (
-              <section aria-labelledby="faq">
+              <section aria-labelledby="faq" className="mt-14">
                 {/* one of the article's own h2 headings */}
                 <div className="prose-nimzo">
                   <h2 id="faq">FAQ</h2>

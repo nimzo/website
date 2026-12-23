@@ -88,7 +88,8 @@ conversation, so copy must not promise one either.
 ## Open questions (do not settle them in copy on your own)
 
 - **Waivers:** nimzo.com has marked waivers as planned, while the FAQ answers (from the Notion FAQ doc) describe
-  them as working. Confirm with the product owner before adding more waiver claims.
+  them as working. Confirm with the product owner before adding more waiver claims. The owner's article "Infrastructure
+  factory" (23 December 2026) counts waivers among what a factory defines and checks.
 - **Privacy policy:** the waitlist form records personal data (see "The waitlist") and the site has no privacy
   policy page. Since 12 December 2026 the form does not say what is kept either (the owner removed its line), so
   nothing on the site tells a visitor that their IP address, location and device details are saved with their
@@ -124,6 +125,11 @@ conversation, so copy must not promise one either.
   and then read by the same gate again before it passes. That second reading is principle 1 above, drawn: the gate
   decides, the fix does not. The "Nothing to migrate." card and `llms.txt` still name the two tools, and the OPA
   comparison still says Nimzo checks Terraform and OpenTofu changes only.
+  On 23 December 2026 the owner's article "Infrastructure factory" went on the blog. It says a cloud infrastructure
+  factory takes its requests from a developer, an AI agent, a ticket, Slack or Teams; applies the rules when a request
+  is made, while code is generated and when infrastructure drifts; checks existing code and drafts its fixes; and
+  deploys by itself or through the customer's CI/CD. It says so of factories in general and names Nimzo once, for its
+  use of Rego and OPA.
   "What it is" and "How it works" above still describe the pull request check on Terraform and OpenTofu stacks only.
   Keep the owner's wording where it is, and do not repeat these claims on other pages until this file is rewritten
   with the owner.

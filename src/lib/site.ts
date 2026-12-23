@@ -65,7 +65,7 @@ type PageMeta = {
   path: string;
   /** Title for social cards, without the " · Nimzo" suffix (the card shows the site name). */
   socialTitle?: string;
-  article?: { publishedTime: string; modifiedTime: string; tags: string[] };
+  article?: { author: string; publishedTime: string; modifiedTime: string; tags: string[] };
 };
 
 /** Title, description, canonical URL, Open Graph and Twitter card for one page, so no page forgets one of them. */
@@ -74,6 +74,7 @@ export function pageMetadata({ title, description, path, socialTitle, article }:
   return {
     title: { absolute: title },
     description,
+    ...(article && { authors: [{ name: article.author }] }), // any other page has the layout's, the company
     // alternates replaces the layout's whole object (metadata merges shallowly), so the feed link is repeated here
     alternates: { canonical: path, types: RSS_ALTERNATE },
     robots: { index: true, follow: true, googleBot: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1 } },

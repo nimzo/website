@@ -2,13 +2,13 @@ import { PostCards } from "@/components/blog/PostCards";
 import { PageShell } from "@/components/sections/PageShell";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { Section, SectionHead } from "@/components/ui/primitives";
-import { getPosts } from "@/lib/posts";
+import { indexPosts } from "@/lib/posts";
 import { BLOG_DESCRIPTION, BLOG_ID, BLOG_TITLE, ORG_ID, abs, breadcrumbLd, organizationLd, pageMetadata } from "@/lib/site";
 
 export const metadata = pageMetadata({ title: BLOG_TITLE, description: BLOG_DESCRIPTION, path: "/blog" });
 
 export default function BlogIndex() {
-  const posts = getPosts();
+  const posts = indexPosts();
   return (
     <PageShell>
       <Section first>

@@ -1,5 +1,5 @@
 import { ITEMS as FAQ_ITEMS } from "@/components/sections/Faq";
-import { formatDate, getPosts } from "@/lib/posts";
+import { figuresInWords, formatDate, getPosts } from "@/lib/posts";
 import { ORG_DESCRIPTION, SITE_URL, abs } from "@/lib/site";
 
 /**
@@ -47,7 +47,7 @@ export function llmsFullTxt() {
   const posts = getPosts();
   const faq = FAQ_ITEMS.map((f) => `### ${f.q}\n\n${f.a.join("\n\n")}`).join("\n\n");
   const articles = posts
-    .map((p) => `# ${p.title}\n\nURL: ${abs(`/blog/${p.slug}`)}\nPublished: ${formatDate(p.date)}\n\n${p.body.trim()}`)
+    .map((p) => `# ${p.title}\n\nURL: ${abs(`/blog/${p.slug}`)}\nPublished: ${formatDate(p.date)}\n\n${figuresInWords(p.body.trim())}`)
     .join("\n\n---\n\n");
   return `${SUMMARY}
 

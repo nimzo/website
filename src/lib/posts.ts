@@ -23,6 +23,8 @@ export type Post = {
   compare?: string;
   /** Frontmatter `compare_order`: its place in that list, lowest first. */
   compareOrder: number;
+  /** Frontmatter `featured`: the article leads the blog index, even when newer ones come out. */
+  featured: boolean;
   body: string;
 };
 
@@ -51,12 +53,20 @@ export function getPosts(): Post[] {
           keyword: data.primary_keyword ? String(data.primary_keyword) : undefined,
           compare: data.compare ? String(data.compare) : undefined,
           compareOrder: Number(data.compare_order ?? Infinity),
+          featured: data.featured === true,
           body: content,
         },
       ];
     })
     // newest first; articles of the same day keep their `compare_order` (the Compare list's order)
     .sort((a, b) => b.date.getTime() - a.date.getTime() || a.compareOrder - b.compareOrder);
+}
+
+/** In the blog index's order: the `featured` article (the newest one, if several say so), then the others, newest first. */
+export function indexPosts(): Post[] {
+  const posts = getPosts();
+  const lead = posts.find((p) => p.featured);
+  return lead ? [lead, ...posts.filter((p) => p !== lead)] : posts;
 }
 
 /** The comparison articles for the nav's Compare list, by `compare_order`. */
@@ -139,6 +149,9 @@ const newTabLinks = (html: string) =>
     href.startsWith("#") ? a : `${a} target="_blank" rel="${/^https?:\/\//.test(href) ? "noopener noreferrer" : "noopener"}"`,
   );
 
+/** A numbered source, `[[1]]` in the markdown, comes out as a link on its number alone: the brackets join it, to give more to click. */
+const numberedLinks = (html: string) => html.replace(/\[(<a [^>]*>)(\d+)<\/a>\]/g, "$1[$2]</a>");
+
 /**
  * A table wider than the text scrolls sideways in a box of its own. The box takes the keyboard's focus, so it scrolls
  * without a mouse too, and it is named by the heading above it.
@@ -155,8 +168,25 @@ function boxTables(html: string) {
 /** Markdown to HTML. The content is written in this repo, so it is trusted. */
 export async function renderMarkdown(src: string): Promise<string> {
   "use cache"; // highlighting is async work; cache it so the page prerenders
-  return newTabLinks(boxTables(addHeadingIds(await md.parse(src))));
+  return newTabLinks(numberedLinks(boxTables(addHeadingIds(await md.parse(src)))));
 }
+
+export type ArticlePart = { html: string } | { figure: string; title: string; caption: string };
+
+/**
+ * Cuts rendered article HTML at its diagrams. An article places one with a line of its own, written like an image:
+ * `![Its title](figure:name "Its caption")`. The names are in ArticleFigure.tsx.
+ */
+export function articleParts(html: string): ArticlePart[] {
+  // split() leaves what the groups matched between the pieces: html, name, title, caption, html, name…
+  const bits = html.split(/<p><img src="figure:([\w-]+)" alt="([^"]*)" title="([^"]*)"><\/p>/);
+  return bits.flatMap((bit, i): ArticlePart[] =>
+    i % 4 === 0 ? [{ html: bit }] : i % 4 === 1 ? [{ figure: bit, title: toText(bits[i + 1]), caption: toText(bits[i + 2]) }] : [],
+  );
+}
+
+/** An article's markdown with its diagrams named in words, for readers that only get the text (llms-full.txt). */
+export const figuresInWords = (src: string) => src.replace(/^!\[(.*)\]\(figure:[\w-]+ "(.*)"\)$/gm, "Figure: $1. $2.");
 
 export type FaqItem = { q: string; a: string };
 

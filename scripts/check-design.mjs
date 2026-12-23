@@ -6,7 +6,7 @@
 // One page, on a server that is already running:  ORIGIN=http://localhost:3000 PATHS=/pricing npm run check:design
 import { launch, serve } from "./browser.mjs";
 
-const PATHS = (process.env.PATHS ?? "/,/blog,/blog/nimzo-vs-opa,/no-such-page").split(",");
+const PATHS = (process.env.PATHS ?? "/,/blog,/blog/nimzo-vs-opa,/blog/infrastructure-factory,/no-such-page").split(",");
 const LANES = 4; // pages open at the same time
 
 // The home page's text sizes and side margins, at the two widths a page is designed for.

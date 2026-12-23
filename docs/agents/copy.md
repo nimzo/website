@@ -57,7 +57,9 @@ check:design` says so for the page it looks at.
 | Waitlist form: the two messages when a sign-up cannot be saved | `src/app/api/waitlist/route.ts` (the first is also in `WaitlistDialog.tsx`) |
 | Page titles and descriptions (search results, social cards) | `src/lib/site.ts`; rules in [seo.md](seo.md) |
 | Blog index heading and lead | `src/app/blog/page.tsx` |
+| "Featured", on the blog index's first card | `src/components/blog/PostCards.tsx` |
 | An article, its title and the title's accent | `content/blog/*.md` |
+| The words in an article's diagrams | `src/components/blog/ArticleFigure.tsx`; a diagram's title and caption are in the article |
 | The card beside an article (it repeats the closing card) | `src/components/blog/ArticleCta.tsx` |
 | "Read next." under an article | `src/components/blog/ReadNext.tsx` |
 | 404 page | `src/app/not-found.tsx` |
@@ -140,5 +142,10 @@ check:design` says so for the page it looks at.
 - Blog, the accents and one heading (23 December 2026, when the blog took the home page's design): the accent of each
   article's title, and "Read next." as a heading, with the accent on "next." and the eyebrow "Blog" above it. All of
   them are a guess, and the copy owner has not read them yet. No other word of the blog or the 404 changed.
+- "Infrastructure factory", the blog's featured article (23 December 2026): the product owner's own text, with only its
+  slips of spelling and grammar corrected, and the owner's own two diagrams. Do not reword either without asking. These
+  words were added with it and the owner has not read them yet: the accent on "factory", the description, the three
+  tags, "Featured" on its card, and "cleared or approved" on the first diagram's last arrow, which only a phone shows.
+  It is signed by a person, with their picture, as the owner asked that day. The other articles are by "Nimzo team".
 - The general term "infrastructure governance" can still appear in running text where it does not name Nimzo (one
   sentence in `what-is-policy-as-code`). Leave it.

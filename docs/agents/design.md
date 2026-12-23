@@ -158,9 +158,14 @@ every article as a card (`PostCards`), and the closing card.
 
 - A card is the home page's card, as one link: date, title, author and a round arrow button. On hover the card's ground
   goes from `tile` to `bg` and the button fills with ink. 3, 2 or 1 columns.
-- The first card takes the columns the last row would leave empty, so the grid ends flush however many articles there
-  are. On the index it is also the featured one: from 576px of its own width it shows the article's description, and
-  from 672px a larger title and a drawing, chosen by the article's first tag (`DRAWINGS`).
+- The first card leads. It is the article marked `featured` (see "Writing an article" in [seo.md](seo.md)), and its card
+  says so before the date, beside an orange dot; when no article is marked it is the newest one. It always shows the
+  article's description, and from 576px of its own width a larger title (28px, 34px from 672px) and a drawing chosen by
+  the article's first tag (`DRAWINGS`).
+- The grid ends flush however many articles there are. The card that leads is never the size of the others: with three
+  columns it is two of them wide, or two wide and two rows high, or a whole row; with two columns it is a whole row, and
+  the last card is one too when it would stand alone. Under "Read next" no card leads: the first one only takes the
+  columns the last row would leave empty.
 
 **Article** (`src/app/blog/[slug]/page.tsx`), modelled on the Infisical blog's article layout, in this site's tokens and
 type.
@@ -181,14 +186,22 @@ type.
   overflow, so a too-wide column would be cut off, not scrolled).
 - **End of the article:** the FAQ (h2 "FAQ", the landing page's accordion), then the author card (`AuthorCard`: the
   avatar with the name centred beside it, no tagline). For "Nimzo team" the avatar, here and in the byline, is
-  `nimzo-mark-light.svg`: the mark in the footer logo's colours, for light backgrounds.
+  `nimzo-mark-light.svg`: the mark in the footer logo's colours, for light backgrounds. For a person it is their picture
+  (see `author` in [seo.md](seo.md)), in the same circle with the same hairline.
 - **Read next** (`ReadNext`): a section like any other, with its eyebrow and its heading, and three related articles as
   the index's cards. Then the closing card.
+- **Diagrams** (`ArticleFigure`): a `tile` panel with a card's corners and padding, as wide as the text, with the
+  diagram's title in it and its caption under it. A diagram is text in boxes with a hairline and 12px corners: `card`
+  for a step, `sunken` for what goes with it (the decision record, where the rules live), `pass-soft` for what is
+  cleared. The engine that decides is the one dark box, with the orange shield. Arrows are 1px lines in `subtle`,
+  dashed when they lead to the record. With 448px or more inside the panel, the factory's record stands beside the
+  steps, each entry level with its step, and the toolchain is two rows of three. With less, everything is one column and
+  each entry closes its step's box. Nothing in a diagram moves, and on paper it is not cut across two sheets.
 - Tables in articles sit in a box of their own (`.table-box`: a hairline and 12px corners), which `renderMarkdown` adds.
   A table wider than the reading column scrolls sideways inside it, with the keyboard too. Cells wrap between words only
-  (never inside a word) and the first column (row labels) stays on one line. Up to 640px the labels wrap between words
-  (at least 7.5rem wide) and the other columns keep at least 10.5rem, so a comparison scrolls sideways instead of
-  shrinking to a word or two per line.
+  (never inside a word) and the first column (row labels) stays on one line, or on two where the article cuts a long
+  label (`<br>`). Up to 640px the labels wrap between words (at least 7.5rem wide) and the other columns keep at least
+  10.5rem, so a comparison scrolls sideways instead of shrinking to a word or two per line.
 - Share icons: X and Y Combinator come from `simple-icons`; LinkedIn is not in `simple-icons`, so `ShareLinks.tsx`
   carries Phosphor's LinkedinLogo path (fill weight, MIT).
 

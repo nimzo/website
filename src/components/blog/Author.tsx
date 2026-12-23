@@ -1,8 +1,16 @@
+import Image, { type StaticImageData } from "next/image";
 import { formatDate, type Post } from "@/lib/posts";
+import chafikBelhaoues from "../../../public/authors/chafik-belhaoues.jpg";
 
-/** "Nimzo team" is the company: its mark. Anyone else: their initials. */
-export function AuthorAvatar({ name, size }: { name: string; size: number }) {
+/** The people who sign articles, by the name an article gives in `author`. A picture is square, 256px or more. */
+export const PICTURES: Record<string, StaticImageData> = {
+  "Chafik Belhaoues": chafikBelhaoues,
+};
+
+/** "Nimzo team" is the company: its mark. Anyone else: their picture, or their initials without one. */
+export function AuthorAvatar({ name, size, loading }: { name: string; size: number; loading?: "eager" }) {
   const company = name === "Nimzo team";
+  const picture = PICTURES[name];
   const initials = name
     .split(/\s+/)
     .map((w) => w[0])
@@ -18,6 +26,8 @@ export function AuthorAvatar({ name, size }: { name: string; size: number }) {
       {company ? (
         // eslint-disable-next-line @next/next/no-img-element -- small brand SVG, nothing to optimise
         <img src="/brand/nimzo-mark-light.svg" alt="" width={Math.round(size * 0.56)} height={Math.round(size * 0.56)} />
+      ) : picture ? (
+        <Image src={picture} alt="" sizes={`${size}px`} loading={loading} className="size-full object-cover" />
       ) : (
         initials
       )}
@@ -29,7 +39,7 @@ export function AuthorAvatar({ name, size }: { name: string; size: number }) {
 export function Byline({ post, minutes }: { post: Post; minutes: number }) {
   return (
     <div className="flex items-center gap-1.5">
-      <AuthorAvatar name={post.author} size={30} />
+      <AuthorAvatar name={post.author} size={30} loading="eager" />
       <p className="flex flex-wrap items-baseline gap-x-2.5 gap-y-0.5 text-[14px] leading-[1.4]">
         <span className="font-medium text-fg">{post.author}</span>
         <span className="text-muted">

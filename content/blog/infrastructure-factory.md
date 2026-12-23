@@ -1,0 +1,161 @@
+---
+title: "Infrastructure factory"
+accent: "factory"
+slug: "infrastructure-factory"
+description: "A cloud infrastructure factory takes a request and returns running infrastructure that meets your company's rules. What it is, what it adds and its limits."
+date: 2026-12-23
+author: "Chafik Belhaoues"
+tags: ["Platform engineering", "Policy as code", "Terraform"]
+primary_keyword: "infrastructure factory"
+featured: true
+draft: false
+---
+
+## What's going on today?
+
+No one disputes that AI coding tools write IaC code changes (Terraform, OpenTofu, Ansible, kube configs...) in seconds. But who **decides whether it should ship**? Still a human.
+
+The platform team of a few people who are responsible for the safety of the IaC code going to production has to adapt to the new "fast" way of building and managing infrastructure, and the recent security issues highlighted the asymmetry between the speed of attacks and companies' answer to them, whether patching systems or applying new configurations on existing infrastructure.
+
+In this new era of speed, the safety of the route between developers (humans or agents) and the cloud providers can only be guaranteed by an infrastructure factory with a governance engine at its core.
+
+## What is a cloud infrastructure factory?
+
+A cloud infrastructure factory is a system that takes a request (or intent) for infrastructure and returns running infrastructure that meets the company's own rules, including security, costs and compliance. The request can come from a developer, an AI agent, a ticket or even a conversation on Slack or Teams.
+
+The factory has to have a governance engine that checks the changes against the rules and policies, fixes what is not compliant, and routes real exceptions to a person or a team. The deployment can be done by the factory itself or handed to the CI/CD if already used.
+
+![Every request gets the same check, and every decision is recorded](figure:factory "Cloud infrastructure factory · from request to cloud, with every decision recorded")
+
+## Is it a decision system?
+
+Mostly, yes. Typing infrastructure by hand or using AI is not the hard part anymore, but deciding whether it may ship is. A factory is where that decision gets made, tracked and audited, the same way every time.
+
+The process of making a decision should be deterministic, and no AI should be used to take that decision. This is the only way that guarantees that the rules and policies are respected: binary checks (pass, fail) with no guess.
+
+The decision system:
+
+1. **Rules, policies and waivers definition:** People can define them or they can be learned from existing infrastructure reviews, or imported from cloud providers and different compliance bodies.
+2. **Deterministic checks:** Every rule, policy or waiver is translated into deterministic code. At Nimzo we use Rego, so we apply OPA deterministically against any code or request.
+3. **Verdict:** The decision is binary: pass or fail with the reason and the fix if needed.
+   - The same change and the same rule version always give the same verdict.
+4. **Human in the loop:** A human can be involved in critical cases where only a person is allowed to approve a change.
+
+**The engine decides each change:** ship, fix and check again, or route to a named approver.
+
+## Don't we have tools for this?
+
+Every step between a request and a running resource already has a tool that you need to maintain (or babysit) manually. In a 2025 survey of 1,100 organizations for HashiCorp, 97% used several tools to manage cloud, 5 on average [[1]].
+
+![Every step keeps its own copy of the rules, or none](figure:toolchain "Toolchain · 6 steps, 6 places the rules are kept")
+
+Each one does its job. The limit is where it stops.
+
+| Approach                         | Examples                                                                                                           | What it does with a change                                                   | Where it stops                                                                    |
+| -------------------------------- | ------------------------------------------------------------------------------------------------------------------ | ---------------------------------------------------------------------------- | --------------------------------------------------------------------------------- |
+| Scanners and <br>policy checkers | Checkov, Conftest with OPA                                                                                         | Reports the rules it breaks. A non-zero exit lets CI block the merge         | At the report. The author writes the fix                                          |
+| Runners with <br>a policy step   | HCP Terraform, Spacelift, env0, Atlantis, Terrateam, Pulumi                                                        | Runs the deployment. A policy can warn, stop the run or hold it for approval | At changes that go through that runner                                            |
+| Portals and <br>vending          | Account Factory, subscription vending, Backstage templates, Crossplane compositions, HCP Terraform no-code modules | Turns a request into resources from an approved template                     | <ul><li>At the template's edge</li><li>Updating existing infrastructure</li></ul> |
+| Provider policy                  | AWS service control policies, Azure Policy                                                                         | Refuses the request at the cloud API                                         | At the refusal, once the apply is already running                                 |
+
+Each covers 1 stretch of the road: a runner governs what goes through that runner, a portal what fits its templates. And each has its own rule set, so the same standard is written several times or not at all.
+
+A factory does nothing that was impossible before: the parts exist, and the novelty is how they are put together to transform the intent into safe infrastructure.
+
+## Who consumes the infrastructure?
+
+Today, a request comes from 1 of 4 places.
+
+- **A developer** who needs a queue or a database for a feature and would prefer not to learn the network layout.
+- **An AI agent** that writes the change as 1 step in a larger task and opens the PR itself.
+- **Another system:** a ticket, a drift report, a scheduled job.
+- **The platform team,** which still reviews what the other 3 produce.
+
+None of them wants Terraform or OpenTofu. They want the resource, soon, and a reason if the answer is no. None of them can be expected to know every rule, least of all the ones nobody wrote down.
+
+So a factory has to take the request where it starts, give every requester the same verdict and explain a refusal by the rule it broke.
+
+## Do we need governance?
+
+Let's review how we are creating and managing infrastructure today and ask what is still unsolved:
+
+- Writing the code: a model does it in seconds.
+- Running the plan and the apply: CI/CD, or a runner.
+- Finding known bad patterns: a scanner (including OPA).
+- Hosting: the provider.
+
+Each is a product you can buy or an open source project you can install.
+
+What you cannot install is your own rules, applied when the request is initiated, during code generation and when the infrastructure drifts.
+
+Which regions production data may live in. Which instance sizes a dev environment may use. Who may open a port, and who signs off when someone needs to. Some of that is written in Rego. More of it sits in a wiki, a review comment or the head of the engineer who has been there longest.
+
+The Cloud Security Alliance surveyed 515 IT and security professionals in 2026, in a study paid for by AlgoSec. Of those, 9% had fully integrated security policy management into how they build and deploy, and 61% relied on manual or reactive approaches [[2]]. Liquibase surveyed 426 people from its community the same year. Of those, 7.7% reported fully automated governance of database changes using policy as code [[3]]. In a Harris Poll for GitLab, 80% of 1,528 developers and technology buyers said their organization adopted AI tools faster than the policies to govern them [[4]]. None of the 3 asks about infrastructure code itself.
+
+That is the work a factory is built around. Get the rules out of heads and documents. Put them in a form a machine can apply, each with an example that passes and one that fails. Keep them current as threats and requirements change. The rest is plumbing between tools that already work.
+
+## After all, we have a platform team
+
+A platform team exists to hold the standard, so that others do not have to. In practice it holds it by reading PRs. That worked while changes arrived at the speed people type.
+
+A factory keeps the reason platform teams exist and changes how the job is done. The team writes the standard down once, as rules. The factory applies it to every change. The team reviews what is new.
+
+## A proactive defense system? What are the limitations?
+
+Security teams have tools that find problems. The harder part is fixing them before attackers use them or ideally preventing them in the first place.
+
+Rapid7 measured an average of 3 days between a high-severity vulnerability becoming public and its exploitation in the third quarter of 2026 [[5]]. Verizon's 2026 breach report found exploitation of vulnerabilities to be the most common way in, at about 31% of breaches. It put the median time to fully patch at 43 days, up from 32 [[6]]. Google Cloud found misconfiguration behind 21% of the incidents it analyzed for the second half of 2025, down from 29.4% [[7]]. All 3 are vendor numbers. They describe the same gap: days to attack, weeks to fix.
+
+A fix to the application takes the time it takes. The infrastructure around it can often move first. Take a server-side request forgery bug in a service on EC2. Version 2 of the instance metadata service puts a session token in front of instance credentials, which blocks most requests of that kind [[8]]. Requiring it is 1 setting per instance [[9]].
+
+A factory lets you put that setting in place before anyone attacks. You write the defense once, as a rule: EC2 instances require version 2. The rule then works in 2 directions.
+
+- **On what comes next.** A change that would create an exposed instance is fixed or stopped before it reaches the cloud, whoever or whatever wrote it.
+- **On what already runs.** The factory checks your existing code against the rule and drafts a fix for each instance that breaks it. People decide only on the ones with no safe fix.
+
+The rule stays after the alert is over. A later change, a copied module or an agent working from old examples cannot bring the same weakness back through the factory.
+
+You still need security tools and people to tell you which rule to write. The factory makes that knowledge the default for every change after it.
+
+It has limits. A factory fixes what a rule can express, in code it can see. It does not patch your application. And a fix shipped to every stack at once can break every stack at once, so observe, warn, then block still applies, in hours instead of weeks.
+
+## What does a factory need to be trusted?
+
+A platform lead will not hand over the merge on a promise. These are the conditions that are baked into the factory to earn trust:
+
+- **The same verdict every time:** Same change, same rule version, same answer, whoever or whatever wrote it. That rules out a model as the judge.
+- **A reason with every refusal:** The rule, its version and the resource it failed on. A block nobody can explain gets bypassed.
+- **Pass/fail examples on approval:** A rule drafted from past PRs can turn an old habit into law, and a deterministic engine will enforce it faithfully. Each rule needs an example that passes and one that fails.
+- **Observe before block:** Rules applied to old code fail in bulk on day 1. Observe first, then warn, then block, 1 stack at a time.
+- **An owner for every rule and every waiver:** If getting a waiver is easier than fixing the problem, people will ask for waivers instead of fixes. Who approves a waiver is your team's decision; no tool makes it for you.
+- **Numbers that prove the value:** We would track first-pass yield (changes that clear with no fix and no person), rework rate, human-touch rate by reason, escape rate and overturned verdicts.
+- **Rules you can take with you:** If the rules live in a vendor's format, so does your standard. Ask what language they are stored in and whether they run without the vendor.
+
+## Not for you if
+
+- Your team can comfortably read every infrastructure PR it gets. Review is cheaper than rules.
+- Most of your changes already clear a runner's policy step without a person. You have a factory under another name.
+- Most of your work is one-off: migrations, new architectures, incident repair.
+- Nobody can say who owns a rule or who approves a waiver.
+
+## Sources
+
+1. HashiCorp, "[2025 Cloud Complexity Report][1]", survey of 1,100 organizations by Vanson Bourne, 2025.
+2. Cloud Security Alliance, "[The State of Hybrid and Multi-Cloud Security Policy Management][2]", commissioned by AlgoSec, 18 August 2026.
+3. Liquibase, "[2026 State of Database Change Governance Report][3]", March 2026.
+4. GitLab, "[AI Accountability Report][4]", survey by The Harris Poll, 23 June 2026.
+5. Rapid7, "[Q3 2026 Threat Update: Attackers Are Exploiting Vulnerabilities Within 3 Days][5]", 21 October 2026.
+6. Verizon, "2026 Data Breach Investigations Report", as reported by [SecurityWeek][6], 19 May 2026.
+7. Google Cloud, "[Cloud Threat Horizons Report H1 2026][7]", 2026.
+8. Amazon Web Services, "[Add defense in depth against open firewalls, reverse proxies, and SSRF vulnerabilities with enhancements to the EC2 Instance Metadata Service][8]", AWS Security Blog, 19 November 2019.
+9. Datadog documentation, "[IMDSv1 enabled][9]", Terraform rule for `aws_instance`, read December 2026.
+
+[1]: https://www.hashicorp.com/blog/how-do-you-overcome-cloud-complexity-find-out-in-our-2025-cloud-complexity-report
+[2]: https://cloudsecurityalliance.org/press-releases/2026/08/18/legacy-operating-models-can-t-keep-pace-with-it-complexity-cloud-security-alliance-survey-finds
+[3]: https://www.businesswire.com/news/home/20260311497754/en/Liquibase-2026-Report-Finds-AI-Now-Interacts-With-Production-Databases-in-96.5-of-Organizations-as-Governance-Automation-Lags
+[4]: https://about.gitlab.com/press/releases/2026-06-23-gitlab-research-reveals-organizations-are-generating-ai-code-faster-than-they-can-control-it/
+[5]: https://www.rapid7.com/blog/post/tr-q3-2026-threat-update-attackers-exploiting-vulnerabilities-within-3-days/
+[6]: https://www.securityweek.com/verizon-dbir-2026-vulnerability-exploitation-overtakes-credential-theft-as-top-breach-vector/
+[7]: https://services.google.com/fh/files/misc/cloud_threat_horizons_report_h12026.pdf
+[8]: https://aws.amazon.com/blogs/security/defense-in-depth-open-firewalls-reverse-proxies-ssrf-vulnerabilities-ec2-instance-metadata-service/
+[9]: https://docs.datadoghq.com/security/code_security/iac_security/iac_rules/terraform-aws-imdsv1-is-enabled/

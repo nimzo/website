@@ -527,6 +527,10 @@ dialog.sheet h1:focus-visible {
 .prose-nimzo > * + * {
   margin-top: 1.25rem;
 }
+/* what opens an article starts at the top of its column, a heading too (after a diagram it keeps its space) */
+.prose-nimzo:first-child > :first-child {
+  margin-top: 0;
+}
 .prose-nimzo h2,
 .prose-nimzo h3 {
   color: var(--fg);
@@ -650,9 +654,16 @@ dialog.sheet h1:focus-visible {
 .prose-nimzo td:first-child {
   white-space: nowrap;
 }
+.prose-nimzo td ul {
+  padding-left: 1.1rem;
+}
 /* on a phone a one-line label column takes half the screen and the others shrink to a word or two per line:
-   labels wrap between words there, the other columns keep a readable width, and the table scrolls sideways */
+   labels wrap between words there (and not at a <br> that cuts a long one in two), the other columns keep a readable
+   width, and the table scrolls sideways */
 @media (max-width: 640px) {
+  .prose-nimzo td:first-child br {
+    display: none;
+  }
   .prose-nimzo th:first-child,
   .prose-nimzo td:first-child {
     white-space: normal;

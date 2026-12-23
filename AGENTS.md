@@ -82,8 +82,8 @@ src/components/
                     Faq, Closing, Footer; LaneRail is the page-long orange line; ResourcesMenu is the nav's
                     Resources panel; PageShell puts the nav, the closing card, the footer and the motion around
                     every page but the home page
-  blog/             the blog's own parts: PostCards (article cards), ReadNext, Author, ArticleToc, ArticleCta,
-                    ShareLinks
+  blog/             the blog's own parts: PostCards (article cards), ReadNext, Author, ArticleFigure (the diagrams in an
+                    article), ArticleToc, ArticleCta, ShareLinks
   motion/           PageMotion (the scroll motion every page shares, and what runs it outside the home page),
                     Choreography (the home page's), SmoothScroll (Lenis, home page only)
   mocks/            animated product mock-ups for the five "How it works" stations, plus fit.ts (scaling, playback)
@@ -100,7 +100,7 @@ src/lib/            gsap.ts (plugins, named eases and durations), lenis.ts (shar
 content/blog/       the blog articles, one markdown file each (see docs/agents/seo.md)
 assets/fonts/       TTF copies of the site fonts for the share images
 scripts/            illustration generators, check-design.mjs, check-layout.mjs, browser.mjs (what both checks share)
-public/             brand logos, product shots (webp), mock-up icons
+public/             brand logos, product shots (webp), mock-up icons, authors' pictures
 docs/agents/        the docs listed above
 .claude/skills/     nimzo-ui: how a page, a section or a component is built, and the home page's measurements
 ```

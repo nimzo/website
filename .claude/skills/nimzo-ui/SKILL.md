@@ -202,6 +202,8 @@ Orange is the only accent. Put it on one thing per section besides the heading, 
 - **Dark panel in a light card**: `data-theme="graphite"`, `bg-tile`, 12px corners.
 - **Pill**: the nav, buttons, the eyebrow, chips (`rounded-full`).
 - **List**: hairlines between rows, no box (`FaqList`). A table sits in a box with 12px corners (`.table-box`).
+- **Diagram** (`ArticleFigure`, in articles only): boxes with a hairline and 12px corners in a `tile` panel, `card` for
+  a step, `sunken` for what goes with it, one dark box for what decides.
 
 There is no other kind of box. A new shadow, gradient or border style is a design decision: ask.
 
@@ -219,6 +221,7 @@ There is no other kind of box. A new shadow, gradient or border style is a desig
 | `FaqList` | any list that opens and closes |
 | `Logo`, `simple-icons` | brand marks |
 | `prose-nimzo`, `renderMarkdown` | long text and tables |
+| `ArticleFigure` (`components/blog/`) | a diagram inside an article: boxes of text joined by arrows, never a picture. Draw another one with the boxes and arrows it has |
 
 Look for a second use before you make a new shared part. A part used once stays in the file that uses it.
 

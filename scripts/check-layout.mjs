@@ -8,8 +8,8 @@
 import { launch, serve } from "./browser.mjs";
 
 const PORT = Number(process.env.PORT ?? 4567);
-const PATHS = (process.env.PATHS ?? "/,/blog,/blog/nimzo-vs-opa").split(",");
-const LANES = 4; // pages checked at the same time
+const PATHS = (process.env.PATHS ?? "/,/blog,/blog/nimzo-vs-opa,/blog/infrastructure-factory").split(",");
+const LANES = 6; // pages checked at the same time
 const WIDTHS = [320, 375, 390, 430, 600, 768, 820, 1024, 1180, 1280, 1366, 1440, 1600, 1920];
 
 /** Scrolls the page top to bottom and returns the widest the page got, plus anything sticking out past the viewport. */

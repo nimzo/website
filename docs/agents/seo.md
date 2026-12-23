@@ -23,7 +23,7 @@ like any other copy.
 
 - **Home:** Organization, WebSite, WebPage, FAQPage (the seven FAQ answers, word for word from `Faq.tsx`).
 - **Blog index:** Organization, Blog (with every article), BreadcrumbList.
-- **Article:** Organization, Blog, BlogPosting, BreadcrumbList, FAQPage (from the article's `## FAQ` section).
+- **Article:** Organization, Blog, BlogPosting, BreadcrumbList, and FAQPage when the article has a `## FAQ` section.
 
 Never add ratings, reviews, prices, offers, customer names or usage numbers to structured data: none exist, and
 [product.md](product.md) forbids fabricating them. For the same reason there is no `SoftwareApplication` or
@@ -46,19 +46,30 @@ node it points to.
 
 Frontmatter: `title`, `accent` (the words of the title set in the orange serif, see "The orange italic accent" in
 [copy.md](copy.md)), `slug`, `description`, `date`, optional `updated` (set it when you revise an article; it feeds
-`dateModified`, the sitemap and the feed), `author` (default "Nimzo team", shown as the company), `tags`,
-`primary_keyword`, `draft`, and on "Nimzo vs …" comparisons only, `compare` (the short label that lists the article
-under Compare in the nav's Resources menu) with `compare_order` (its place in that list, lowest first).
+`dateModified`, the sitemap and the feed), `author` and `featured` (below), `tags`, `primary_keyword`, `draft`, and on
+"Nimzo vs …" comparisons only, `compare` (the short label that lists the article under Compare in the nav's Resources
+menu) with `compare_order` (its place in that list, lowest first).
+
+`author` is "Nimzo team" unless the article says otherwise. That name is the company: its mark, and the organisation in
+the structured data. Any other name is a person, with their picture from `PICTURES` in `src/components/blog/Author.tsx`,
+or their initials when they have none there. The file goes in `public/authors/`: square, 256px or more, and trimmed so
+that the circle does not cut through a logo. Sign with someone's name, and show their face, only when they ask for it.
+
+`featured: true` puts an article first on the blog index, with "Featured" on its card, and keeps it there when newer
+ones come out. One article has it at a time: to feature another, move the line. (If two have it, the newer one leads. If
+none has it, the newest article leads, without the word.) It changes the index only: the sitemap, the feed and
+`llms.txt` stay in the order of the dates.
 
 The first of the `tags` counts most: it is the article's section for search engines, and it picks the drawing on the
-newest article's card (`DRAWINGS` in `PostCards.tsx`; a tag with no line there gets the drawing of a request). All of
-them are the article's keywords and the label of its share image, and "Read next" shows the articles that share the most
-of them. Write a tag exactly as the other articles do.
+card that leads the index (`DRAWINGS` in `PostCards.tsx`; a tag with no line there gets the drawing of a request). All
+of them are the article's keywords, its share image names those that fit beside the site's address, and "Read next"
+shows the articles that share the most of them. Write a tag exactly as the other articles do.
 
 - Open with a complete answer to the title's question in the first paragraph; answer engines quote it.
 - End with `## FAQ` and one `### Question` per entry. The page shows them under an h2 "FAQ" as the FAQ accordion
   (the landing page's), and in FAQPage data.
   Each answer starts with a sentence that answers on its own and stands alone in roughly 40 to 80 words.
+  An article without that section has no accordion and no FAQPage data.
 - Link to other articles with relative URLs (`/blog/slug`), never `https://nimzo.com/...` (that redirects).
 - Write plain markdown links. They open in a new tab on their own when the article is rendered (see "Links" in
   [design.md](design.md)); a `#section` link to the same article scrolls in place.
@@ -66,6 +77,14 @@ of them. Write a tag exactly as the other articles do.
   its id.
 - Fenced code is highlighted for `hcl`, `json`, `rego`, `shell`, `yaml` and `diff`; any other language renders as
   plain text.
+- **A diagram** is a line of its own, written like an image: `![Its title](figure:factory "Its caption")`. The name is
+  one of `FIGURES` in `src/components/blog/ArticleFigure.tsx`, where the words in its boxes are too; a name that is not
+  there stops the build. A new one is drawn there as text in boxes, not as a picture: search engines and screen readers
+  read it, and it changes shape on a phone. `llms-full.txt` gets its title and its caption.
+- **Numbered sources:** `[[1]]` in the text, and its address once at the end of the file, `[1]: https://…`. It comes out
+  as a link, `[1]`. List the same sources under a last `## Sources`, with the title of each as the link.
+- A table's first column never wraps, so a long label there takes the width of the others. Put a `<br>` where it may be
+  cut (`Scanners and <br>policy checkers`); a phone ignores it and wraps the label by itself.
 
 ### Comparison articles ("Nimzo vs …")
 
@@ -86,6 +105,16 @@ order (`compare_order` 1, 2, 3).
   illustrative.
 - Nimzo imports Rego, and the owner's FAQ answer adds cloud provider policies. Never say it imports a scanner's
   policies (Checkov's are Python or YAML).
+
+### "Infrastructure factory"
+
+The featured article since 23 December 2026. The text and the words of its two diagrams are the product owner's, copied
+that day from the owner's own document with its slips corrected: ask before you reword it. It has no FAQ because the
+owner's text has none. What it says a factory does goes further than [product.md](product.md): see "Wider scope in the
+owner's copy" there, and do not repeat it on other pages.
+
+Its nine sources were opened and compared with the text on 23 December 2026. Do it again when the article is updated:
+reports get new figures and addresses move (the address of one source had, by that day).
 
 ## Share images
 
