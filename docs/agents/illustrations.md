@@ -25,6 +25,7 @@ follow the section's theme.
 ## Changing a drawing
 
 1. Edit the geometry in the script (keep each drawing's frame size; the generator throws if a drawing does not fit).
+   The hero lane is the one drawing whose frame may grow: see "The hero lane" below.
 2. Run `npm run illos` and check the diff is what you meant.
 3. Look at it in the page in both themes, and in motion if it is animated.
 4. If the drawing exists in Figma, update the matching `Illo/*` component too, or tell the design owner.
@@ -51,11 +52,20 @@ generators export.
   travels (`beam`).
 - Static parts are split by depth: `back` is drawn under the blocks, `front` (near post, lintel) and `frameFront`
   (the frame's near bars) over them, so a block passes behind the lintel and comes up inside the frame.
+- The floor is sized from the track. `PAD` in `gen-lane.cjs` says how far the plate reaches past it: behind the
+  crossbar, where the signs stand (`back`), beyond the crossbar's two ends (`side`) and past the belt's end (`end`).
+  The product owner asked for more padding on 22 December 2026; before that the crossbar almost touched the plate's
+  edges. The grid's lines stay where the Figma frame has them.
+- This drawing's frame may grow, and a wider floor needs it to. The hero does not place the drawing by its frame's
+  corner but by its scale and by the gate's corner (`UNIT` and `GATE` in `Hero.tsx`), so the gate, its leader and
+  the chips stay where they are whatever the frame's size. The stage does not grow, though: when the floor gets
+  wider, lower `UNIT` by the same proportion, so the floor still starts just inside the stage's left edge and ends
+  3% past its right edge. That is why the drawing is 6% smaller than the Figma frame's scale.
 - The round signs behind the docks and the badges above the blocks (cross, wrench, check, cloud) are not generated:
   they face the viewer, so the component draws them, with Phosphor Bold icons (Light does not read at 7 to 15px).
 - **Figma is behind.** The docks, their signs, the build pad and the production frame were added in code on 22
   December 2026, when the product owner asked for the drawing to show requests coming in and code going to
   production; the gate's red state, its beam and the cross badge the same day, when the owner asked for it to show
-  code being rejected and fixed. The `Illo/lane` component in Figma (frame `47:10773`) still shows the earlier
-  drawing, a straight belt with five blocks. Until the design owner updates it, the code is the reference for this
-  drawing.
+  code being rejected and fixed; and the wider floor the same day again. The `Illo/lane` component in Figma (frame
+  `47:10773`) still shows the earlier drawing, a straight belt with five blocks. Until the design owner updates it,
+  the code is the reference for this drawing.

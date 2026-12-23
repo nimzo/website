@@ -10,8 +10,10 @@ const G = require('./illo-geometry.cjs');
 const { box, slab, line, seg, face, floor, P, W, poly } = G;
 
 G.setS(4.4);
-// 48 units wider on the left than the Figma frame (-138), for the docks; the rest of the frame is unchanged
-const VIEWBOX = [-186, -140, 791, 447];
+// Wider than the Figma frame (x -138..605) on both sides, for the docks and for the floor around them: 80 units on
+// the left, 7 on the right. Its height is the Figma frame's. The hero places the drawing by its gate, not by this
+// frame's corner, so the frame can grow without the drawing moving (ILLO in Hero.tsx).
+const VIEWBOX = [-218, -140, 830, 447];
 const OPAQUE = { hidden: false, sideOp: 1, sideOp2: 1, topOp: 1 };
 
 function layer(draw) {
@@ -36,6 +38,9 @@ const LIFT = 33; // how far above the belt a deployed block sits
 // the track in plan: a crossbar (the docks) feeding the belt
 const END = 148; // where the belt stops, just past the lift
 const TRACK = [[-20, -29], [2, -29], [2, -11], [END, -11], [END, 11], [2, 11], [2, 29], [-20, 29]];
+// The floor's padding: how far the plate reaches past the track. The crossbar is the track's widest part, so `side`
+// is counted from its ends and `back` from its back edge, where the signs stand; `end` is past the belt's end.
+const PAD = { back: 10, side: 9, end: 8 };
 // the signs stand on the floor behind the docks, one per dock
 const SIGN = { x: -23.5, y: DOCK.y.map(y => +(y + PACKET.y0 + PACKET.s / 2 - SEAT).toFixed(3)), z: 10, r: 13 };
 // the production frame: a floating plate with a hole the block comes up through
@@ -46,7 +51,11 @@ const FRAME = (() => {
 
 // static, behind the blocks: floor, far post, track, signs, build pad, lift guides, far half of the frame
 const back = layer(() => {
-  floor(-26, -32, END + 8, 32, 10, -10, -32);
+  {
+    // the plate grows around the track; its grid lines stay where the Figma frame has them
+    const xs = TRACK.map(p => p[0]), ys = TRACK.map(p => p[1]);
+    floor(Math.min(...xs) - PAD.back, Math.min(...ys) - PAD.side, Math.max(...xs) + PAD.end, Math.max(...ys) + PAD.side, 10, -10, -32);
+  }
   box(64, -26, 72, -20, 0, 40);
   slab(TRACK, 0, TOP, { top: 'track' });
   // rails: round the crossbar, then down both sides of the belt

@@ -7,8 +7,19 @@ import { Icon, type IconName } from "@/components/ui/Icon";
 import { Frame, Guides } from "@/components/ui/primitives";
 import { JoinButton } from "@/components/waitlist/JoinButton";
 
-/** Where the drawing sits in the 600 x 520 stage, in percent of the stage: its scale is the Figma frame's. */
-const ILLO = { left: 0.79, top: 16.35, width: 105.04 };
+/**
+ * Where the drawing sits in the 600 x 520 stage, in percent of the stage. One unit of its frame is `UNIT` percent of
+ * the stage's width: at that size its floor starts just inside the stage's left edge and ends 3% past its right
+ * edge. The gate's far top corner (LANE.anchors.gate) is held at `GATE`, where the gate's leader starts. Placed by
+ * the gate and not by the frame's corner, the drawing stays put when its frame grows (a wider floor, say).
+ */
+const UNIT = 0.1247;
+const GATE = { left: 65.15, top: 20.48 };
+const ILLO = {
+  left: GATE.left - LANE.anchors.gate[0] * UNIT * LANE.w,
+  top: GATE.top - LANE.anchors.gate[1] * UNIT * LANE.h * (600 / 520),
+  width: UNIT * LANE.w,
+};
 /** A point of the drawing (a fraction of its frame, as in LANE.anchors), in percent of the stage. */
 const point = ([x, y]: readonly [number, number]) => ({ left: ILLO.left + x * ILLO.width, top: ILLO.top + y * ILLO.width * (LANE.h / LANE.w) * (600 / 520) });
 const onStage = (at: readonly [number, number]) => {
@@ -165,7 +176,7 @@ export function Hero() {
             </div>
 
             <div className="relative aspect-[600/520] @max-lg:mt-[var(--tuck)]">
-              <div data-intro="illo" className="absolute" style={{ left: `${ILLO.left}%`, top: `${ILLO.top}%`, width: `${ILLO.width}%` }}>
+              <div data-intro="illo" className="absolute" style={{ left: `${ILLO.left.toFixed(2)}%`, top: `${ILLO.top.toFixed(2)}%`, width: `${ILLO.width.toFixed(2)}%` }}>
                 <LaneAnimated className="h-auto w-full" dock={SOURCES[LIT.source].dock} />
               </div>
               <Leader at={LANE.anchors.code} line={40} text="Code" />

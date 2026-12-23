@@ -38,6 +38,9 @@ when a change is visual, check the Figma frame; if code and Figma disagree, ask 
   on it is placed in percent of the stage: the drawing (`ILLO` in `Hero.tsx`), the three leaders (each put on a
   point the generator exports, `LANE.anchors`, with a line whose length follows the stage's width) and the three
   chips, which keep their size at every width.
+  - The drawing is placed by its scale and by its gate (`UNIT` and `GATE` in `Hero.tsx`), not by a corner of its
+    frame. Its floor starts just inside the stage's left edge and ends 3% past the right edge, into the page's
+    margin; it must not reach further either way (the headline is on the left, a phone's edge on the right).
   - The gate's chip is the one dark chip, so the eye goes to it first. It sits at the end of the gate's leader,
     against the stage's right edge, and does not float.
   - On a stage of 512px or more the request chip sits beside it, on the left. A narrower stage (a phone, and the
