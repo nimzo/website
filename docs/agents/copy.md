@@ -146,6 +146,7 @@ check:design` says so for the page it looks at.
   slips of spelling and grammar corrected, and the owner's own two diagrams. Do not reword either without asking. These
   words were added with it and the owner has not read them yet: the accent on "factory", the description, the three
   tags, "Featured" on its card, and "cleared or approved" on the first diagram's last arrow, which only a phone shows.
-  It is signed by a person, with their picture, as the owner asked that day. The other articles are by "Nimzo team".
+- Blog, the author: every article is signed by the same person, with their picture, as the product owner asked on 23
+  December 2026. Until then they were by "Nimzo team".
 - The general term "infrastructure governance" can still appear in running text where it does not name Nimzo (one
   sentence in `what-is-policy-as-code`). Leave it.

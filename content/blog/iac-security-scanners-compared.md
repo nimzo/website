@@ -4,7 +4,7 @@ accent: "compared"
 slug: "iac-security-scanners-compared"
 description: "IaC scanning compared: Checkov, tfsec, KICS, Terrascan and Trivy. Rule formats, coverage, maintainers and current status, plus which scanner to choose."
 date: 2026-11-18
-author: "Nimzo team"
+author: "Chafik Belhaoues"
 tags: ["Security", "Terraform"]
 primary_keyword: "iac scanning"
 draft: false

@@ -185,9 +185,9 @@ type.
   `grid-cols-1` so long code lines scroll inside their block instead of widening the column (the page clips sideways
   overflow, so a too-wide column would be cut off, not scrolled).
 - **End of the article:** the FAQ (h2 "FAQ", the landing page's accordion), then the author card (`AuthorCard`: the
-  avatar with the name centred beside it, no tagline). For "Nimzo team" the avatar, here and in the byline, is
-  `nimzo-mark-light.svg`: the mark in the footer logo's colours, for light backgrounds. For a person it is their picture
-  (see `author` in [seo.md](seo.md)), in the same circle with the same hairline.
+  avatar with the name centred beside it, no tagline). The avatar, here and in the byline, is the author's picture in a
+  circle with a hairline (see `author` in [seo.md](seo.md)). For "Nimzo team", the company, it is
+  `nimzo-mark-light.svg`: the mark in the footer logo's colours, for light backgrounds.
 - **Read next** (`ReadNext`): a section like any other, with its eyebrow and its heading, and three related articles as
   the index's cards. Then the closing card.
 - **Diagrams** (`ArticleFigure`): a `tile` panel with a card's corners and padding, as wide as the text, with the

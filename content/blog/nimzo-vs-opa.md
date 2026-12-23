@@ -4,7 +4,7 @@ accent: "what you build around it"
 slug: "nimzo-vs-opa"
 description: "Nimzo runs on Open Policy Agent, so it is not either/or. See what OPA does for Terraform on its own, what you still build around it, and what Nimzo adds."
 date: 2026-12-09
-author: "Nimzo team"
+author: "Chafik Belhaoues"
 tags: ["Policy as code", "Terraform"]
 primary_keyword: "nimzo vs opa"
 compare: "Nimzo vs OPA"

@@ -4,7 +4,7 @@ accent: "a practical guide"
 slug: "open-policy-agent-terraform"
 description: "Learn how to use Open Policy Agent with Terraform: export plan JSON, write Rego rules, run Conftest in CI, and unit test your policies before apply."
 date: 2026-11-18
-author: "Nimzo team"
+author: "Chafik Belhaoues"
 tags: ["Policy as code", "Terraform"]
 primary_keyword: "open policy agent"
 draft: false

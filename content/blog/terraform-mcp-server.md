@@ -4,7 +4,7 @@ accent: "guardrails"
 slug: "terraform-mcp-server"
 description: "What the Terraform MCP server does, how to run it with Claude or Cursor, which tools it exposes, and the guardrails agent-written Terraform still needs."
 date: 2026-11-18
-author: "Nimzo team"
+author: "Chafik Belhaoues"
 tags: ["AI agents", "Terraform"]
 primary_keyword: "terraform mcp server"
 draft: false

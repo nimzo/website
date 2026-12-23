@@ -50,10 +50,12 @@ Frontmatter: `title`, `accent` (the words of the title set in the orange serif, 
 "Nimzo vs …" comparisons only, `compare` (the short label that lists the article under Compare in the nav's Resources
 menu) with `compare_order` (its place in that list, lowest first).
 
-`author` is "Nimzo team" unless the article says otherwise. That name is the company: its mark, and the organisation in
-the structured data. Any other name is a person, with their picture from `PICTURES` in `src/components/blog/Author.tsx`,
-or their initials when they have none there. The file goes in `public/authors/`: square, 256px or more, and trimmed so
-that the circle does not cut through a logo. Sign with someone's name, and show their face, only when they ask for it.
+`author` is the name of the person who signs the article. All of them have had the same one since 23 December 2026, when
+the product owner asked for it: give a new article the same line, unless someone else wrote it. The person's picture is
+in `PICTURES` in `src/components/blog/Author.tsx`; someone who is not there gets their initials. The file goes in
+`public/authors/`: square, 256px or more, and trimmed so that the circle does not cut through a logo. Sign with
+someone's name, and show their face, only when they ask for it. An article without the line is by "Nimzo team", the
+company: its mark, and the organisation in the structured data.
 
 `featured: true` puts an article first on the blog index, with "Featured" on its card, and keeps it there when newer
 ones come out. One article has it at a time: to feature another, move the line. (If two have it, the newer one leads. If

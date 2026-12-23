@@ -4,7 +4,7 @@ accent: "the decision"
 slug: "nimzo-vs-checkov"
 description: "Checkov scans infrastructure code against 1,000+ built-in policies and reports. Nimzo decides whether a change ships under your own rules, and drafts the fix."
 date: 2026-12-09
-author: "Nimzo team"
+author: "Chafik Belhaoues"
 tags: ["Security", "Terraform"]
 primary_keyword: "nimzo vs checkov"
 compare: "Nimzo vs Checkov"

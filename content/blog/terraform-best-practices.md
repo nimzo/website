@@ -4,7 +4,7 @@ accent: "best practices"
 slug: "terraform-best-practices"
 description: "Terraform best practices for module and folder structure, default_tags tagging, remote state with locking, version pinning and naming, with HCL examples."
 date: 2026-11-18
-author: "Nimzo team"
+author: "Chafik Belhaoues"
 tags: ["Terraform"]
 primary_keyword: "terraform best practices"
 draft: false

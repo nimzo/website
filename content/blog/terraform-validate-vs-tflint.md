@@ -4,7 +4,7 @@ accent: "policy checks"
 slug: "terraform-validate-vs-tflint"
 description: "TFLint, terraform validate and policy checks catch different problems. See what each one finds and where to run it: locally, in pre-commit, or in CI."
 date: 2026-11-18
-author: "Nimzo team"
+author: "Chafik Belhaoues"
 tags: ["Terraform", "Policy as code"]
 primary_keyword: "tflint"
 draft: false
