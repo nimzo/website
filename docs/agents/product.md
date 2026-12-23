@@ -112,7 +112,11 @@ sign-ups a date, a place or a conversation, so copy must not promise one either.
   the hero's meta line and the first station named Terraform and OpenTofu. On 16 December 2026 the owner replaced
   the meta line with "Powered by OPA · No Rego required" (later that day it became two lines, "IaC on GitHub ·
   Nothing to migrate" and "Runs on OPA · No Rego required") and shortened the statement's last sentence to "ships it
-  if safe, or fixes it if needed". The "Nothing to migrate." card and
+  if safe, or fixes it if needed". On 22 December 2026 the owner asked for the hero drawing to show the same
+  story: requests captured from a ticketing system, the IDE, or Slack or Teams; code generated, then scanned;
+  passed code deployed to cloud providers, and failed code fixed. The drawing's chips now name those sources, and
+  AWS, Azure and Google Cloud as where code is deployed (see "Hero drawing" in [copy.md](copy.md)). The "Nothing
+  to migrate." card and
   `llms.txt` still name the two tools, and the OPA comparison still says Nimzo checks Terraform and OpenTofu changes
   only.
   "What it is" and "How it works" above still describe the pull request check on Terraform and OpenTofu stacks only.

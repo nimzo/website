@@ -12,11 +12,12 @@ follow the section's theme.
 
 ## Files
 
-- `scripts/illo-geometry.cjs`: the geometry. Isometric projection `P(x, y, z)`, and helpers `box`, `floor`, `line`,
-  `seg`, `face`, `disc`, `check`, `packet`. `FIGS` holds every static drawing.
+- `scripts/illo-geometry.cjs`: the geometry. Isometric projection `P(x, y, z)`, and helpers `box`, `slab` (a low
+  opaque plate with a right-angled outline, such as the hero's T-shaped track), `floor`, `line`, `seg`, `face`,
+  `disc`, `check`, `packet`. `FIGS` holds every static drawing.
 - `scripts/gen-illos.cjs` writes `src/components/illos/data.ts` (static drawings, rendered by `<Illo name width />`).
-- `scripts/gen-lane.cjs` writes `lane-data.ts`: the hero lane split into layers so blocks can move
-  (`LaneAnimated.tsx`).
+- `scripts/gen-lane.cjs` writes `lane-data.ts`: the hero lane split into layers so its parts can move
+  (`LaneAnimated.tsx`). See "The hero lane" below.
 - `scripts/gen-bento.cjs` writes `bento-data.ts`: the four bento drawings split into parts, with orange copies of
   parts that change colour (`BentoIllo.tsx`).
 - `npm run illos` runs all three. Never edit the generated `*-data.ts` / `data.ts` files by hand.
@@ -31,3 +32,21 @@ follow the section's theme.
 Strokes keep their weight at any size (`vector-effect: non-scaling-stroke` on `.illo path`). An animated drawing's
 moving parts must each be their own layer; move them along the isometric axes with the `unit` vectors the
 generators export.
+
+## The hero lane
+
+- The track is a T: a crossbar with three docks (requests arrive there) feeding a straight belt with four slots,
+  the build pad, the gate, cleared, and the lift under the production frame, a thin plate with a hole that floats
+  above the belt's end. The generator exports where each of them is (`dock`, `slots`, `lift`), so the component
+  holds no coordinates.
+- One block is drawn once, in parts (sides, top, edges, the request written on it, the code written on it, its
+  orange copy, its green spot), and the component draws it six times. A request card is the same block pushed down
+  by its own height and cut off at the track (`rise`, `clip`), which is how a card rises into a block.
+- Static parts are split by depth: `back` is drawn under the blocks, `front` (near post, lintel) and `frameFront`
+  (the frame's near bars) over them, so a block passes behind the lintel and comes up inside the frame.
+- The round signs behind the docks and the badges above the blocks (wrench, check, cloud) are not generated: they
+  face the viewer, so the component draws them, with Phosphor Bold icons (Light does not read at 7 to 15px).
+- **Figma is behind.** The docks, their signs, the build pad and the production frame were added in code on 22
+  December 2026, when the product owner asked for the drawing to show requests coming in and code going to
+  production. The `Illo/lane` component in Figma (frame `47:10773`) still shows the earlier drawing, a straight
+  belt with five blocks. Until the design owner updates it, the code is the reference for this drawing.

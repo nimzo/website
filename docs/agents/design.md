@@ -34,6 +34,12 @@ when a change is visual, check the Figma frame; if code and Figma disagree, ask 
   viewport with `-100vw`. `html` has `overflow-x: clip` as a safety net, but fix the cause, don't rely on it.
 - Breakpoints that change behaviour: 1280px with motion allowed turns "How it works" into the pinned stage (below
   that, or with reduced motion, it is a plain list of cards).
+- The hero drawing sits in a stage with the Figma frame's 600 × 520 proportions, never wider than 600px. Everything
+  on it is placed in percent of the stage: the drawing (`ILLO` in `Hero.tsx`), the three leader labels (each put
+  on a point the generator exports, `LANE.anchors`, with a line whose length follows the stage's width) and the two
+  chips, which keep their size at every width. The dark chip is pinned to the stage's left edge and the light one
+  to its right edge, so neither is cut off when the stage narrows. Below 640px the drawing leaves no room beside
+  the "Your rules" label, so the dark chip sits above the stage and the light chip in its bottom right corner.
 
 ## Components to reuse
 

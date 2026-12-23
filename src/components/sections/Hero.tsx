@@ -1,20 +1,71 @@
 import Image from "next/image";
+import { Fragment } from "react";
 import heroShot from "../../../public/shots/hero-threads.webp";
 import { LaneAnimated } from "@/components/illos/LaneAnimated";
+import { LANE } from "@/components/illos/lane-data";
 import { Icon } from "@/components/ui/Icon";
 import { Frame, Guides } from "@/components/ui/primitives";
 import { JoinButton } from "@/components/waitlist/JoinButton";
 
-/** A leader label on the hero drawing, in the 600 x 520 stage's coordinates (from the Figma frame). */
-function Leader({ x, y, line, text, textX }: { x: number; y: number; line: number; text: string; textX: number }) {
+/** Where the drawing sits in the 600 x 520 stage, in percent of the stage: its scale is the Figma frame's. */
+const ILLO = { left: 0.79, top: 16.35, width: 105.04 };
+/** A point of the drawing (a fraction of its frame, as in LANE.anchors), in percent of the stage. */
+const onStage = ([x, y]: readonly [number, number]) => ({
+  left: `${(ILLO.left + x * ILLO.width).toFixed(2)}%`,
+  top: `${(ILLO.top + y * ILLO.width * (LANE.h / LANE.w) * (600 / 520)).toFixed(2)}%`,
+});
+
+/** Where requests come from, each with the dock of the drawing it lands on, and where cleared code is deployed. */
+const SOURCES = [
+  { name: "Ticket", dock: 0 },
+  { name: "IDE", dock: 1 },
+  { name: "Slack", dock: 2 },
+  { name: "Teams", dock: 2 },
+];
+const DOCK_ICONS = ["ticket", "code", "chatCircleDots"] as const;
+const CLOUDS = ["AWS", "Azure", "Google Cloud"];
+/** The names lit before the drawing moves, and for good with reduced motion. */
+const LIT = { source: 2, cloud: 0 };
+
+/**
+ * A leader label on the hero drawing: a dot at `at` (a point of the drawing), a line up from it and the text above.
+ * `line` is the line's length on the 600px stage; it shrinks with the stage.
+ */
+function Leader({ at, line, text }: { at: readonly [number, number]; line: number; text: string }) {
+  const length = `${(line / 6).toFixed(2)}cqw`;
   return (
-    <div data-intro="label" aria-hidden className="absolute" style={{ left: `${(x / 600) * 100}%`, top: `${(y / 520) * 100}%` }}>
-      <span className="mono-label absolute whitespace-nowrap text-[10px] tracking-[0.1em] text-fg" style={{ left: textX, top: -18 }}>
+    <div data-intro="label" aria-hidden className="absolute" style={onStage(at)}>
+      <span className="mono-label absolute left-0 -translate-x-1/2 whitespace-nowrap text-[10px] tracking-[0.1em] text-fg" style={{ bottom: `calc(${length} + 5px)` }}>
         {text}
       </span>
-      <span className="absolute left-0 top-0 w-px bg-line-strong" style={{ height: line }} />
-      <span className="absolute size-[5px] rounded-full bg-fg" style={{ left: -2, top: line - 2 }} />
+      <span className="absolute bottom-0 left-0 w-px bg-line-strong" style={{ height: length }} />
+      <span className="absolute -left-0.5 -top-0.5 size-[5px] rounded-full bg-fg" />
     </div>
+  );
+}
+
+/**
+ * A chip's second line: a list of names, one of them lit. The drawing moves the light: it finds the names of the
+ * request sources and of the clouds by their attribute, and starts from the one marked `data-on` (see LaneAnimated).
+ */
+function Names({ names, lit, of }: { names: readonly { name: string; dock?: number }[]; lit: number; of: "source" | "cloud" }) {
+  return (
+    <span className="flex text-[12px] leading-4 text-fg">
+      {names.map((n, i) => (
+        <Fragment key={n.name}>
+          {i > 0 && <span className="px-[0.4em] opacity-40">·</span>}
+          <span
+            data-lane-source={of === "source" ? "" : undefined}
+            data-lane-cloud={of === "cloud" ? "" : undefined}
+            data-dock={n.dock}
+            data-on={i === lit ? "" : undefined}
+            className="opacity-60 data-[on]:opacity-100"
+          >
+            {n.name}
+          </span>
+        </Fragment>
+      ))}
+    </span>
   );
 }
 
@@ -44,41 +95,45 @@ export function Hero() {
           </div>
 
           {/* the lane drawing */}
-          <div data-hero-stage className="relative mx-auto aspect-[600/520] w-full max-w-[600px]">
-            <div data-intro="illo" className="absolute" style={{ left: "7.17%", top: "16.35%", width: "98.67%" }}>
-              <LaneAnimated className="h-auto w-full" />
+          <div data-hero-stage className="@container relative mx-auto aspect-[600/520] w-full max-w-[600px] max-sm:mt-12">
+            <div data-intro="illo" className="absolute" style={{ left: `${ILLO.left}%`, top: `${ILLO.top}%`, width: `${ILLO.width}%` }}>
+              <LaneAnimated className="h-auto w-full" dock={SOURCES[LIT.source].dock} />
             </div>
-            <Leader x={186} y={121} line={40} text="Change" textX={-20} />
-            <Leader x={378} y={61} line={34} text="Your rules" textX={-34} />
-            <Leader x={470} y={259} line={44} text="Cleared" textX={-24} />
+            <Leader at={LANE.anchors.code} line={40} text="Code" />
+            <Leader at={LANE.anchors.gate} line={34} text="Your rules" />
+            <Leader at={LANE.anchors.prod} line={70} text="Production" />
 
+            {/* where requests come from: above the stage on a phone, where the drawing leaves it no room */}
             <div
               data-intro="chip"
               data-float="chip"
               data-theme="graphite"
-              className="absolute flex items-center gap-2.5 whitespace-nowrap rounded-[14px] border border-[#34302c] bg-black py-2.5 pl-2.5 pr-4 shadow-[0_18px_40px_-8px_rgb(41_26_13/0.1),0_2px_6px_rgb(41_26_13/0.06)]"
-              style={{ left: "9.8%", top: "2.9%" }}
+              className="absolute left-[3%] top-[2.9%] flex items-center gap-2.5 whitespace-nowrap rounded-[14px] border border-[#34302c] bg-black py-2.5 pl-2.5 pr-4 shadow-[0_18px_40px_-8px_rgb(41_26_13/0.1),0_2px_6px_rgb(41_26_13/0.06)] max-sm:-top-12 max-sm:left-0"
             >
               <span className="grid size-8 place-items-center rounded-[9px] bg-[#512715] text-accent">
-                <Icon name="gitPullRequest" size={18} />
+                {DOCK_ICONS.map((name, dock) => (
+                  <span key={name} data-lane-source-icon data-dock={dock} className={`col-start-1 row-start-1 ${dock === SOURCES[LIT.source].dock ? "" : "opacity-0"}`}>
+                    <Icon name={name} size={18} />
+                  </span>
+                ))}
               </span>
               <span className="flex flex-col">
-                <span className="text-[13px] font-medium leading-[17px] text-fg">PR #1287</span>
-                <span className="text-[12px] leading-4 text-muted">opened by Claude Code</span>
+                <span className="text-[13px] font-medium leading-[17px] text-fg">Request captured</span>
+                <Names names={SOURCES} lit={LIT.source} of="source" />
               </span>
             </div>
+            {/* where cleared code goes */}
             <div
               data-intro="chip"
               data-float="chip"
-              className="absolute flex items-center gap-2.5 whitespace-nowrap rounded-[14px] border border-line bg-card py-2.5 pl-2.5 pr-4 shadow-[0_18px_40px_-8px_rgb(41_26_13/0.1),0_2px_6px_rgb(41_26_13/0.06)]"
-              style={{ left: "64.7%", top: "82.7%" }}
+              className="absolute right-0 top-[82.7%] flex items-center gap-2.5 whitespace-nowrap rounded-[14px] border border-line bg-card py-2.5 pl-2.5 pr-4 shadow-[0_18px_40px_-8px_rgb(41_26_13/0.1),0_2px_6px_rgb(41_26_13/0.06)] max-sm:bottom-0 max-sm:top-auto"
             >
               <span className="grid size-8 place-items-center rounded-[9px] bg-pass-soft text-pass">
-                <Icon name="checkCircle" size={18} />
+                <Icon name="cloudCheck" size={18} />
               </span>
               <span className="flex flex-col">
-                <span className="text-[13px] font-medium leading-[17px] text-fg">Fix committed</span>
-                <span className="text-[12px] leading-4 text-muted">cleared to merge</span>
+                <span className="text-[13px] font-medium leading-[17px] text-fg">Deployed</span>
+                <Names names={CLOUDS.map((name) => ({ name }))} lit={LIT.cloud} of="cloud" />
               </span>
             </div>
           </div>

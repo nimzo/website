@@ -15,11 +15,13 @@ const path = (d, ink, w, fill = '', op = 1, glow = 0) => out.push([ink, w, fill,
 const seg = (pts, ink, w, op = 1) => path(open(pts), ink, w, '', op);
 const face = (pts, fill, op, glow = 0) => path(poly(pts), '', 0, fill, op, glow);
 const mark = (n, x, y, z) => { anchors[n] = P(x, y, z); };
-// floor: a thin sharp plate with a fine grid and corner brackets
-function floor(x0, y0, x1, y1, g = 8) {
+// floor: a thin sharp plate with a fine grid and corner brackets. The grid starts at the plate's back corner, or
+// passes through (ox, oy) when given: a plate that grows on one side then keeps its lines where they were.
+function floor(x0, y0, x1, y1, g = 8, ox = x0, oy = y0) {
   face([P(x0, y0, 0), P(x1, y0, 0), P(x1, y1, 0), P(x0, y1, 0)], 'plate', .55);
-  for (let x = x0 + g; x < x1 - .1; x += g) seg([P(x, y0, 0), P(x, y1, 0)], 'detail', W.detail, .55);
-  for (let y = y0 + g; y < y1 - .1; y += g) seg([P(x0, y, 0), P(x1, y, 0)], 'detail', W.detail, .55);
+  const first = (from, o) => o + g * (Math.floor((from - o) / g + 1e-9) + 1);
+  for (let x = first(x0, ox); x < x1 - .1; x += g) seg([P(x, y0, 0), P(x, y1, 0)], 'detail', W.detail, .55);
+  for (let y = first(y0, oy); y < y1 - .1; y += g) seg([P(x0, y, 0), P(x1, y, 0)], 'detail', W.detail, .55);
   seg([P(x0, y0, 0), P(x1, y0, 0), P(x1, y1, 0), P(x0, y1, 0), P(x0, y0, 0)], 'detail', W.detail);
   const t = 5; for (const [cx, cy, sx, sy] of [[x0, y0, 1, 1], [x1, y0, -1, 1], [x1, y1, -1, -1], [x0, y1, 1, -1]]) seg([P(cx + sx * t, cy, 0), P(cx, cy, 0), P(cx, cy + sy * t, 0)], 'line', W.line);
 }
@@ -33,6 +35,26 @@ function box(x0, y0, x1, y1, z0, z1, o = {}) {
   face([P(x0, y0, z1), P(x1, y0, z1), P(x1, y1, z1), P(x0, y1, z1)], acc ? 'accTop' : (o.top || 'a'), acc ? .8 : (o.topOp || .7), acc ? 1 : 0);
   path(poly([P(x0, y0, z1), P(x1, y0, z1), P(x1, y0, z0), P(x1, y1, z0), P(x0, y1, z0), P(x0, y1, z1)]), E, W.edge);
   seg([P(x1, y0, z1), P(x1, y1, z1), P(x0, y1, z1)], L, W.line); seg([P(x1, y1, z1), P(x1, y1, z0)], L, W.line);
+}
+// a low opaque plate with a right-angled outline (a T, an L). pts: its corners in plan, counter-clockwise with x to
+// the right and y up. Sides that face the viewer are drawn first and the top last, so the top hides what lies behind
+// an inner corner.
+function slab(pts, z0, z1, o = {}) {
+  const n = pts.length, at = i => pts[(i + n) % n];
+  const seen = pts.map((p, i) => { const q = at(i + 1); return (q[1] - p[1]) - (q[0] - p[0]) > 1e-9; });
+  pts.forEach((p, i) => {
+    if (!seen[i]) return;
+    const q = at(i + 1);
+    face([P(p[0], p[1], z0), P(q[0], q[1], z0), P(q[0], q[1], z1), P(p[0], p[1], z1)], 'b', q[0] === p[0] ? (o.sideOp || .45) : (o.sideOp2 || .7));
+    seg([P(p[0], p[1], z0), P(q[0], q[1], z0)], 'edge', W.edge);
+  });
+  // upright edges: heavy where the outline turns away from the viewer, light between two sides that both show
+  pts.forEach((p, i) => {
+    const a = seen[(i + n - 1) % n], b = seen[i];
+    if (a || b) seg([P(p[0], p[1], z0), P(p[0], p[1], z1)], a && b ? 'line' : 'edge', a && b ? W.line : W.edge);
+  });
+  face(pts.map(p => P(p[0], p[1], z1)), o.top || 'a', 1);
+  pts.forEach((p, i) => { const q = at(i + 1); seg([P(p[0], p[1], z1), P(q[0], q[1], z1)], seen[i] ? 'line' : 'edge', seen[i] ? W.line : W.edge); });
 }
 // a thin round plate (a seal, a lens)
 function disc(cx, cy, R, z0, z1, o = {}) {
@@ -141,4 +163,4 @@ const FIGS = {
     packet(6, -7, 8, { h: 7, accent: true, base: 1.6 });
   } },
 };
-module.exports = { FIGS, box, line, seg, face, floor, check, P, W, poly, open, path, get out() { return out; }, reset() { out = []; anchors = {}; }, setS(v) { S = v; }, get anchors() { return anchors; } };
+module.exports = { FIGS, box, slab, line, seg, face, floor, check, P, W, poly, open, path, get out() { return out; }, reset() { out = []; anchors = {}; }, setS(v) { S = v; }, get anchors() { return anchors; } };

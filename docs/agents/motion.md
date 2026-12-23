@@ -48,9 +48,23 @@ there, it is not doing its job.
   unsplit. Do not let them be inline blocks again: a line can break between any two inline blocks, and a comma that
   follows the accent then starts a line by itself at some widths (352, 616, 788, 1100 and 1380px on 15 December
   2026).
-- **Hero drawing (`LaneAnimated`):** blocks ride the belt into the gate; blocked ones pulse orange, the gate turns
-  green, a check badge pops and hovers, the block moves on. Starts at once (people scroll fast) and only runs while
-  on screen.
+- **Hero drawing (`LaneAnimated`):** a line of four steps that work at the same time; then the belt moves every
+  block one slot on, and it starts again.
+  1. A request card lands on one of three docks (a ticketing system, the IDE, a chat). The dock's sign lights up,
+     and so do its name and icon on the "Request captured" chip. The card slides to the middle dock.
+  2. On the build pad the card rises into a block while three lines of code are drawn on it.
+  3. Under the gate (your rules) a compliant block gets a green gate and a check badge. A block that breaks a rule
+     turns orange under a wrench badge and pulses while it is fixed; then the wrench turns over into the check and
+     the gate turns green. About one new block in three breaks a rule.
+  4. A cleared block is lifted through the production frame, the block that was there fades away, the check
+     becomes a cloud and the next cloud's name lights on the "Deployed" chip.
+
+  Starts at once (people scroll fast) and only runs while on screen; the hovering badges pause with it. The still
+  frame (reduced motion, no JavaScript) shows one block at each step: a request on a dock, generated code, a held
+  block under its wrench, a cleared block, a deployed block. The chips are the hero's (`Hero.tsx`); the drawing
+  finds them through `data-lane-*` attributes inside `[data-hero-stage]` and only changes their opacity.
+  A `fromTo` or a `set` placed later in one of its timelines needs `immediateRender: false` (or a callback), or
+  GSAP shows its start state the moment the round is built.
 - **Orange lane:** one line on the left guide from node 00 (statement) to the "How it works" stage, where the
   stage's own rail takes over (`placeLane()` measures the start and end nodes).
 - **How it works, desktop (≥1280px, motion allowed):** a full-screen pinned stage, one card per screen of scroll.
@@ -128,4 +142,6 @@ at 1280px and wider still pinned the stage and hid the nav.
 
 Run it and watch it: scroll in from above, scroll back out, at 1440×900 and at a taller screen (1866×1300), and on a
 phone width. For anything subtle, record frames with Playwright (`playwright-core` is installed) and look at them in
-sequence; a single screenshot hides timing problems.
+sequence; a single screenshot hides timing problems. Playwright can drive the page's clock by hand
+(`page.clock.install()`, `pauseAt()` before the page loads, then `runFor(ms)` between pictures), so each frame is
+taken at an exact time whatever the machine's speed.

@@ -1,66 +1,141 @@
 "use client";
 
-import { useRef } from "react";
+import { type CSSProperties, useId, useRef } from "react";
 import { DUR, EASE, ScrollTrigger, gsap, useGSAP } from "@/lib/gsap";
 import { IlloPaths } from "./Illo";
 import { LANE } from "./lane-data";
 
-const { layers: L, slots: SLOTS, gateSlot: GATE, spawnX: SPAWN, exitX: EXIT, unit: U, badge: BADGE } = LANE;
-/** How high the check badge floats above the block's top, in viewBox units. */
+const { layers: L, slots: SLOTS, gateSlot: GATE, dock: DOCK, unit: U, badge: BADGE, signs: SIGNS, signR: SIGN_R } = LANE;
+/** How high a badge floats above the block's top, in viewBox units. */
 const BADGE_LIFT = 38;
-/** Playback speed of the belt loop (1 = the timings written below). */
+/** Playback speed of the loop (1 = the timings written below). */
 const SPEED = 1.3;
+/** The belt's slots: the build pad, the gate (GATE), cleared, and last the one under the production frame. */
+const PAD = 0;
 const LAST = SLOTS.length - 1;
-/** A block whose centre is past this world x is drawn in front of the scan plane. */
+/** A block whose back edge is past this world x is drawn in front of the scan plane. */
 const AHEAD_FROM = 54;
-
-type Block = { slot: number; blocked: boolean; cleared: boolean };
-/** The still frame from the design: two waiting, one held at the gate, two cleared, one more waiting off the belt. */
-const START: Block[] = [
-  { slot: 0, blocked: false, cleared: false },
-  { slot: 1, blocked: true, cleared: false },
-  { slot: 2, blocked: true, cleared: false },
-  { slot: 3, blocked: false, cleared: true },
-  { slot: 4, blocked: false, cleared: true },
-  { slot: -1, blocked: false, cleared: false },
-];
+/** A block lying flat as a request card is drawn this far down (viewBox units): its own height. */
+const FLAT = -LANE.rise * U.z[1];
 /** Which new blocks break a rule: about one in three, irregular enough not to feel like a metronome. */
 const PATTERN = [false, true, false, false, true, false, true, false];
 
-const xOf = (slot: number) => (slot < 0 ? SPAWN : SLOTS[slot]);
-const shift = (x: number) => `translate(${(U[0] * x).toFixed(2)} ${(U[1] * x).toFixed(2)})`;
+/*
+ * Phosphor Bold paths (256 grid) for the round signs and badges. The page's other icons are Phosphor Light
+ * (src/components/ui/Icon.tsx); at 7 to 15px, which is what these are drawn at, Light does not read.
+ */
+const ICON = {
+  ticket: "M232,108a12,12,0,0,0,12-12V64a20,20,0,0,0-20-20H32A20,20,0,0,0,12,64V96a12,12,0,0,0,12,12,20,20,0,0,1,0,40,12,12,0,0,0-12,12v32a20,20,0,0,0,20,20H224a20,20,0,0,0,20-20V160a12,12,0,0,0-12-12,20,20,0,0,1,0-40ZM36,170.34a44,44,0,0,0,0-84.68V68H88V188H36Zm184,0V188H112V68H220V85.66a44,44,0,0,0,0,84.68Z",
+  code: "M71.68,97.22,34.74,128l36.94,30.78a12,12,0,1,1-15.36,18.44l-48-40a12,12,0,0,1,0-18.44l48-40A12,12,0,0,1,71.68,97.22Zm176,21.56-48-40a12,12,0,1,0-15.36,18.44L221.26,128l-36.94,30.78a12,12,0,1,0,15.36,18.44l48-40a12,12,0,0,0,0-18.44ZM164.1,28.72a12,12,0,0,0-15.38,7.18l-64,176a12,12,0,0,0,7.18,15.37A11.79,11.79,0,0,0,96,228a12,12,0,0,0,11.28-7.9l64-176A12,12,0,0,0,164.1,28.72Z",
+  chat: "M120,128a16,16,0,1,1-16-16A16,16,0,0,1,120,128Zm32-16a16,16,0,1,0,16,16A16,16,0,0,0,152,112Zm84,16A108,108,0,0,1,78.77,224.15L46.34,235A20,20,0,0,1,21,209.66l10.81-32.43A108,108,0,1,1,236,128Zm-24,0A84,84,0,1,0,55.27,170.06a12,12,0,0,1,1,9.81l-9.93,29.79,29.79-9.93a12.1,12.1,0,0,1,3.8-.62,12,12,0,0,1,6,1.62A84,84,0,0,0,212,128Z",
+  wrench: "M230.47,67.5a12,12,0,0,0-19.26-4.32L172.43,99l-12.68-2.72L157,83.57l35.79-38.78a12,12,0,0,0-4.32-19.26A76.07,76.07,0,0,0,88.41,121.64L30.92,174.18a4.68,4.68,0,0,0-.39.38,36,36,0,0,0,50.91,50.91l.38-.39,52.54-57.49A76.05,76.05,0,0,0,230.47,67.5ZM160,148a51.5,51.5,0,0,1-23.35-5.52,12,12,0,0,0-14.26,2.62L64.31,208.66a12,12,0,0,1-17-17l63.55-58.07a12,12,0,0,0,2.62-14.26A51.5,51.5,0,0,1,108,96a52.06,52.06,0,0,1,52-52h.89L135.17,71.87a12,12,0,0,0-2.91,10.65l5.66,26.35a12,12,0,0,0,9.21,9.21l26.35,5.66a12,12,0,0,0,10.65-2.91L212,95.12c0,.3,0,.59,0,.89A52.06,52.06,0,0,1,160,148Z",
+  cloud: "M160,36A92.09,92.09,0,0,0,79,84.36,68,68,0,1,0,72,220h88a92,92,0,0,0,0-184Zm0,160H72a44,44,0,0,1-1.82-88A91.86,91.86,0,0,0,68,128a12,12,0,0,0,24,0,68,68,0,1,1,68,68Zm40.49-92.49a12,12,0,0,1,0,17l-48,48a12,12,0,0,1-17,0l-24-24a12,12,0,1,1,17-17L144,143l39.51-39.52A12,12,0,0,1,200.49,103.51Z",
+};
+/** One sign per dock, from the far one to the near one: a ticketing system, the IDE, a chat (Slack, Teams). */
+const SIGN_ICONS = [ICON.ticket, ICON.code, ICON.chat];
+/** Places a 256-grid icon, `size` viewBox units wide, around the origin. */
+const icon = (size: number) => `translate(${-size / 2} ${-size / 2}) scale(${size / 256})`;
 
-function BlockArt({ b }: { b: Block }) {
-  const held = b.slot === GATE && b.blocked && !b.cleared;
+/** What the badge above a block says: its fix is under way, it is cleared, it is deployed. */
+type Face = "fix" | "check" | "cloud";
+/** The colour of each face, which its soft shadow takes too. */
+const TINT: Record<Face, string> = { fix: "var(--accent)", check: "var(--pass)", cloud: "var(--pass)" };
+
+type Block = {
+  /** Where it is: on a dock, on the belt, up in the production frame, or out of the picture. */
+  at: "dock" | "belt" | "frame" | "out";
+  /** Which dock (0 to 2) or which slot of the belt. */
+  n: number;
+  /** What it shows: a request card, a block of code, that block held in orange while it is fixed, a cleared block. */
+  as: "card" | "code" | "held" | "cleared";
+  /** Breaks a rule: it is held at the gate and fixed there. */
+  blocked: boolean;
+};
+
+/**
+ * The still frame: a block deployed, one cleared, one held at the gate while it is fixed, one whose code has just
+ * been generated, a request waiting on a dock, and a spare out of the picture.
+ */
+const still = (dock: number): Block[] => [
+  { at: "frame", n: 0, as: "cleared", blocked: false },
+  { at: "belt", n: LAST - 1, as: "cleared", blocked: false },
+  { at: "belt", n: GATE, as: "held", blocked: true },
+  { at: "belt", n: PAD, as: "code", blocked: false },
+  { at: "dock", n: dock, as: "card", blocked: false },
+  { at: "out", n: 0, as: "card", blocked: false },
+];
+
+/** Where a block rests, in world units from where it is drawn. */
+const spot = (b: Block): { x: number; y: number; z: number } =>
+  b.at === "dock" ? { x: DOCK.x, y: DOCK.y[b.n], z: 0 }
+  : b.at === "belt" ? { x: SLOTS[b.n], y: 0, z: 0 }
+  : b.at === "frame" ? { x: SLOTS[LAST], y: 0, z: LANE.lift }
+  : { x: DOCK.x, y: 0, z: 0 };
+const shift = (x: number, y = 0, z = 0) =>
+  `translate(${(U.x[0] * x + U.y[0] * y + U.z[0] * z).toFixed(2)} ${(U.x[1] * x + U.y[1] * y + U.z[1] * z).toFixed(2)})`;
+/** The badge a block has: a wrench while it is fixed, a check once cleared, a cloud once deployed. */
+const faceOf = (b: Block): Face | null => (b.as === "held" ? "fix" : b.as !== "cleared" ? null : b.at === "frame" ? "cloud" : "check");
+
+function BlockArt({ b, clip }: { b: Block; clip: string }) {
+  const flat = b.as === "card";
+  const face = faceOf(b);
   return (
     <>
-      <g data-part="base">
-        <IlloPaths paths={L.packetBase} />
-      </g>
-      <g data-part="rules" opacity={b.cleared || held ? 0 : 1}>
-        <IlloPaths paths={L.packetRules} />
-      </g>
-      <g data-part="held" opacity={held ? 1 : 0}>
-        <IlloPaths paths={L.packetHeld} />
-      </g>
-      <g data-part="check" opacity={b.cleared ? 1 : 0}>
-        <g data-spot>
-          <IlloPaths paths={L.packetCheck} />
+      {/* everything below the block's footprint is cut off, so a block pushed down by its own height is a flat card */}
+      <g clipPath={`url(#${clip})`}>
+        <g data-part="body" transform={flat ? `translate(0 ${FLAT.toFixed(2)})` : undefined}>
+          <g data-part="sides" opacity={flat ? 0 : 1}>
+            <IlloPaths paths={L.packetSides} />
+          </g>
+          <IlloPaths paths={L.packetTop} />
+          <g data-part="edges" opacity={flat ? 0 : 1}>
+            <IlloPaths paths={L.packetEdges} />
+          </g>
+          <g data-part="card" opacity={flat ? 1 : 0}>
+            <IlloPaths paths={L.packetCard} />
+          </g>
+          <g data-part="ask" opacity={flat ? 1 : 0}>
+            <IlloPaths paths={L.packetAsk} />
+          </g>
+          <g data-part="code" opacity={b.as === "code" || b.as === "cleared" ? 1 : 0}>
+            <IlloPaths paths={L.packetCode} />
+          </g>
+          <g data-part="held" opacity={b.as === "held" ? 1 : 0}>
+            <IlloPaths paths={L.packetHeld} />
+          </g>
+          <g data-part="spot" opacity={b.as === "cleared" ? 1 : 0}>
+            <IlloPaths paths={L.packetCheck} />
+          </g>
         </g>
-        {/* the check badge faces the viewer and hovers above the block */}
-        <g transform={`translate(${BADGE[0]} ${BADGE[1] - BADGE_LIFT})`}>
+      </g>
+      {/* the badge faces the viewer and hovers above the block */}
+      <g transform={`translate(${BADGE[0]} ${BADGE[1] - BADGE_LIFT})`}>
+        <g data-part="badge" opacity={face ? 1 : 0}>
           <g data-pop>
-            <g data-bob style={{ filter: "drop-shadow(0 4px 5px rgb(47 125 79 / 0.28))" }}>
-              <circle r={15} fill="var(--illo-check)" stroke="var(--pass)" strokeWidth={1.25} vectorEffect="non-scaling-stroke" />
-              <path
-                d="M-7 0.7 L-2.2 5.5 L7.2 -5"
-                fill="none"
-                stroke="var(--pass)"
-                strokeWidth={2.2}
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                vectorEffect="non-scaling-stroke"
-              />
+            <g
+              data-bob
+              style={{ "--badge-tint": TINT[face ?? "check"], filter: "drop-shadow(0 4px 5px color-mix(in srgb, var(--badge-tint) 28%, transparent))" } as CSSProperties}
+            >
+              <g data-face="fix" opacity={face === "fix" ? 1 : 0}>
+                <circle r={15} fill="var(--accent)" stroke="var(--accent-ink)" strokeWidth={1.25} vectorEffect="non-scaling-stroke" />
+                <path d={ICON.wrench} fill="var(--accent-on)" transform={icon(17)} />
+              </g>
+              <g data-face="check" opacity={face === "check" ? 1 : 0}>
+                <circle r={15} fill="var(--illo-check)" stroke="var(--pass)" strokeWidth={1.25} vectorEffect="non-scaling-stroke" />
+                <path
+                  d="M-7 0.7 L-2.2 5.5 L7.2 -5"
+                  fill="none"
+                  stroke="var(--pass)"
+                  strokeWidth={2.2}
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  vectorEffect="non-scaling-stroke"
+                />
+              </g>
+              <g data-face="cloud" opacity={face === "cloud" ? 1 : 0}>
+                <circle r={15} fill="var(--illo-check)" stroke="var(--pass)" strokeWidth={1.25} vectorEffect="non-scaling-stroke" />
+                <path d={ICON.cloud} fill="var(--pass)" transform={icon(19)} />
+              </g>
             </g>
           </g>
         </g>
@@ -69,147 +144,286 @@ function BlockArt({ b }: { b: Block }) {
   );
 }
 
-function Blocks({ copy }: { copy: "behind" | "ahead" }) {
-  return START.map((b, i) => {
-    const x = xOf(b.slot);
-    const shown = b.slot >= 0 && (copy === "ahead" ? x >= AHEAD_FROM : x < AHEAD_FROM);
+function Blocks({ blocks, copy, clip }: { blocks: Block[]; copy: "behind" | "ahead"; clip: string }) {
+  return blocks.map((b, i) => {
+    const { x, y, z } = spot(b);
+    const shown = b.at !== "out" && (copy === "ahead" ? x >= AHEAD_FROM : x < AHEAD_FROM);
     return (
-      <g key={i} data-block={i} data-copy={copy} transform={shift(x)} opacity={b.slot < 0 ? 0 : 1} visibility={shown ? "visible" : "hidden"}>
-        <BlockArt b={b} />
+      <g key={i} data-block={i} data-copy={copy} transform={shift(x, y, z)} opacity={b.at === "out" ? 0 : 1} visibility={shown ? "visible" : "hidden"}>
+        <BlockArt b={b} clip={clip} />
       </g>
     );
   });
 }
 
 /**
- * The hero drawing, alive: blocks ride the belt into the gate (your rules). A compliant block gets a green gate and a
- * check and rides on. A block that breaks a rule is held: it pulses orange while the fix is made, then the gate turns
- * green, it gets its check and rides on. Runs only while on screen; still frame with reduced motion.
+ * The hero drawing, alive. A request card lands on one of three docks (a ticketing system, the IDE, a chat), slides
+ * to the middle and rides to the build pad, where it rises into a block as its code is written. The block rides into
+ * the gate (your rules). A compliant block gets a green gate and a check. A block that breaks a rule is held: it
+ * turns orange under a wrench while it is fixed, then the gate turns green and the wrench turns over into a check.
+ * Cleared blocks ride on and are lifted into the production frame, where the check becomes a cloud.
+ *
+ * `dock` is the dock the still frame's request waits on. The hero's chips name the sources and the clouds
+ * (`[data-lane-source]` with a `data-dock`, `[data-lane-source-icon]` with a `data-dock`, `[data-lane-cloud]`, all
+ * inside `[data-hero-stage]`); the lit one follows the drawing, starting from the one marked `data-on`.
+ * Runs only while on screen; still frame with reduced motion.
  */
-export function LaneAnimated({ className = "" }: { className?: string }) {
+export function LaneAnimated({ className = "", dock = 2 }: { className?: string; dock?: number }) {
   const svg = useRef<SVGSVGElement>(null);
+  const clip = useId();
+  const blocks = still(dock);
 
   useGSAP(
     () => {
       const root = svg.current!;
       if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
-      const state = START.map((b) => ({ ...b, x: xOf(b.slot) }));
+      const state = still(dock).map((b) => ({ ...b, ...spot(b) }));
       const copies = state.map((_, i) => Array.from(root.querySelectorAll<SVGGElement>(`[data-block="${i}"]`)));
       const part = (i: number, name: string) => copies[i].map((c) => c.querySelector<SVGGElement>(`[data-part="${name}"]`)!);
+      const inside = (i: number, sel: string) => copies[i].flatMap((c) => Array.from(c.querySelectorAll<SVGElement>(sel)));
       const orange = root.querySelectorAll("[data-scan='orange']");
       const green = root.querySelectorAll("[data-scan='green']");
+      let visible = ScrollTrigger.isInViewport(root);
       let spawned = 0;
 
-      // the check: pops up out of the block, then hovers above it
-      const inCheck = (i: number, sel: string) => copies[i].map((c) => c.querySelector<SVGGElement>(`[data-part="check"] ${sel}`)!);
-      const bobs: (gsap.core.Tween | null)[] = state.map(() => null);
-      const hover = (i: number) => {
-        bobs[i]?.kill();
-        bobs[i] = gsap.to(inCheck(i, "[data-bob]"), { y: -4, duration: 1.5, ease: EASE.drift, repeat: -1, yoyo: true });
-      };
-      const popCheck = (tl: gsap.core.Timeline, i: number, at: string) => {
-        tl.set(part(i, "check"), { opacity: 1 }, at)
-          .fromTo(inCheck(i, "[data-spot]"), { opacity: 0 }, { opacity: 1, duration: DUR.short, ease: EASE.enter }, "<")
-          .fromTo(
-            inCheck(i, "[data-pop]"),
-            { scale: 0, y: 26, transformOrigin: "50% 50%" },
-            { scale: 1, y: 0, duration: 0.6, ease: "back.out(2.2)" },
-            "<",
-          )
-          .add(() => hover(i), "-=0.15");
-      };
-      state.forEach((b, i) => b.cleared && hover(i));
-
       const place = (i: number) => {
-        const { x } = state[i];
+        const { x, y, z } = state[i];
         const ahead = x >= AHEAD_FROM;
         copies[i].forEach((c) => {
-          c.setAttribute("transform", shift(x));
+          c.setAttribute("transform", shift(x, y, z));
           c.style.visibility = (c.dataset.copy === "ahead") === ahead ? "visible" : "hidden";
         });
       };
 
-      // 1. the block under the gate is judged
-      const judge = (tl: gsap.core.Timeline) => {
-        const i = state.findIndex((b) => b.slot === GATE);
-        if (i < 0 || state[i].cleared) return;
-        const b = state[i];
-        if (b.blocked) {
-          tl.to(part(i, "rules"), { opacity: 0, duration: DUR.micro })
-            .to(part(i, "held"), { opacity: 1, duration: DUR.micro, ease: EASE.enter }, "<")
-            // held: pulses while the fix is made
-            .to(part(i, "held"), { opacity: 0.3, duration: 0.45, ease: EASE.drift, repeat: 3, yoyo: true });
-        }
-        tl.to(green, { opacity: 1, duration: 0.35, ease: EASE.enter }, b.blocked ? ">-0.1" : ">")
-          .to(orange, { opacity: 0, duration: 0.35, ease: EASE.enter }, "<")
-          .to(part(i, "held"), { opacity: 0, duration: 0.35, ease: EASE.leave }, "<")
-          .to(part(i, "rules"), { opacity: 0, duration: DUR.micro }, "<");
-        popCheck(tl, i, "-=0.1");
-        tl.add(() => { b.cleared = true; })
-          .to(green, { opacity: 0, duration: DUR.short, ease: EASE.swap }, "+=0.45")
-          .to(orange, { opacity: 1, duration: DUR.short, ease: EASE.swap }, "<");
+      // a badge hovers above its block for as long as it shows
+      const bobs: (gsap.core.Tween | null)[] = state.map(() => null);
+      const settle = (i: number) => {
+        bobs[i]?.kill();
+        bobs[i] = null;
+        gsap.set(inside(i, "[data-bob]"), { y: 0 });
+      };
+      const hover = (i: number) => {
+        settle(i);
+        bobs[i] = gsap.to(inside(i, "[data-bob]"), { y: -4, duration: 1.5, ease: EASE.drift, repeat: -1, yoyo: true, paused: !visible });
+      };
+      const setFace = (i: number, face: Face | null) => {
+        gsap.set(inside(i, "[data-face]"), { opacity: (_: number, el: SVGElement) => +(el.dataset.face === face) });
+        if (face) gsap.set(inside(i, "[data-bob]"), { "--badge-tint": TINT[face] });
+      };
+      // a badge pops up out of the block, then hovers
+      const popBadge = (tl: gsap.core.Timeline, i: number, face: Face, at: gsap.Position) => {
+        tl.add(() => {
+          setFace(i, face);
+          gsap.set(part(i, "badge"), { opacity: 1 });
+        }, at)
+          .fromTo(
+            inside(i, "[data-pop]"),
+            { scale: 0, y: 26, svgOrigin: "0 0" },
+            { scale: 1, y: 0, duration: 0.6, ease: "back.out(2.2)", immediateRender: false },
+            "<",
+          )
+          .add(() => hover(i), "<0.45");
+      };
+      // a badge turns over and shows another face
+      const flipBadge = (tl: gsap.core.Timeline, i: number, face: Face, at: gsap.Position) => {
+        tl.to(inside(i, "[data-pop]"), { scaleX: 0, svgOrigin: "0 0", duration: 0.18, ease: EASE.leave }, at)
+          .add(() => setFace(i, face), ">")
+          .to(inside(i, "[data-pop]"), { scaleX: 1, duration: DUR.leave, ease: EASE.pop }, ">");
       };
 
-      // 2. the belt moves every block one slot on; the last one leaves, a new one arrives
-      const advance = (tl: gsap.core.Timeline) => {
-        const at = tl.duration();
-        state.forEach((b, i) => {
-          const leaving = b.slot === LAST;
-          const arriving = b.slot < 0;
-          const to = leaving ? EXIT : SLOTS[b.slot + 1];
-          if (arriving) {
-            b.x = SPAWN;
-            place(i);
-            tl.to(copies[i], { opacity: 1, duration: 0.6, ease: EASE.enter }, at);
-          }
-          tl.to(b, { x: to, duration: 1.15, ease: EASE.swap, onUpdate: () => place(i) }, at);
-          if (leaving) tl.to(copies[i], { opacity: 0, duration: 0.6, ease: EASE.leave }, at + 0.45);
-          b.slot = leaving ? -1 : b.slot + 1;
-        });
-        // the block that left goes back to the start, fresh
+      // puts a block's parts in the state `b` says, at once (the still frame, and a block that starts again)
+      const dress = (i: number, b: Block = state[i]) => {
+        const flat = b.as === "card";
+        const face = faceOf(b);
+        gsap.set(part(i, "body"), { y: flat ? FLAT : 0 });
+        gsap.set([part(i, "sides"), part(i, "edges")].flat(), { opacity: flat ? 0 : 1 });
+        gsap.set([part(i, "card"), part(i, "ask")].flat(), { opacity: flat ? 1 : 0 });
+        gsap.set(part(i, "code"), { opacity: b.as === "code" || b.as === "cleared" ? 1 : 0 });
+        gsap.set(inside(i, "[data-part='code'] path"), { opacity: 1, drawSVG: "100%" });
+        gsap.set(part(i, "held"), { opacity: b.as === "held" ? 1 : 0 });
+        gsap.set(part(i, "spot"), { opacity: b.as === "cleared" ? 1 : 0 });
+        gsap.set(part(i, "badge"), { opacity: face ? 1 : 0 });
+        gsap.set(inside(i, "[data-pop]"), { scale: 1, y: 0, svgOrigin: "0 0" });
+        setFace(i, face);
+        gsap.set(copies[i], { opacity: b.at === "out" ? 0 : 1 });
+        if (face) hover(i);
+        else settle(i);
+        place(i);
+      };
+
+      // the signs behind the docks, and the names on the hero's chips: one of each is lit
+      const stage = root.closest<HTMLElement>("[data-hero-stage]");
+      const hooks = (sel: string) => (stage ? Array.from(stage.querySelectorAll<HTMLElement>(sel)) : []);
+      const names = hooks("[data-lane-source]");
+      const icons = hooks("[data-lane-source-icon]");
+      const clouds = hooks("[data-lane-cloud]");
+      const signs = SIGNS.map((_, k) => root.querySelector<SVGGElement>(`[data-sign="${k}"]`)!);
+      const lit = (els: HTMLElement[]) => Math.max(0, els.findIndex((el) => el.dataset.on !== undefined));
+      // how faint a name that is not lit is: read from the page, so the chips' look is written in one place
+      const faint = (els: HTMLElement[], on: number) => (els.length > 1 ? +getComputedStyle(els[on ? 0 : 1]).opacity : 1);
+      let source = lit(names);
+      let cloud = lit(clouds);
+      const FAINT = { source: faint(names, source), cloud: faint(clouds, cloud) };
+      let lastDock = dock;
+      /** The dock the next request lands on: the one the next name on the chip belongs to, or the docks in turn. */
+      const nextDock = () => {
+        if (names.length) source = (source + 1) % names.length;
+        lastDock = names.length ? +(names[source].dataset.dock ?? 0) : (lastDock + 1) % SIGNS.length;
+        return lastDock;
+      };
+      const swap = { duration: DUR.leave, ease: EASE.swap };
+      const light = (tl: gsap.core.Timeline, k: number, name: number, at: gsap.Position) => {
+        names.forEach((el, n) => tl.to(el, { opacity: n === name ? 1 : FAINT.source, ...swap }, at));
+        icons.forEach((el) => tl.to(el, { opacity: +(el.dataset.dock ?? -1) === k ? 1 : 0, ...swap }, at));
+        signs.forEach((el, n) => tl.to(el.querySelector("[data-on]"), { opacity: n === k ? 1 : 0, ...swap }, at));
+        tl.fromTo(signs[k], { scale: 0.8, svgOrigin: "0 0" }, { scale: 1, duration: DUR.short, ease: EASE.pop, immediateRender: false }, at);
+      };
+
+      // start from the still frame, whatever an earlier run left behind
+      state.forEach((_, i) => dress(i));
+      gsap.set(orange, { opacity: 1 });
+      gsap.set(green, { opacity: 0 });
+
+      // 1. a request is captured: a card lands on a dock, and that dock's sign and its name on the chip light up...
+      const capture = (i: number) => {
+        const k = nextDock();
+        const b = state[i];
+        Object.assign(b, { at: "dock", n: k, as: "card", blocked: PATTERN[spawned++ % PATTERN.length], x: DOCK.x, y: DOCK.y[k], z: 3 });
+        const card = { ...b };
+        const tl = gsap.timeline();
+        tl.add(() => dress(i, card), 0)
+          .fromTo(copies[i], { opacity: 0 }, { opacity: 1, duration: DUR.short, ease: EASE.enter, immediateRender: false }, 0)
+          .to(b, { z: 0, duration: DUR.short, ease: EASE.enter, onUpdate: () => place(i) }, 0);
+        light(tl, k, source, 0);
+        return tl;
+      };
+      // ...then slides along the crossbar to the middle dock, where the belt starts
+      const merge = (i: number) => gsap.timeline().to(state[i], { y: 0, duration: DUR.short, ease: EASE.swap, onUpdate: () => place(i) });
+
+      // 2. on the build pad the card rises into a block while its code is written
+      const generate = (i: number) => {
+        const lines = inside(i, "[data-part='code'] path");
+        const perCopy = lines.length / copies[i].length;
+        const tl = gsap.timeline();
         tl.add(() => {
-          const i = state.findIndex((b) => b.slot === -1);
-          const b = state[i];
-          b.cleared = false;
-          b.blocked = PATTERN[spawned++ % PATTERN.length];
-          bobs[i]?.kill();
-          bobs[i] = null;
-          gsap.set(inCheck(i, "[data-bob]"), { y: 0 });
-          gsap.set(part(i, "check"), { opacity: 0 });
-          gsap.set(part(i, "held"), { opacity: 0 });
-          gsap.set(part(i, "rules"), { opacity: 1 });
-          b.x = SPAWN;
-          place(i);
+          gsap.set([part(i, "sides"), part(i, "edges")].flat(), { opacity: 1 });
+          gsap.set(lines, { opacity: 0 });
+          gsap.set(part(i, "code"), { opacity: 1 });
+        }, 0)
+          .to([part(i, "card"), part(i, "ask")].flat(), { opacity: 0, duration: DUR.micro, ease: EASE.leave }, 0)
+          .to(part(i, "body"), { y: 0, duration: DUR.base, ease: EASE.swap }, 0);
+        lines.forEach((line, n) => {
+          const at = 0.45 + (n % perCopy) * 0.16;
+          tl.fromTo(line, { opacity: 1, drawSVG: "0%" }, { drawSVG: "100%", duration: 0.45, ease: "power2.inOut", immediateRender: false }, at);
         });
+        state[i].as = "code";
+        return tl;
+      };
+
+      // 3. the block under the gate is judged, and fixed if it breaks a rule
+      const judge = (i: number) => {
+        const b = state[i];
+        const tl = gsap.timeline();
+        // when the gate turns green
+        let t = 0;
+        if (b.blocked) {
+          // it is held, in orange, under a wrench; the still frame starts there, and stays there while the page fades in
+          if (b.as === "held") t = 0.6;
+          else {
+            tl.to(part(i, "code"), { opacity: 0, duration: DUR.micro }, 0).to(part(i, "held"), { opacity: 1, duration: DUR.micro, ease: EASE.enter }, 0);
+            popBadge(tl, i, "fix", 0.1);
+            t = 0.3;
+          }
+          // it pulses while the fix is made, then it is itself again and the wrench turns over into a check
+          tl.to(part(i, "held"), { opacity: 0.35, duration: 0.45, ease: EASE.drift, repeat: 2, yoyo: true }, t);
+          t += 1.35;
+          tl.to(part(i, "held"), { opacity: 0, duration: 0.35, ease: EASE.leave }, t).to(part(i, "code"), { opacity: 1, duration: 0.35, ease: EASE.enter }, t);
+          flipBadge(tl, i, "check", t);
+        } else popBadge(tl, i, "check", 0.25);
+        tl.to(green, { opacity: 1, duration: 0.35, ease: EASE.enter }, t)
+          .to(orange, { opacity: 0, duration: 0.35, ease: EASE.enter }, t)
+          .to(part(i, "spot"), { opacity: 1, duration: DUR.short, ease: EASE.enter }, t + 0.2)
+          .to(green, { opacity: 0, duration: DUR.short, ease: EASE.swap }, t + 1.3)
+          .to(orange, { opacity: 1, duration: DUR.short, ease: EASE.swap }, t + 1.3);
+        b.as = "cleared";
+        return tl;
+      };
+
+      // 4. a cleared block is lifted into the production frame; the one that was there makes room
+      const deploy = (i: number, old: number) => {
+        const b = state[i];
+        const tl = gsap.timeline();
+        if (old >= 0) {
+          const o = state[old];
+          tl.to(copies[old], { opacity: 0, duration: DUR.leave, ease: EASE.leave }, 0)
+            .to(o, { z: LANE.lift + 4, duration: DUR.leave, ease: EASE.leave, onUpdate: () => place(old) }, 0)
+            .add(() => settle(old), DUR.leave);
+          o.at = "out";
+        }
+        tl.to(inside(i, "[data-pop]"), { scale: 0, svgOrigin: "0 0", duration: DUR.micro, ease: EASE.leave }, 0)
+          .add(() => settle(i), DUR.micro)
+          .to(b, { z: LANE.lift, duration: 1.05, ease: EASE.swap, onUpdate: () => place(i) }, 0.15);
+        popBadge(tl, i, "cloud", 1.1);
+        if (clouds.length) {
+          cloud = (cloud + 1) % clouds.length;
+          clouds.forEach((el, n) => tl.to(el, { opacity: n === cloud ? 1 : FAINT.cloud, ...swap }, 1.1));
+        }
+        b.at = "frame";
+        return tl;
+      };
+
+      // 5. the belt moves every block one slot on, and the card on the middle dock rides down to the build pad
+      const advance = () => {
+        const tl = gsap.timeline();
+        state.forEach((b, i) => {
+          const riding = b.at === "belt" && b.n < LAST;
+          if (!riding && b.at !== "dock") return;
+          const n = riding ? b.n + 1 : PAD;
+          tl.to(b, { x: SLOTS[n], y: 0, duration: 1.15, ease: EASE.swap, onUpdate: () => place(i) }, 0);
+          Object.assign(b, { at: "belt", n });
+        });
+        return tl;
       };
 
       let current: gsap.core.Timeline | null = null;
-      let visible = ScrollTrigger.isInViewport(root);
       const cycle = () => {
-        const tl = gsap.timeline({ onComplete: cycle, paused: !visible }).timeScale(SPEED);
-        judge(tl);
-        tl.to({}, { duration: 0.25 });
-        advance(tl);
-        tl.to({}, { duration: 0.55 });
-        current = tl;
+        const find = (at: Block["at"], n?: number) => state.findIndex((b) => b.at === at && (n === undefined || b.n === n));
+        const spare = find("out"), waiting = find("dock"), pad = find("belt", PAD), gate = find("belt", GATE), up = find("belt", LAST);
+        // every part of the line does its work at the same time, then the belt moves
+        const work = gsap.timeline();
+        if (pad >= 0 && state[pad].as === "card") work.add(generate(pad), 0);
+        if (gate >= 0 && state[gate].as !== "cleared") work.add(judge(gate), 0.15);
+        if (up >= 0) work.add(deploy(up, find("frame")), 0.3);
+        if (waiting >= 0) work.add(merge(waiting), 0.6);
+        else if (spare >= 0) {
+          work.add(capture(spare), 0.55);
+          if (state[spare].y) work.add(merge(spare), 1.4);
+        }
+        current = gsap.timeline({ onComplete: cycle, paused: !visible }).timeScale(SPEED);
+        current.add(work).add(advance(), "+=0.25").to({}, { duration: 0.55 });
       };
 
-      // start right away, so even a quick scroll sees the belt move; run only while the drawing is on screen
-      gsap.delayedCall(0.35, cycle);
+      // start right away, so even a quick scroll sees the line move; run only while the drawing is on screen
+      const start = gsap.delayedCall(0.35, cycle);
       ScrollTrigger.create({
         trigger: root,
         start: "top bottom",
         end: "bottom top",
         onToggle: (self) => {
           visible = self.isActive;
-          if (!current) return;
-          if (visible) current.resume();
-          else current.pause();
+          [current, ...bobs].forEach((a) => (visible ? a?.resume() : a?.pause()));
         },
       });
+
+      // the rounds are made as the loop goes, after this function has returned, so they are stopped here by hand
+      return () => {
+        start.kill();
+        current?.kill();
+        bobs.forEach((b) => b?.kill());
+      };
     },
-    { scope: svg },
+    { scope: svg, dependencies: [dock] },
   );
 
   return (
@@ -223,9 +437,14 @@ export function LaneAnimated({ className = "" }: { className?: string }) {
       focusable="false"
       style={{ overflow: "visible" }}
     >
+      <defs>
+        <clipPath id={clip}>
+          <polygon points={LANE.clip} />
+        </clipPath>
+      </defs>
       <IlloPaths paths={L.back} />
       <g>
-        <Blocks copy="behind" />
+        <Blocks blocks={blocks} copy="behind" clip={clip} />
       </g>
       <g data-scan="orange">
         <IlloPaths paths={L.scanOrange} />
@@ -234,7 +453,7 @@ export function LaneAnimated({ className = "" }: { className?: string }) {
         <IlloPaths paths={L.scanGreen} />
       </g>
       <g>
-        <Blocks copy="ahead" />
+        <Blocks blocks={blocks} copy="ahead" clip={clip} />
       </g>
       <g data-scan="orange">
         <IlloPaths paths={L.scanEdge} />
@@ -243,6 +462,20 @@ export function LaneAnimated({ className = "" }: { className?: string }) {
         <IlloPaths paths={L.scanEdgeGreen} />
       </g>
       <IlloPaths paths={L.front} />
+      <IlloPaths paths={L.frameFront} />
+      {/* the signs behind the docks face the viewer; the one whose request came in last is lit */}
+      {SIGNS.map(([x, y], k) => (
+        <g key={k} transform={`translate(${x} ${y})`}>
+          <g data-sign={k}>
+            <circle r={SIGN_R} fill="var(--illo-a)" stroke="var(--illo-edge)" strokeWidth={1.25} vectorEffect="non-scaling-stroke" />
+            <path d={SIGN_ICONS[k]} fill="var(--illo-edge)" transform={icon(16)} />
+            <g data-on opacity={k === dock ? 1 : 0}>
+              <circle r={SIGN_R} fill="var(--illo-edge)" stroke="var(--illo-edge)" strokeWidth={1.25} vectorEffect="non-scaling-stroke" />
+              <path d={SIGN_ICONS[k]} fill="var(--accent)" transform={icon(16)} />
+            </g>
+          </g>
+        </g>
+      ))}
     </svg>
   );
 }

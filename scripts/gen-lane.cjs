@@ -1,14 +1,17 @@
-// Builds src/components/illos/lane-data.ts: the hero lane drawing split into layers so the belt can move.
-// Matches David's edit of the hero drawing in Figma (frame 47:10773): opaque blocks, solid track with orange
-// rails, a denser scan plane, opaque near post and lintel, green checks on cleared blocks.
+// Builds src/components/illos/lane-data.ts: the hero lane drawing split into layers so its parts can move.
+// The track, the gate and the blocks are David's edit of the hero drawing in Figma (frame 47:10773): opaque blocks,
+// solid track with orange rails, a denser scan plane, opaque near post and lintel. The three request docks and their
+// signs, the build pad and the production frame were added in code on 22 December 2026 and are not in Figma yet
+// (see docs/agents/illustrations.md).
 // Run: node scripts/gen-lane.cjs
 const fs = require('fs');
 const path = require('path');
 const G = require('./illo-geometry.cjs');
-const { box, line, seg, face, floor, check, P, W } = G;
+const { box, slab, line, seg, face, floor, P, W, poly } = G;
 
 G.setS(4.4);
-const VIEWBOX = [-138, -140, 743, 447]; // same frame as the Illo/lane component, so the leader labels keep their places
+// 48 units wider on the left than the Figma frame (-138), for the docks; the rest of the frame is unchanged
+const VIEWBOX = [-186, -140, 791, 447];
 const OPAQUE = { hidden: false, sideOp: 1, sideOp2: 1, topOp: 1 };
 
 function layer(draw) {
@@ -17,73 +20,174 @@ function layer(draw) {
   return G.out.map(p => [p[0] || '', p[1], p[2] || '', p[3], p[4] ? 1 : 0, p[5]]);
 }
 
-// static, behind the blocks: floor, track, far post
+const TOP = 1.6; // the track's top
+// one block at world x 0..14 (moved by the animation), seated as in the Figma frame (fitted to its block positions)
+const PACKET = { x0: 0, y0: -3.5, s: 14, z0: 4.75, z1: 11.75 };
+// A block drawn at these coordinates looks seated on the track: this far back in x and y from where it is drawn.
+const SEAT = (PACKET.z0 - TOP) * Math.sqrt(0.75) / Math.SQRT1_2;
+
+// where a block rests, as the world x of its back edge: the build pad, under the gate, cleared, under the frame
+const SLOTS = [19, 57.75, 91.25, 128];
+// the three docks on the crossbar: a card sits between the rails (x -16..-2), at these offsets in y
+const DOCK = { x: -16 + SEAT, y: [-25, -PACKET.s / 2, 11].map(y => +(y + SEAT - PACKET.y0).toFixed(3)) };
+DOCK.y[1] = 0; // the middle dock is in line with the belt
+const LIFT = 33; // how far above the belt a deployed block sits
+
+// the track in plan: a crossbar (the docks) feeding the belt
+const END = 148; // where the belt stops, just past the lift
+const TRACK = [[-20, -29], [2, -29], [2, -11], [END, -11], [END, 11], [2, 11], [2, 29], [-20, 29]];
+// the signs stand on the floor behind the docks, one per dock
+const SIGN = { x: -23.5, y: DOCK.y.map(y => +(y + PACKET.y0 + PACKET.s / 2 - SEAT).toFixed(3)), z: 10, r: 13 };
+// the production frame: a floating plate with a hole the block comes up through
+const FRAME = (() => {
+  const x = SLOTS[3], { y0, s, z0 } = PACKET, gap = 0.25, bar = 4;
+  return { hx0: x - gap, hx1: x + s + gap, hy0: y0 - gap, hy1: y0 + s + gap, x0: x - gap - bar, x1: x + s + gap + bar, y0: y0 - gap - bar, y1: y0 + s + gap + bar, zb: z0 + LIFT + 1, zt: z0 + LIFT + 2.2 };
+})();
+
+// static, behind the blocks: floor, far post, track, signs, build pad, lift guides, far half of the frame
 const back = layer(() => {
-  floor(-10, -32, 160, 32, 10);
+  floor(-26, -32, END + 8, 32, 10, -10, -32);
   box(64, -26, 72, -20, 0, 40);
-  box(-4, -11, 154, 11, 0, 1.6, { top: 'track', topOp: 1, hidden: false });
-  line([[-2, -7, 1.6], [152, -7, 1.6]], 'accent', 1);
-  line([[-2, 7, 1.6], [152, 7, 1.6]], 'accent', 1);
+  slab(TRACK, 0, TOP, { top: 'track' });
+  // rails: round the crossbar, then down both sides of the belt
+  line([[-16, -25, TOP], [-2, -25, TOP], [-2, -7, TOP], [END - 2, -7, TOP]], 'accent', 1);
+  line([[END - 2, 7, TOP], [-2, 7, TOP], [-2, 25, TOP], [-16, 25, TOP]], 'accent', 1);
+  line([[-16, 25, TOP], [-16, -25, TOP]], 'accent', 1);
+  // where one dock ends and the next begins
+  for (const y of [-11, PACKET.y0 - SEAT, PACKET.y0 + PACKET.s - SEAT, 11]) line([[-16, y, TOP], [-2, y, TOP]], 'detail', W.detail);
+  // sign posts (the round signs themselves are drawn by the component, facing the viewer)
+  for (const y of SIGN.y) line([[SIGN.x, y, 0], [SIGN.x, y, SIGN.z]], 'line', W.line);
+  // the build pad: a wireframe the block rises into
+  {
+    const x0 = SLOTS[0], { y0, s, z0, z1 } = PACKET, x1 = x0 + s, y1 = y0 + s;
+    for (const [x, y] of [[x0, y0], [x0, y1], [x1, y1], [x1, y0]]) line([[x, y, z0], [x, y, z1]], 'detail', W.detail, .8);
+    seg([P(x0, y0, z1), P(x1, y0, z1), P(x1, y1, z1), P(x0, y1, z1), P(x0, y0, z1)], 'detail', W.detail, .8);
+    seg([P(x0, y0, z0), P(x1, y0, z0), P(x1, y1, z0), P(x0, y1, z0), P(x0, y0, z0)], 'detail', W.detail, .8);
+  }
+  // the lift: four guides from the belt up to the frame
+  {
+    const { hx0, hx1, hy0, hy1, zb } = FRAME;
+    for (const [x, y] of [[hx0, hy0], [hx0, hy1], [hx1, hy1], [hx1, hy0]]) line([[x, y, PACKET.z0], [x, y, zb]], 'detail', W.detail, .8);
+  }
+  // the frame's two far bars, and the hole's far walls
+  {
+    const { hx0, hx1, hy0, hy1, x0, x1, y0, y1, zb, zt } = FRAME;
+    face([P(hx0, hy0, zb), P(hx0, hy1, zb), P(hx0, hy1, zt), P(hx0, hy0, zt)], 'b', 1);
+    face([P(hx0, hy0, zb), P(hx1, hy0, zb), P(hx1, hy0, zt), P(hx0, hy0, zt)], 'b', 1);
+    face([P(x0, y0, zt), P(x1, y0, zt), P(x1, hy0, zt), P(hx0, hy0, zt), P(hx0, y1, zt), P(x0, y1, zt)], 'a', 1);
+    seg([P(x0, y1, zt), P(x0, y0, zt), P(x1, y0, zt)], 'edge', W.edge);
+    seg([P(hx0, hy1, zt), P(hx0, hy0, zt), P(hx1, hy0, zt)], 'line', W.line);
+    seg([P(hx0, hy1, zb), P(hx0, hy0, zb), P(hx1, hy0, zb)], 'detail', W.detail);
+    seg([P(hx0, hy0, zb), P(hx0, hy0, zt)], 'detail', W.detail);
+  }
 });
 
-// one block at world x 0..14 (moved along +x by the animation)
-const PACKET = { x0: 0, y0: -3.5, s: 14, z0: 4.75, z1: 11.75 }; // seated as in the Figma frame (fitted to its block positions)
-const packetBase = layer(() => {
-  const { x0, y0, s, z0, z1 } = PACKET;
-  box(x0, y0, x0 + s, y0 + s, z0, z1, OPAQUE);
+// the block, in three layers so it can lie flat as a request card and then rise: its sides, its top, its edges
+const { x0: X0, y0: Y0, s: SIDE, z0: Z0, z1: Z1 } = PACKET, X1 = X0 + SIDE, Y1 = Y0 + SIDE;
+const packetSides = layer(() => {
+  face([P(X1, Y0, Z0), P(X1, Y1, Z0), P(X1, Y1, Z1), P(X1, Y0, Z1)], 'b', 1);
+  face([P(X0, Y1, Z0), P(X1, Y1, Z0), P(X1, Y1, Z1), P(X0, Y1, Z1)], 'b', 1);
 });
-const packetRules = layer(() => {
-  const { x0, y0, s, z1 } = PACKET;
-  line([[x0 + 3, y0 + 4, z1], [x0 + s - 3, y0 + 4, z1]]);
-  line([[x0 + 3, y0 + 7.5, z1], [x0 + s - 6, y0 + 7.5, z1]]);
+const packetTop = layer(() => face([P(X0, Y0, Z1), P(X1, Y0, Z1), P(X1, Y1, Z1), P(X0, Y1, Z1)], 'a', 1));
+const packetEdges = layer(() => {
+  G.path(poly([P(X0, Y0, Z1), P(X1, Y0, Z1), P(X1, Y0, Z0), P(X1, Y1, Z0), P(X0, Y1, Z0), P(X0, Y1, Z1)]), 'edge', W.edge);
+  seg([P(X1, Y0, Z1), P(X1, Y1, Z1), P(X0, Y1, Z1)], 'line', W.line);
+  seg([P(X1, Y1, Z1), P(X1, Y1, Z0)], 'line', W.line);
 });
+// the outline of the top alone: the card's edge while the block lies flat
+const packetCard = layer(() => G.path(poly([P(X0, Y0, Z1), P(X1, Y0, Z1), P(X1, Y1, Z1), P(X0, Y1, Z1)]), 'edge', W.edge));
+// what is written on it: a request (two lines of text), then the code generated from it (three lines, two indented)
+const packetAsk = layer(() => {
+  line([[X0 + 3, Y0 + 4, Z1], [X1 - 3, Y0 + 4, Z1]]);
+  line([[X0 + 3, Y0 + 7.5, Z1], [X1 - 6, Y0 + 7.5, Z1]]);
+});
+const code = ink => {
+  line([[X0 + 2.5, Y0 + 3.5, Z1], [X0 + 8, Y0 + 3.5, Z1]], ink);
+  line([[X0 + 4.5, Y0 + 7, Z1], [X1 - 2.5, Y0 + 7, Z1]], ink);
+  line([[X0 + 4.5, Y0 + 10.5, Z1], [X0 + 9.5, Y0 + 10.5, Z1]], ink);
+};
+const packetCode = layer(() => code('line'));
 // the same block in orange: shown (pulsing) while it is held at the gate
 const packetHeld = layer(() => {
-  const { x0, y0, s, z0, z1 } = PACKET;
-  box(x0, y0, x0 + s, y0 + s, z0, z1, { accent: true, hidden: false });
-  line([[x0 + 3, y0 + 4, z1], [x0 + s - 3, y0 + 4, z1]], 'accent');
-  line([[x0 + 3, y0 + 7.5, z1], [x0 + s - 6, y0 + 7.5, z1]], 'accent');
+  box(X0, Y0, X1, Y1, Z0, Z1, { accent: true, hidden: false });
+  code('accent');
 });
-// once cleared: a soft green spot on the block's top, under the check badge that hovers above it
+// once cleared: a soft green spot on the block's top, under the badge that hovers above it
 const packetCheck = layer(() => {
-  const cx = PACKET.x0 + 7, cy = PACKET.y0 + 7, R = 3.2;
-  const ring = Array.from({ length: 40 }, (_, k) => { const a = (k / 40) * Math.PI * 2; return P(cx + R * Math.cos(a), cy + R * Math.sin(a), PACKET.z1); });
+  const cx = X0 + 7, cy = Y0 + 7, R = 3.2;
+  const ring = Array.from({ length: 40 }, (_, k) => { const a = (k / 40) * Math.PI * 2; return P(cx + R * Math.cos(a), cy + R * Math.sin(a), Z1); });
   face(ring, 'check', 0.5);
 });
 // where the badge sits: the centre of the block's top face, in viewBox units (the badge floats above this point)
-const BADGE = P(PACKET.x0 + 7, PACKET.y0 + 7, PACKET.z1).map(v => +v.toFixed(2));
+const BADGE = P(X0 + 7, Y0 + 7, Z1).map(v => +v.toFixed(2));
+// A block lying flat is the same block pushed down by its own height and cut off at the track: everything below the
+// front edges of its footprint is hidden. The polygon is in the block's own coordinates; 0.8 below the edges, so the
+// resting block's outline is not cut.
+const CLIP = (() => {
+  const l = P(X0, Y1, Z0), f = P(X1, Y1, Z0), r = P(X1, Y0, Z0), m = 0.8, out = 3;
+  return [[l[0] - out, -400], [l[0] - out, l[1] - out / 2 + m], [f[0], f[1] + m], [r[0] + out, r[1] - out / 2 + m], [r[0] + out, -400]].map(p => p.map(v => +v.toFixed(1)).join(',')).join(' ');
+})();
 
 // the scan plane (your rules), in orange and in green
 const scan = (fill, ink) => () => {
-  face([P(68, -20, 1.6), P(68, 20, 1.6), P(68, 20, 40), P(68, -20, 40)], fill, 0.75);
+  face([P(68, -20, TOP), P(68, 20, TOP), P(68, 20, 40), P(68, -20, 40)], fill, 0.75);
   for (let z = 8; z < 40; z += 6) line([[68, -20, z], [68, 20, z]], ink, W.detail, 0.55);
 };
 const scanOrange = layer(scan('accTop', 'accent'));
 const scanGreen = layer(scan('check', 'pass'));
-const scanEdge = layer(() => seg([P(68, -20, 1.6), P(68, 20, 1.6), P(68, 20, 40), P(68, -20, 40), P(68, -20, 1.6)], 'accent', W.line));
-const scanEdgeGreen = layer(() => seg([P(68, -20, 1.6), P(68, 20, 1.6), P(68, 20, 40), P(68, -20, 40), P(68, -20, 1.6)], 'pass', W.line));
+const scanEdge = layer(() => seg([P(68, -20, TOP), P(68, 20, TOP), P(68, 20, 40), P(68, -20, 40), P(68, -20, TOP)], 'accent', W.line));
+const scanEdgeGreen = layer(() => seg([P(68, -20, TOP), P(68, 20, TOP), P(68, 20, 40), P(68, -20, 40), P(68, -20, TOP)], 'pass', W.line));
 
-// static, in front: near post and lintel
+// static, in front of the blocks: near post and lintel
 const front = layer(() => {
   box(64, 20, 72, 26, 0, 40, { hidden: false, sideOp: 1, sideOp2: 1, topOp: 0.7 });
   box(64, -28, 72, 28, 40, 46, OPAQUE);
   for (const y of [-18, -10, -2, 6, 14]) line([[64, y, 46], [72, y, 46]], 'detail', W.detail);
 });
+// static, in front of the blocks: the frame's two near bars and its outer sides (a block in the hole stands behind them)
+const frameFront = layer(() => {
+  const { hx0, hx1, hy0, hy1, x0, x1, y0, y1, zb, zt } = FRAME, lap = 0.3;
+  face([P(x1, y0, zb), P(x1, y1, zb), P(x1, y1, zt), P(x1, y0, zt)], 'b', 1);
+  face([P(x0, y1, zb), P(x1, y1, zb), P(x1, y1, zt), P(x0, y1, zt)], 'b', 1);
+  face([P(hx0 - lap, hy1, zt), P(hx1, hy1, zt), P(hx1, hy0 - lap, zt), P(x1, hy0 - lap, zt), P(x1, y1, zt), P(hx0 - lap, y1, zt)], 'a', 1);
+  seg([P(x0, y1, zt), P(x0, y1, zb), P(x1, y1, zb), P(x1, y0, zb), P(x1, y0, zt)], 'edge', W.edge);
+  seg([P(x0, y1, zt), P(x1, y1, zt), P(x1, y0, zt)], 'line', W.line);
+  seg([P(x1, y1, zt), P(x1, y1, zb)], 'line', W.line);
+  seg([P(hx0, hy1, zt), P(hx1, hy1, zt), P(hx1, hy0, zt)], 'line', W.line);
+});
 
-// screen offset of one world unit along +x (the belt direction)
-const o = P(0, 0, 0), u = P(1, 0, 0);
-const unit = [+(u[0] - o[0]).toFixed(4), +(u[1] - o[1]).toFixed(4)];
+// screen offset of one world unit along each axis
+const o = P(0, 0, 0);
+const axis = v => [+(v[0] - o[0]).toFixed(4), +(v[1] - o[1]).toFixed(4)];
+const unit = { x: axis(P(1, 0, 0)), y: axis(P(0, 1, 0)), z: axis(P(0, 0, 1)) };
 
 // where things sit, as fractions of the frame (for the HTML leader labels)
 const frac = (x, y, z) => { const p = P(x, y, z); return [+((p[0] - VIEWBOX[0]) / VIEWBOX[2]).toFixed(4), +((p[1] - VIEWBOX[1]) / VIEWBOX[3]).toFixed(4)]; };
 
+const layers = { back, packetSides, packetTop, packetEdges, packetCard, packetAsk, packetCode, packetHeld, packetCheck, scanOrange, scanGreen, scanEdge, scanEdgeGreen, front, frameFront };
+
+// the parts that stay where they are drawn must fit the frame
+{
+  const fixed = [back, scanOrange, scanEdge, front, frameFront];
+  const pts = fixed.flat().flatMap(l => [...l[5].matchAll(/(-?\d+\.?\d*) (-?\d+\.?\d*)/g)].map(m => [+m[1], +m[2]]));
+  const xs = pts.map(q => q[0]), ys = pts.map(q => q[1]);
+  const b = [Math.min(...xs), Math.min(...ys), Math.max(...xs), Math.max(...ys)];
+  if (b[0] < VIEWBOX[0] || b[1] < VIEWBOX[1] || b[2] > VIEWBOX[0] + VIEWBOX[2] || b[3] > VIEWBOX[1] + VIEWBOX[3]) throw new Error('the lane does not fit its frame: ' + b.join(' '));
+}
+
 const data = {
   viewBox: VIEWBOX.join(' '), w: VIEWBOX[2], h: VIEWBOX[3], unit,
-  // rest positions on the belt (world x of each block's back edge); slot 2 is under the gate
-  slots: [6.5, 31.5, 57.75, 91.25, 121.5], gateSlot: 2, spawnX: -6, exitX: 150,
-  anchors: { in: frac(13, -7, 15), gate: frac(68, -28, 46), out: frac(127, 7, 15) },
+  // rest positions on the belt (world x of each block's back edge): the build pad, the gate, cleared, the lift
+  slots: SLOTS, gateSlot: 1,
+  // a request card appears on one of three docks (same x, these y), and a deployed block sits `lift` above the belt
+  dock: DOCK, lift: LIFT,
+  // how far a block is pushed down to lie flat as a card, and the cut that hides the rest of it (block coordinates)
+  rise: +(PACKET.z1 - PACKET.z0).toFixed(2), clip: CLIP,
+  // the centre of each dock's sign, in viewBox units, and its radius
+  signs: SIGN.y.map(y => { const p = P(SIGN.x, y, SIGN.z); return [+p[0].toFixed(1), +(p[1] - SIGN.r).toFixed(1)]; }), signR: SIGN.r,
+  anchors: { code: frac(SLOTS[0] + 7, PACKET.y0, PACKET.z1), gate: frac(68, -28, 46), prod: frac(FRAME.x1, FRAME.y0, FRAME.zt) },
   badge: BADGE,
-  layers: { back, packetBase, packetRules, packetHeld, packetCheck, scanOrange, scanGreen, scanEdge, scanEdgeGreen, front },
+  layers,
 };
 
 const file = path.join(__dirname, '..', 'src', 'components', 'illos', 'lane-data.ts');
@@ -91,4 +195,4 @@ fs.writeFileSync(file,
   '// Generated by scripts/gen-lane.cjs. Do not edit by hand.\n' +
   "import type { IlloPath } from './data';\n" +
   'export const LANE = ' + JSON.stringify(data) + ' as const satisfies { layers: Record<string, IlloPath[]> } & Record<string, unknown>;\n');
-console.log('unit', unit, 'anchors', JSON.stringify(data.anchors), Object.entries(data.layers).map(([k, v]) => k + ':' + v.length).join(' '));
+console.log('unit', JSON.stringify(unit), 'dock', JSON.stringify(DOCK), 'signs', JSON.stringify(data.signs), 'anchors', JSON.stringify(data.anchors), Object.entries(layers).map(([k, v]) => k + ':' + v.length).join(' '));
