@@ -17,7 +17,7 @@ export function AuthorAvatar({ name, size }: { name: string; size: number }) {
     >
       {company ? (
         // eslint-disable-next-line @next/next/no-img-element -- small brand SVG, nothing to optimise
-        <img src="/brand/nimzo-mark.svg" alt="" width={Math.round(size * 0.56)} height={Math.round(size * 0.56)} />
+        <img src="/brand/nimzo-mark-light.svg" alt="" width={Math.round(size * 0.56)} height={Math.round(size * 0.56)} />
       ) : (
         initials
       )}
@@ -28,7 +28,7 @@ export function AuthorAvatar({ name, size }: { name: string; size: number }) {
 /** Under the title: avatar, author, date and reading time. */
 export function Byline({ post, minutes }: { post: Post; minutes: number }) {
   return (
-    <div className="flex items-center gap-3">
+    <div className="flex items-center gap-1.5">
       <AuthorAvatar name={post.author} size={30} />
       <p className="flex flex-wrap items-baseline gap-x-2.5 gap-y-0.5 text-[14px] leading-[1.4]">
         <span className="font-medium text-fg">{post.author}</span>
@@ -46,14 +46,10 @@ export function Byline({ post, minutes }: { post: Post; minutes: number }) {
 
 /** The author, at the end of the article. `rule`: a hairline above it (not needed after the FAQ, which ends in one). */
 export function AuthorCard({ post, rule = true }: { post: Post; rule?: boolean }) {
-  const company = post.author === "Nimzo team";
   return (
-    <aside aria-label="About the author" className={`mt-14 flex items-start gap-5 ${rule ? "border-t border-line pt-10" : ""}`}>
+    <aside aria-label="About the author" className={`mt-14 flex items-center gap-2 ${rule ? "border-t border-line pt-10" : ""}`}>
       <AuthorAvatar name={post.author} size={64} />
-      <div className="min-w-0 pt-1.5">
-        <p className="text-[18px] font-medium leading-[1.3] tracking-[-0.01em] text-fg">{post.author}</p>
-        {company && <p className="mt-1 text-[14px] leading-[1.5] text-subtle">Cloud infrastructure factory with governance for platform teams</p>}
-      </div>
+      <p className="min-w-0 text-[18px] font-medium leading-[1.3] tracking-[-0.01em] text-fg">{post.author}</p>
     </aside>
   );
 }

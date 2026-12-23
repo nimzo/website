@@ -68,8 +68,8 @@ new text has no obvious accent, ask which words get it rather than guessing; whe
   FAQ) and Resources (Blog); "Built by the team behind Brainboard"; the illustrative-data line, on the home page
   only.
 - Nimzo is "a cloud infrastructure factory with governance" wherever the site says what it is: the footer tagline,
-  the home title and share image, the meta descriptions of the home page and the blog index, the author line under
-  blog articles, the first FAQ answer, the "What it is" rows of the Backstage and Checkov comparisons, and the "What it is" line of
+  the home title and share image, the meta descriptions of the home page and the blog index,
+  the first FAQ answer, the "What it is" rows of the Backstage and Checkov comparisons, and the "What it is" line of
   [product.md](product.md), which feeds the organisation description (structured data, `llms.txt`, the manifest).
   The copy owner settled this on 10 December 2026, after "Infrastructure governance" and "Infrastructure factory
   with governance" earlier that day. Do not change it without asking. One place is shorter, by the owner's own hand:

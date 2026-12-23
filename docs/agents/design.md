@@ -135,8 +135,9 @@ reflow; their card must keep that aspect or crop them deliberately.
 - **Below 1280px:** one column; no rails, no call-to-action card; the share links follow the article. The grid is
   `grid-cols-1` so long code lines scroll inside their block instead of widening the column (the page clips sideways
   overflow, so a too-wide column would be cut off, not scrolled).
-- **End of the article:** the FAQ (h2 "FAQ", the landing page's accordion), then the author card (`AuthorCard`; for
-  "Nimzo team" the avatar is the Nimzo mark).
+- **End of the article:** the FAQ (h2 "FAQ", the landing page's accordion), then the author card (`AuthorCard`: the
+  avatar with the name centred beside it, no tagline). For "Nimzo team" the avatar, here and in the byline, is
+  `nimzo-mark-light.svg`: the mark in the footer logo's colours, for light backgrounds.
 - **Read next:** a band across the page section, ruled by two hairlines 40px apart (`inset-x-0`), a mono label with
   an orange tick, and three related articles as cards (`PostCards`: bordered, square-cornered cards with a 16px gap,
   20px from 1024px; 3, 2 or 1 columns; date, title, author). The blog index lists every article with the same cards.
