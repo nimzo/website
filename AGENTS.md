@@ -17,7 +17,7 @@ request conflicts with a rule here, say so and ask before going ahead; do not qu
    | Anything that moves (scroll, load, hover, loops) | [docs/agents/motion.md](docs/agents/motion.md) |
    | The isometric line drawings | [docs/agents/illustrations.md](docs/agents/illustrations.md) |
    | The product mock-ups in "How it works" or the hero window | [docs/agents/mockups.md](docs/agents/mockups.md) |
-   | Deploying, moving the project, handing it over | [docs/agents/workflow.md](docs/agents/workflow.md) |
+   | Deploying, analytics, moving the project, handing it over | [docs/agents/workflow.md](docs/agents/workflow.md) |
    | Titles, descriptions, structured data, sitemap, feeds, llms.txt, share images, blog articles | [docs/agents/seo.md](docs/agents/seo.md) |
 | The waitlist form: what it asks, what it records, where sign-ups go | "The waitlist" in [docs/agents/product.md](docs/agents/product.md) and [docs/agents/workflow.md](docs/agents/workflow.md) |
 
@@ -60,9 +60,9 @@ Reduce motion). Animations only show their problems in motion: watch them, or re
 ## Map
 
 ```
-src/app/            layout.tsx (fonts, metadata defaults, the waitlist dialog), page.tsx (section order), globals.css
-                    (tokens, themes, deck layout, form fields), blog/ (index, articles, RSS), api/waitlist (the form
-                    posts here), robots, sitemap, manifest, llms.txt, share images, not-found
+src/app/            layout.tsx (fonts, metadata defaults, analytics, the waitlist dialog), page.tsx (section order),
+                    globals.css (tokens, themes, deck layout, form fields), blog/ (index, articles, RSS), api/waitlist
+                    (the form posts here), robots, sitemap, manifest, llms.txt, share images, not-found
 src/components/
   sections/         one file per page section, in page order: Nav, Hero, WorksWith, Statement, FastLane, Bento,
                     Faq, Closing, Footer; LaneRail is the page-long orange line; ResourcesMenu is the nav's

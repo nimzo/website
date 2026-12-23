@@ -29,6 +29,30 @@ with the waitlist form off.
    Vercel. Node.js 20 or newer.
 3. Every push to the production branch deploys. Run `npm run check` and `npm run check:layout` before pushing.
 
+## Analytics
+
+Three services, all loaded in `src/app/layout.tsx`. None of them sets a cookie.
+
+| Service | What it tells | How it is loaded |
+| --- | --- | --- |
+| Plausible | visits, and the waitlist form's two events | a script in the `<head>` |
+| Vercel Web Analytics | visits | a script in the `<head>`, on Vercel only |
+| Vercel Speed Insights | how fast the pages load for real visitors | the `@vercel/speed-insights` package, on Vercel only |
+
+- The two that count visits are plain scripts in the `<head>` because they must read the address before the `utm_*`
+  tags are taken out of it. Speed Insights does not need that, and its package reports all articles under one route,
+  `/blog/[slug]`.
+- Vercel's scripts exist only on Vercel. `process.env.VERCEL` keeps them out of a build made anywhere else, where they
+  would answer 404 and fail `check:layout`. They are served from the site's own address, and so is what they send, so
+  the Content Security Policy in `vercel.json` needs no entry for them.
+- Speed Insights was added on 22 December 2026, when the product owner asked for it. The results are on the project's
+  Speed Insights page in Vercel. Each measurement carries the page, the country, the kind of device, the system, the
+  browser and a device ID that Vercel changes every day; not the IP address.
+- A page load sends about five of its events. Vercel's free tier (as of December 2026) shows one score and takes
+  10,000 events over 30 days for the whole Vercel team; past that it stops collecting for at least 14 days, and the
+  site itself is not affected. If that happens, send only a share of the events with the component's `sampleRate`.
+  Speed Insights Plus, which shows each Core Web Vital, is paid: that is the owner's decision.
+
 ## The waitlist
 
 Every "Join the waitlist" button, and any other link to `/#join`, opens a form (`src/components/waitlist/`). The
@@ -95,9 +119,9 @@ reload they are gone.
 
 A browser never says whether a computer is a laptop or a desktop, nor its make. Deliberately not collected: anything
 that fingerprints a browser (canvas, fonts, graphics card, memory), precise location, cookies or any identifier
-stored on the device. Nothing is recorded for visitors who do not send the form, apart from the two anonymous
-Plausible events "Wait list opened" and "Wait list joined" (they carry the button's place, never a person; add them
-as goals in Plausible to see them).
+stored on the device. For visitors who do not send the form there is only what the analytics record (see "Analytics"
+above), which includes the form's two anonymous Plausible events, "Wait list opened" and "Wait list joined" (they
+carry the button's place, never a person; add them as goals in Plausible to see them).
 
 ### Limits
 

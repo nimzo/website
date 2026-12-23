@@ -1,3 +1,4 @@
+import { SpeedInsights } from "@vercel/speed-insights/next";
 import type { Metadata, Viewport } from "next";
 import { Geist, Geist_Mono, Instrument_Serif } from "next/font/google";
 import { WaitlistDialog } from "@/components/waitlist/WaitlistDialog";
@@ -53,6 +54,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         {children}
         {/* the waitlist form, opened by every "Join the waitlist" button on every page */}
         {waitlistOpen() && <WaitlistDialog />}
+        {/* how fast the pages load for real visitors (Vercel Speed Insights); like the insights script, only on Vercel */}
+        {process.env.VERCEL && <SpeedInsights />}
       </body>
     </html>
   );

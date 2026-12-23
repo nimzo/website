@@ -74,8 +74,9 @@ sign-ups a date, a place or a conversation, so copy must not promise one either.
   `src/lib/waitlist.ts`, the labels in `WaitlistDialog.tsx`.
 - **Recorded with each sign-up, without asking:** the button and the page it came from, the first page of the visit
   with its campaign tags, the address that led there, the IP address with the country and city it maps to, the kind
-  of device, its operating system and browser, screen size, time zone and language. Nothing is recorded about a
-  visitor who does not send the form, and nothing is stored on their device.
+  of device, its operating system and browser, screen size, time zone and language. A visitor who does not send the
+  form is only counted, and their page's speed measured, by the analytics, without a name or an IP address (see
+  "Analytics" in [workflow.md](workflow.md)). Nothing is stored on their device.
 - **The form does not say so.** Until 12 December 2026 a line above its button named what is kept. The product
   owner had it removed that day; what the site records did not change. Nothing on the site now tells a visitor what
   is recorded (see "Privacy policy" under the open questions). Do not put the line back, and do not record anything
@@ -91,7 +92,8 @@ sign-ups a date, a place or a conversation, so copy must not promise one either.
   policy page. Since 12 December 2026 the form does not say what is kept either (the owner removed its line), so
   nothing on the site tells a visitor that their IP address, location and device details are saved with their
   answers. Whether the site should say it, and where, is the owner's call. A policy page needs facts only the owner
-  has (the company's legal name, a contact for requests, how long sign-ups are kept): do not invent them.
+  has (the company's legal name, a contact for requests, how long sign-ups are kept): do not invent them. It would
+  also have to name the three analytics services.
 - **Waitlist choices:** the product owner set the form's eight questions, their labels and their order on 11
   December 2026, made every one required (the company question was dropped then), and made cloud a question with
   several answers. The choices under each question are still the draft written with the form, and the choices for
