@@ -53,16 +53,32 @@ there, it is not doing its job.
   1. A request card lands on one of three docks (a ticketing system, the IDE, a chat). The dock's sign lights up,
      and so do its name and icon on the "Request captured" chip. The card slides to the middle dock.
   2. On the build pad the card rises into a block while three lines of code are drawn on it.
-  3. Under the gate (your rules) a compliant block gets a green gate and a check badge. A block that breaks a rule
-     turns orange under a wrench badge and pulses while it is fixed; then the wrench turns over into the check and
-     the gate turns green. About one new block in three breaks a rule.
+  3. Under the gate a beam of light reads the block from top to bottom, and the gate gives its verdict. The gate's
+     chip ("Deterministic policy check") says it in words: the verdict's name lights and its tile lands like a
+     stamp.
+     - A compliant block: the gate turns green and a check badge comes up ("Passed").
+     - A block that breaks a rule is rejected: the gate turns red, the block is knocked back and a cross on red
+       comes up ("Rejected"). The rest of the line waits, so the rejection is the only thing moving. Then the
+       block is fixed where it stands ("Auto-fixed"): the gate goes back to orange, the block turns orange, and
+       the cross turns over into a wrench that works while the block's three lines of code are rubbed out and
+       written again. The beam reads the block a second time, the gate turns green and the wrench turns over into
+       the check ("Passed"): a fix goes through the same gate as everything else.
+
+     Every other new block breaks a rule, so a rejection comes round about every eight seconds. A rejection
+     stays 1.4s and a fix 1.5s (`REJECTED`, `FIXING`; about 1.1s each at the loop's speed): long enough to read
+     the word on the chip, so do not shorten them. The gate stays green until the belt moves: a cleared block
+     leaves through a green gate, which goes back to orange as the next block rides in.
   4. A cleared block is lifted through the production frame, the block that was there fades away, the check
      becomes a cloud and the next cloud's name lights on the "Deployed" chip.
 
   Starts at once (people scroll fast) and only runs while on screen; the hovering badges pause with it. The still
-  frame (reduced motion, no JavaScript) shows one block at each step: a request on a dock, generated code, a held
-  block under its wrench, a cleared block, a deployed block. The chips are the hero's (`Hero.tsx`); the drawing
-  finds them through `data-lane-*` attributes inside `[data-hero-stage]` and only changes their opacity.
+  frame (reduced motion, no JavaScript) shows one block at each step: a request on a dock, generated code, a block
+  under its wrench at the gate (whose chip says "Auto-fixed"), a cleared block, a deployed block. When it starts
+  to move, the gate first finishes that fix and then rejects the next block, so both are seen within eight
+  seconds of the page loading. The chips are the hero's (`Hero.tsx`); the drawing finds them through `data-lane-*`
+  attributes inside `[data-hero-stage]` and changes only their opacity, and the scale of a verdict's tile as it
+  lands. The request chip and the "Deployed" chip breathe (`data-float="chip"`, in Choreography); the gate's chip
+  stays still, or its leader would come apart from it.
   A `fromTo` or a `set` placed later in one of its timelines needs `immediateRender: false` (or a callback), or
   GSAP shows its start state the moment the round is built.
 - **Orange lane:** one line on the left guide from node 00 (statement) to the "How it works" stage, where the

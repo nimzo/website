@@ -1,21 +1,22 @@
 import Image from "next/image";
-import { Fragment } from "react";
+import { type CSSProperties, Fragment } from "react";
 import heroShot from "../../../public/shots/hero-threads.webp";
 import { LaneAnimated } from "@/components/illos/LaneAnimated";
 import { LANE } from "@/components/illos/lane-data";
-import { Icon } from "@/components/ui/Icon";
+import { Icon, type IconName } from "@/components/ui/Icon";
 import { Frame, Guides } from "@/components/ui/primitives";
 import { JoinButton } from "@/components/waitlist/JoinButton";
 
 /** Where the drawing sits in the 600 x 520 stage, in percent of the stage: its scale is the Figma frame's. */
 const ILLO = { left: 0.79, top: 16.35, width: 105.04 };
 /** A point of the drawing (a fraction of its frame, as in LANE.anchors), in percent of the stage. */
-const onStage = ([x, y]: readonly [number, number]) => ({
-  left: `${(ILLO.left + x * ILLO.width).toFixed(2)}%`,
-  top: `${(ILLO.top + y * ILLO.width * (LANE.h / LANE.w) * (600 / 520)).toFixed(2)}%`,
-});
+const point = ([x, y]: readonly [number, number]) => ({ left: ILLO.left + x * ILLO.width, top: ILLO.top + y * ILLO.width * (LANE.h / LANE.w) * (600 / 520) });
+const onStage = (at: readonly [number, number]) => {
+  const { left, top } = point(at);
+  return { left: `${left.toFixed(2)}%`, top: `${top.toFixed(2)}%` };
+};
 
-/** Where requests come from, each with the dock of the drawing it lands on, and where cleared code is deployed. */
+/** Where requests come from, each with the dock of the drawing it lands on. */
 const SOURCES = [
   { name: "Ticket", dock: 0 },
   { name: "IDE", dock: 1 },
@@ -23,22 +24,51 @@ const SOURCES = [
   { name: "Teams", dock: 2 },
 ];
 const DOCK_ICONS = ["ticket", "code", "chatCircleDots"] as const;
+/**
+ * What the gate does with a block, in the order a block that breaks a rule lives it. Each has its icon on a tile of
+ * its colour, the colour of the badge the drawing puts above that block: a cross on red, a wrench on orange, a check
+ * on green.
+ */
+const VERDICTS: readonly { name: string; verdict: string; icon: IconName; tile: string }[] = [
+  { name: "Rejected", verdict: "rejected", icon: "x", tile: "bg-block text-on-inverse" },
+  { name: "Auto-fixed", verdict: "fixed", icon: "wrench", tile: "bg-accent text-accent-on" },
+  { name: "Passed", verdict: "passed", icon: "shieldCheck", tile: "bg-pass text-on-inverse" },
+];
+/** Where cleared code is deployed. */
 const CLOUDS = ["AWS", "Azure", "Google Cloud"];
-/** The names lit before the drawing moves, and for good with reduced motion. */
-const LIT = { source: 2, cloud: 0 };
+/** The names lit before the drawing moves, and for good with reduced motion: there a block is being fixed at the gate. */
+const LIT = { source: 2, verdict: 1, cloud: 0 };
+
+/** The leader from the gate up to its chip is this long on the 600px stage; like the others it shrinks with the stage. */
+const GATE_LINE = 33;
+/**
+ * The two chips above the drawing end where the gate's leader ends. On a wide stage they sit side by side on the
+ * drawing, placed from the stage's bottom (`--chips`). A stage under 512px has no room for both in one row: they
+ * stack above it, and the stage is pulled up under them (`--tuck`) so the leader still meets the gate's chip.
+ */
+const TOP_CHIPS = (() => {
+  const gate = point(LANE.anchors.gate).top;
+  const line = GATE_LINE / 6;
+  return { "--chips": `calc(${(100 - gate).toFixed(2)}% + ${line.toFixed(2)}cqw)`, "--tuck": `${(line - (gate * 520) / 600).toFixed(2)}cqw` } as CSSProperties;
+})();
+
+const CHIP = "flex items-center gap-2.5 whitespace-nowrap rounded-[14px] border py-2.5 pl-2.5 pr-4 shadow-[0_18px_40px_-8px_rgb(41_26_13/0.1),0_2px_6px_rgb(41_26_13/0.06)]";
 
 /**
- * A leader label on the hero drawing: a dot at `at` (a point of the drawing), a line up from it and the text above.
- * `line` is the line's length on the 600px stage; it shrinks with the stage.
+ * A leader on the hero drawing: a dot at `at` (a point of the drawing) and a line up from it, with `text` above the
+ * line or, without one, the line running up under the chip that sits there. `line` is the line's length on the 600px
+ * stage; it shrinks with the stage.
  */
-function Leader({ at, line, text }: { at: readonly [number, number]; line: number; text: string }) {
+function Leader({ at, line, text }: { at: readonly [number, number]; line: number; text?: string }) {
   const length = `${(line / 6).toFixed(2)}cqw`;
   return (
     <div data-intro="label" aria-hidden className="absolute" style={onStage(at)}>
-      <span className="mono-label absolute left-0 -translate-x-1/2 whitespace-nowrap text-[10px] tracking-[0.1em] text-fg" style={{ bottom: `calc(${length} + 5px)` }}>
-        {text}
-      </span>
-      <span className="absolute bottom-0 left-0 w-px bg-line-strong" style={{ height: length }} />
+      {text && (
+        <span className="mono-label absolute left-0 -translate-x-1/2 whitespace-nowrap text-[10px] tracking-[0.1em] text-fg" style={{ bottom: `calc(${length} + 5px)` }}>
+          {text}
+        </span>
+      )}
+      <span className="absolute bottom-0 left-0 w-px bg-line-strong" style={{ height: text ? length : `calc(${length} + 2px)` }} />
       <span className="absolute -left-0.5 -top-0.5 size-[5px] rounded-full bg-fg" />
     </div>
   );
@@ -46,9 +76,10 @@ function Leader({ at, line, text }: { at: readonly [number, number]; line: numbe
 
 /**
  * A chip's second line: a list of names, one of them lit. The drawing moves the light: it finds the names of the
- * request sources and of the clouds by their attribute, and starts from the one marked `data-on` (see LaneAnimated).
+ * request sources, of what the gate says and of the clouds by their attribute, and starts from the one marked
+ * `data-on` (see LaneAnimated).
  */
-function Names({ names, lit, of }: { names: readonly { name: string; dock?: number }[]; lit: number; of: "source" | "cloud" }) {
+function Names({ names, lit, of }: { names: readonly { name: string; dock?: number; verdict?: string }[]; lit: number; of: "source" | "verdict" | "cloud" }) {
   return (
     <span className="flex text-[12px] leading-4 text-fg">
       {names.map((n, i) => (
@@ -56,6 +87,7 @@ function Names({ names, lit, of }: { names: readonly { name: string; dock?: numb
           {i > 0 && <span className="px-[0.4em] opacity-40">·</span>}
           <span
             data-lane-source={of === "source" ? "" : undefined}
+            data-lane-verdict={of === "verdict" ? n.verdict : undefined}
             data-lane-cloud={of === "cloud" ? "" : undefined}
             data-dock={n.dock}
             data-on={i === lit ? "" : undefined}
@@ -95,46 +127,65 @@ export function Hero() {
           </div>
 
           {/* the lane drawing */}
-          <div data-hero-stage className="@container relative mx-auto aspect-[600/520] w-full max-w-[600px] max-sm:mt-12">
-            <div data-intro="illo" className="absolute" style={{ left: `${ILLO.left}%`, top: `${ILLO.top}%`, width: `${ILLO.width}%` }}>
-              <LaneAnimated className="h-auto w-full" dock={SOURCES[LIT.source].dock} />
+          <div data-hero-stage className="@container relative mx-auto w-full max-w-[600px]" style={TOP_CHIPS}>
+            <div className="absolute bottom-[var(--chips)] left-[3%] right-0 z-10 flex items-start justify-between @max-lg:relative @max-lg:bottom-auto @max-lg:left-0 @max-lg:flex-col @max-lg:gap-2">
+              {/* where requests come from */}
+              <div data-intro="chip" data-float="chip" className={`${CHIP} border-line bg-card`}>
+                <span className="grid size-8 place-items-center rounded-[9px] bg-accent-soft text-accent-ink">
+                  {DOCK_ICONS.map((name, dock) => (
+                    <span key={name} data-lane-source-icon data-dock={dock} className={`col-start-1 row-start-1 ${dock === SOURCES[LIT.source].dock ? "" : "opacity-0"}`}>
+                      <Icon name={name} size={18} />
+                    </span>
+                  ))}
+                </span>
+                <span className="flex flex-col">
+                  <span className="text-[13px] font-medium leading-[17px] text-fg">Request captured</span>
+                  <Names names={SOURCES} lit={LIT.source} of="source" />
+                </span>
+              </div>
+              {/* what the gate does with a block: the one dark chip, tied to the gate by a leader (so it does not float as the other two do) */}
+              <div data-intro="chip" data-theme="graphite" className={`${CHIP} border-[#34302c] bg-black @max-lg:self-end`}>
+                {/* the tiles keep the light theme's colours, which tell red from orange on black */}
+                <span data-theme="paper" className="grid size-8">
+                  {VERDICTS.map((v, i) => (
+                    <span
+                      key={v.verdict}
+                      data-lane-verdict-icon={v.verdict}
+                      className={`col-start-1 row-start-1 grid place-items-center rounded-[9px] ${v.tile} ${i === LIT.verdict ? "" : "opacity-0"}`}
+                    >
+                      <Icon name={v.icon} size={18} />
+                    </span>
+                  ))}
+                </span>
+                <span className="flex flex-col">
+                  <span className="text-[13px] font-medium leading-[17px] text-fg">Deterministic policy check</span>
+                  <Names names={VERDICTS} lit={LIT.verdict} of="verdict" />
+                </span>
+              </div>
             </div>
-            <Leader at={LANE.anchors.code} line={40} text="Code" />
-            <Leader at={LANE.anchors.gate} line={34} text="Your rules" />
-            <Leader at={LANE.anchors.prod} line={70} text="Production" />
 
-            {/* where requests come from: above the stage on a phone, where the drawing leaves it no room */}
-            <div
-              data-intro="chip"
-              data-float="chip"
-              data-theme="graphite"
-              className="absolute left-[3%] top-[2.9%] flex items-center gap-2.5 whitespace-nowrap rounded-[14px] border border-[#34302c] bg-black py-2.5 pl-2.5 pr-4 shadow-[0_18px_40px_-8px_rgb(41_26_13/0.1),0_2px_6px_rgb(41_26_13/0.06)] max-sm:-top-12 max-sm:left-0"
-            >
-              <span className="grid size-8 place-items-center rounded-[9px] bg-[#512715] text-accent">
-                {DOCK_ICONS.map((name, dock) => (
-                  <span key={name} data-lane-source-icon data-dock={dock} className={`col-start-1 row-start-1 ${dock === SOURCES[LIT.source].dock ? "" : "opacity-0"}`}>
-                    <Icon name={name} size={18} />
-                  </span>
-                ))}
-              </span>
-              <span className="flex flex-col">
-                <span className="text-[13px] font-medium leading-[17px] text-fg">Request captured</span>
-                <Names names={SOURCES} lit={LIT.source} of="source" />
-              </span>
-            </div>
-            {/* where cleared code goes */}
-            <div
-              data-intro="chip"
-              data-float="chip"
-              className="absolute right-0 top-[82.7%] flex items-center gap-2.5 whitespace-nowrap rounded-[14px] border border-line bg-card py-2.5 pl-2.5 pr-4 shadow-[0_18px_40px_-8px_rgb(41_26_13/0.1),0_2px_6px_rgb(41_26_13/0.06)] max-sm:bottom-0 max-sm:top-auto"
-            >
-              <span className="grid size-8 place-items-center rounded-[9px] bg-pass-soft text-pass">
-                <Icon name="cloudCheck" size={18} />
-              </span>
-              <span className="flex flex-col">
-                <span className="text-[13px] font-medium leading-[17px] text-fg">Deployed</span>
-                <Names names={CLOUDS.map((name) => ({ name }))} lit={LIT.cloud} of="cloud" />
-              </span>
+            <div className="relative aspect-[600/520] @max-lg:mt-[var(--tuck)]">
+              <div data-intro="illo" className="absolute" style={{ left: `${ILLO.left}%`, top: `${ILLO.top}%`, width: `${ILLO.width}%` }}>
+                <LaneAnimated className="h-auto w-full" dock={SOURCES[LIT.source].dock} />
+              </div>
+              <Leader at={LANE.anchors.code} line={40} text="Code" />
+              <Leader at={LANE.anchors.gate} line={GATE_LINE} />
+              <Leader at={LANE.anchors.prod} line={70} text="Production" />
+
+              {/* where cleared code goes: in the corner of a small stage, where it would hang below it */}
+              <div
+                data-intro="chip"
+                data-float="chip"
+                className={`${CHIP} absolute right-0 top-[82.7%] border-line bg-card @max-sm:bottom-0 @max-sm:top-auto`}
+              >
+                <span className="grid size-8 place-items-center rounded-[9px] bg-pass-soft text-pass">
+                  <Icon name="cloudCheck" size={18} />
+                </span>
+                <span className="flex flex-col">
+                  <span className="text-[13px] font-medium leading-[17px] text-fg">Deployed</span>
+                  <Names names={CLOUDS.map((name) => ({ name }))} lit={LIT.cloud} of="cloud" />
+                </span>
+              </div>
             </div>
           </div>
         </div>

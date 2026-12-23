@@ -6,6 +6,7 @@ const INK: Record<string, string> = {
   detail: "var(--illo-detail)",
   accent: "var(--accent)",
   pass: "var(--pass)",
+  block: "var(--block)",
 };
 const FILL: Record<string, string> = {
   a: "var(--illo-a)",
@@ -17,6 +18,7 @@ const FILL: Record<string, string> = {
   hole: "var(--illo-hole)",
   track: "var(--illo-track)",
   check: "var(--illo-check)",
+  block: "var(--block)",
 };
 
 /** Draws generated path tuples in the page theme. */

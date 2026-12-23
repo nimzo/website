@@ -60,9 +60,9 @@ export function Choreography() {
           .fromTo(intro("label"), { y: 6, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: DUR.short, stagger: STAGGER.base }, 1.15)
           .fromTo(intro("window"), { y: 140, rotateX: 9, autoAlpha: 0, transformOrigin: "50% 0%" }, { y: 0, rotateX: 0, autoAlpha: 1, duration: 1.7, ease: EASE.expo }, 0.55);
 
-        // idle: the chips breathe, free-floating orange parts hover
+        // idle: the chips breathe (not the gate's, which a leader ties to the gate), free-floating orange parts hover
         tl.add(() => {
-          intro("chip").forEach((c, i) =>
+          $$('[data-intro="chip"][data-float="chip"]').forEach((c, i) =>
             gsap.to(c, { y: i ? 6 : -6, duration: 3.2 + i * 0.6, ease: EASE.drift, repeat: -1, yoyo: true }),
           );
         });

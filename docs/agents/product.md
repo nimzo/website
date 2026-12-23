@@ -115,10 +115,12 @@ sign-ups a date, a place or a conversation, so copy must not promise one either.
   if safe, or fixes it if needed". On 22 December 2026 the owner asked for the hero drawing to show the same
   story: requests captured from a ticketing system, the IDE, or Slack or Teams; code generated, then scanned;
   passed code deployed to cloud providers, and failed code fixed. The drawing's chips now name those sources, and
-  AWS, Azure and Google Cloud as where code is deployed (see "Hero drawing" in [copy.md](copy.md)). The "Nothing
-  to migrate." card and
-  `llms.txt` still name the two tools, and the OPA comparison still says Nimzo checks Terraform and OpenTofu changes
-  only.
+  AWS, Azure and Google Cloud as where code is deployed (see "Hero drawing" in [copy.md](copy.md)). Later that day
+  the owner asked for the drawing to highlight the deterministic policy enforcement and to show non-compliant code
+  being rejected and auto-fixed: the gate's chip says "Deterministic policy check", and a rejected block is fixed
+  and then read by the same gate again before it passes. That second reading is principle 1 above, drawn: the gate
+  decides, the fix does not. The "Nothing to migrate." card and `llms.txt` still name the two tools, and the OPA
+  comparison still says Nimzo checks Terraform and OpenTofu changes only.
   "What it is" and "How it works" above still describe the pull request check on Terraform and OpenTofu stacks only.
   Keep the owner's wording where it is, and do not repeat these claims on other pages until this file is rewritten
   with the owner.

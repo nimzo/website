@@ -17,8 +17,19 @@ const LAST = SLOTS.length - 1;
 const AHEAD_FROM = 54;
 /** A block lying flat as a request card is drawn this far down (viewBox units): its own height. */
 const FLAT = -LANE.rise * U.z[1];
-/** Which new blocks break a rule: about one in three, irregular enough not to feel like a metronome. */
-const PATTERN = [false, true, false, false, true, false, true, false];
+/** How far down the gate's beam sweeps to read a block (viewBox units). */
+const BEAM = -LANE.beam * U.z[1];
+/**
+ * Which new blocks break a rule: every other one, so someone who looks for a few seconds sees a block rejected and
+ * fixed, and the block after it pass untouched.
+ */
+const PATTERN = [true, false];
+/** At the gate, in seconds: the beam reads a block, a rejected block stays rejected, its fix is made. */
+const READ = 0.45;
+const REJECTED = 1.4;
+const FIXING = 1.5;
+/** How far a rejected block is knocked back from the gate, in world units. */
+const KNOCK = 3.2;
 
 /*
  * Phosphor Bold paths (256 grid) for the round signs and badges. The page's other icons are Phosphor Light
@@ -36,10 +47,12 @@ const SIGN_ICONS = [ICON.ticket, ICON.code, ICON.chat];
 /** Places a 256-grid icon, `size` viewBox units wide, around the origin. */
 const icon = (size: number) => `translate(${-size / 2} ${-size / 2}) scale(${size / 256})`;
 
-/** What the badge above a block says: its fix is under way, it is cleared, it is deployed. */
-type Face = "fix" | "check" | "cloud";
+/** What the badge above a block says: it is rejected, its fix is under way, it is cleared, it is deployed. */
+type Face = "reject" | "fix" | "check" | "cloud";
 /** The colour of each face, which its soft shadow takes too. */
-const TINT: Record<Face, string> = { fix: "var(--accent)", check: "var(--pass)", cloud: "var(--pass)" };
+const TINT: Record<Face, string> = { reject: "var(--block)", fix: "var(--accent)", check: "var(--pass)", cloud: "var(--pass)" };
+/** What the gate's chip in the hero says: the names it lists are marked with these (see Hero.tsx). */
+type Verdict = "rejected" | "fixed" | "passed";
 
 type Block = {
   /** Where it is: on a dock, on the belt, up in the production frame, or out of the picture. */
@@ -54,13 +67,14 @@ type Block = {
 
 /**
  * The still frame: a block deployed, one cleared, one held at the gate while it is fixed, one whose code has just
- * been generated, a request waiting on a dock, and a spare out of the picture.
+ * been generated, a request waiting on a dock, and a spare out of the picture. The generated one breaks a rule too,
+ * so the first thing the gate does once it moves is finish a fix, and the second is reject a block.
  */
 const still = (dock: number): Block[] => [
   { at: "frame", n: 0, as: "cleared", blocked: false },
   { at: "belt", n: LAST - 1, as: "cleared", blocked: false },
   { at: "belt", n: GATE, as: "held", blocked: true },
-  { at: "belt", n: PAD, as: "code", blocked: false },
+  { at: "belt", n: PAD, as: "code", blocked: true },
   { at: "dock", n: dock, as: "card", blocked: false },
   { at: "out", n: 0, as: "card", blocked: false },
 ];
@@ -73,7 +87,10 @@ const spot = (b: Block): { x: number; y: number; z: number } =>
   : { x: DOCK.x, y: 0, z: 0 };
 const shift = (x: number, y = 0, z = 0) =>
   `translate(${(U.x[0] * x + U.y[0] * y + U.z[0] * z).toFixed(2)} ${(U.x[1] * x + U.y[1] * y + U.z[1] * z).toFixed(2)})`;
-/** The badge a block has: a wrench while it is fixed, a check once cleared, a cloud once deployed. */
+/**
+ * The badge a block rests under: a wrench while it is fixed, a check once cleared, a cloud once deployed. The cross
+ * of a rejection only shows in motion.
+ */
 const faceOf = (b: Block): Face | null => (b.as === "held" ? "fix" : b.as !== "cleared" ? null : b.at === "frame" ? "cloud" : "check");
 
 function BlockArt({ b, clip }: { b: Block; clip: string }) {
@@ -102,6 +119,9 @@ function BlockArt({ b, clip }: { b: Block; clip: string }) {
           </g>
           <g data-part="held" opacity={b.as === "held" ? 1 : 0}>
             <IlloPaths paths={L.packetHeld} />
+            <g data-part="heldCode">
+              <IlloPaths paths={L.packetHeldCode} />
+            </g>
           </g>
           <g data-part="spot" opacity={b.as === "cleared" ? 1 : 0}>
             <IlloPaths paths={L.packetCheck} />
@@ -116,9 +136,22 @@ function BlockArt({ b, clip }: { b: Block; clip: string }) {
               data-bob
               style={{ "--badge-tint": TINT[face ?? "check"], filter: "drop-shadow(0 4px 5px color-mix(in srgb, var(--badge-tint) 28%, transparent))" } as CSSProperties}
             >
+              <g data-face="reject" opacity={face === "reject" ? 1 : 0}>
+                <circle r={15} fill="var(--block)" stroke="var(--block)" strokeWidth={1.25} vectorEffect="non-scaling-stroke" />
+                <path
+                  d="M-5.4 -5.4 L5.4 5.4 M5.4 -5.4 L-5.4 5.4"
+                  fill="none"
+                  stroke="var(--illo-a)"
+                  strokeWidth={2.2}
+                  strokeLinecap="round"
+                  vectorEffect="non-scaling-stroke"
+                />
+              </g>
               <g data-face="fix" opacity={face === "fix" ? 1 : 0}>
                 <circle r={15} fill="var(--accent)" stroke="var(--accent-ink)" strokeWidth={1.25} vectorEffect="non-scaling-stroke" />
-                <path d={ICON.wrench} fill="var(--accent-on)" transform={icon(17)} />
+                <g data-wrench>
+                  <path d={ICON.wrench} fill="var(--accent-on)" transform={icon(17)} />
+                </g>
               </g>
               <g data-face="check" opacity={face === "check" ? 1 : 0}>
                 <circle r={15} fill="var(--illo-check)" stroke="var(--pass)" strokeWidth={1.25} vectorEffect="non-scaling-stroke" />
@@ -159,13 +192,16 @@ function Blocks({ blocks, copy, clip }: { blocks: Block[]; copy: "behind" | "ahe
 /**
  * The hero drawing, alive. A request card lands on one of three docks (a ticketing system, the IDE, a chat), slides
  * to the middle and rides to the build pad, where it rises into a block as its code is written. The block rides into
- * the gate (your rules). A compliant block gets a green gate and a check. A block that breaks a rule is held: it
- * turns orange under a wrench while it is fixed, then the gate turns green and the wrench turns over into a check.
- * Cleared blocks ride on and are lifted into the production frame, where the check becomes a cloud.
+ * the gate (your rules), where a beam reads it. A compliant block gets a green gate and a check. A block that breaks
+ * a rule is rejected: the gate turns red, the block is knocked back and a cross comes up. Then it is fixed where it
+ * stands: it turns orange under a wrench while its code is written again, the beam reads it a second time, the gate
+ * turns green and the wrench turns over into a check. Cleared blocks ride on and are lifted into the production
+ * frame, where the check becomes a cloud.
  *
- * `dock` is the dock the still frame's request waits on. The hero's chips name the sources and the clouds
- * (`[data-lane-source]` with a `data-dock`, `[data-lane-source-icon]` with a `data-dock`, `[data-lane-cloud]`, all
- * inside `[data-hero-stage]`); the lit one follows the drawing, starting from the one marked `data-on`.
+ * `dock` is the dock the still frame's request waits on. The hero's chips name the sources, what the gate says and
+ * the clouds (`[data-lane-source]` with a `data-dock`, `[data-lane-source-icon]` with a `data-dock`,
+ * `[data-lane-verdict]` and `[data-lane-verdict-icon]` with "rejected", "fixed" or "passed", `[data-lane-cloud]`,
+ * all inside `[data-hero-stage]`); the lit one follows the drawing, starting from the one marked `data-on`.
  * Runs only while on screen; still frame with reduced motion.
  */
 export function LaneAnimated({ className = "", dock = 2 }: { className?: string; dock?: number }) {
@@ -184,6 +220,8 @@ export function LaneAnimated({ className = "", dock = 2 }: { className?: string;
       const inside = (i: number, sel: string) => copies[i].flatMap((c) => Array.from(c.querySelectorAll<SVGElement>(sel)));
       const orange = root.querySelectorAll("[data-scan='orange']");
       const green = root.querySelectorAll("[data-scan='green']");
+      const red = root.querySelectorAll("[data-scan='red']");
+      const beam = root.querySelectorAll("[data-scan='beam']");
       let visible = ScrollTrigger.isInViewport(root);
       let spawned = 0;
 
@@ -242,6 +280,8 @@ export function LaneAnimated({ className = "", dock = 2 }: { className?: string;
         gsap.set(part(i, "code"), { opacity: b.as === "code" || b.as === "cleared" ? 1 : 0 });
         gsap.set(inside(i, "[data-part='code'] path"), { opacity: 1, drawSVG: "100%" });
         gsap.set(part(i, "held"), { opacity: b.as === "held" ? 1 : 0 });
+        gsap.set(inside(i, "[data-part='heldCode'] path"), { drawSVG: "100%" });
+        gsap.set(inside(i, "[data-wrench]"), { rotation: 0, svgOrigin: "0 0" });
         gsap.set(part(i, "spot"), { opacity: b.as === "cleared" ? 1 : 0 });
         gsap.set(part(i, "badge"), { opacity: face ? 1 : 0 });
         gsap.set(inside(i, "[data-pop]"), { scale: 1, y: 0, svgOrigin: "0 0" });
@@ -257,6 +297,8 @@ export function LaneAnimated({ className = "", dock = 2 }: { className?: string;
       const hooks = (sel: string) => (stage ? Array.from(stage.querySelectorAll<HTMLElement>(sel)) : []);
       const names = hooks("[data-lane-source]");
       const icons = hooks("[data-lane-source-icon]");
+      const verdicts = hooks("[data-lane-verdict]");
+      const verdictIcons = hooks("[data-lane-verdict-icon]");
       const clouds = hooks("[data-lane-cloud]");
       const signs = SIGNS.map((_, k) => root.querySelector<SVGGElement>(`[data-sign="${k}"]`)!);
       const lit = (els: HTMLElement[]) => Math.max(0, els.findIndex((el) => el.dataset.on !== undefined));
@@ -264,7 +306,7 @@ export function LaneAnimated({ className = "", dock = 2 }: { className?: string;
       const faint = (els: HTMLElement[], on: number) => (els.length > 1 ? +getComputedStyle(els[on ? 0 : 1]).opacity : 1);
       let source = lit(names);
       let cloud = lit(clouds);
-      const FAINT = { source: faint(names, source), cloud: faint(clouds, cloud) };
+      const FAINT = { source: faint(names, source), verdict: faint(verdicts, lit(verdicts)), cloud: faint(clouds, cloud) };
       let lastDock = dock;
       /** The dock the next request lands on: the one the next name on the chip belongs to, or the docks in turn. */
       const nextDock = () => {
@@ -279,11 +321,24 @@ export function LaneAnimated({ className = "", dock = 2 }: { className?: string;
         signs.forEach((el, n) => tl.to(el.querySelector("[data-on]"), { opacity: n === k ? 1 : 0, ...swap }, at));
         tl.fromTo(signs[k], { scale: 0.8, svgOrigin: "0 0" }, { scale: 1, duration: DUR.short, ease: EASE.pop, immediateRender: false }, at);
       };
+      /**
+       * Lights what the gate says on its chip, and that verdict's icon, which lands like a stamp. Quicker than the
+       * names of the other chips: the word comes with the gate's colour, not after it.
+       */
+      const say = (tl: gsap.core.Timeline, verdict: Verdict, at: gsap.Position) => {
+        const now = { duration: DUR.micro, ease: EASE.enter };
+        verdicts.forEach((el) => tl.to(el, { opacity: el.dataset.laneVerdict === verdict ? 1 : FAINT.verdict, ...now }, at));
+        verdictIcons.forEach((el) => {
+          const on = el.dataset.laneVerdictIcon === verdict;
+          tl.to(el, { opacity: +on, ...now }, at);
+          if (on) tl.fromTo(el, { scale: 0.8 }, { scale: 1, duration: DUR.short, ease: EASE.pop, immediateRender: false }, at);
+        });
+      };
 
       // start from the still frame, whatever an earlier run left behind
       state.forEach((_, i) => dress(i));
       gsap.set(orange, { opacity: 1 });
-      gsap.set(green, { opacity: 0 });
+      gsap.set([green, red, beam], { opacity: 0 });
 
       // 1. a request is captured: a card lands on a dock, and that dock's sign and its name on the chip light up...
       const capture = (i: number) => {
@@ -321,31 +376,60 @@ export function LaneAnimated({ className = "", dock = 2 }: { className?: string;
         return tl;
       };
 
-      // 3. the block under the gate is judged, and fixed if it breaks a rule
+      // 3. the gate reads the block under it and gives its verdict: the same code always gets the same one
+      const sweep = (tl: gsap.core.Timeline, at: number) => {
+        tl.fromTo(beam, { y: 0 }, { y: BEAM, duration: READ, ease: EASE.swap, immediateRender: false }, at)
+          .to(beam, { opacity: 1, duration: 0.1, ease: EASE.enter }, at)
+          .to(beam, { opacity: 0, duration: 0.12, ease: EASE.leave }, at + READ - 0.1);
+      };
       const judge = (i: number) => {
         const b = state[i];
         const tl = gsap.timeline();
-        // when the gate turns green
-        let t = 0;
+        /** When the gate lets the block through. */
+        let pass = READ;
         if (b.blocked) {
-          // it is held, in orange, under a wrench; the still frame starts there, and stays there while the page fades in
-          if (b.as === "held") t = 0.6;
-          else {
-            tl.to(part(i, "code"), { opacity: 0, duration: DUR.micro }, 0).to(part(i, "held"), { opacity: 1, duration: DUR.micro, ease: EASE.enter }, 0);
-            popBadge(tl, i, "fix", 0.1);
-            t = 0.3;
+          // the still frame starts in the middle of a fix, and stays there while the page fades in
+          let fix = 0.6;
+          if (b.as !== "held") {
+            // rejected: the gate turns red, the block is knocked back and a cross comes up
+            sweep(tl, 0);
+            tl.to(red, { opacity: 1, duration: DUR.micro, ease: EASE.enter }, READ)
+              .to(orange, { opacity: 0, duration: DUR.micro, ease: EASE.enter }, READ)
+              .to(b, { x: SLOTS[GATE] - KNOCK, duration: 0.14, ease: EASE.leave, onUpdate: () => place(i) }, READ)
+              .to(b, { x: SLOTS[GATE], duration: DUR.short, ease: EASE.pop, onUpdate: () => place(i) }, READ + 0.14);
+            popBadge(tl, i, "reject", READ);
+            say(tl, "rejected", READ);
+            // then fixed where it stands: the gate goes back to reading, and the block turns orange under a wrench
+            fix = READ + REJECTED;
+            tl.to(orange, { opacity: 1, duration: DUR.micro, ease: EASE.enter }, fix)
+              .to(red, { opacity: 0, duration: DUR.micro, ease: EASE.enter }, fix)
+              .to(part(i, "code"), { opacity: 0, duration: DUR.micro }, fix)
+              .to(part(i, "held"), { opacity: 1, duration: DUR.micro, ease: EASE.enter }, fix);
+            flipBadge(tl, i, "fix", fix);
+            say(tl, "fixed", fix);
           }
-          // it pulses while the fix is made, then it is itself again and the wrench turns over into a check
-          tl.to(part(i, "held"), { opacity: 0.35, duration: 0.45, ease: EASE.drift, repeat: 2, yoyo: true }, t);
-          t += 1.35;
-          tl.to(part(i, "held"), { opacity: 0, duration: 0.35, ease: EASE.leave }, t).to(part(i, "code"), { opacity: 1, duration: 0.35, ease: EASE.enter }, t);
-          flipBadge(tl, i, "check", t);
-        } else popBadge(tl, i, "check", 0.25);
-        tl.to(green, { opacity: 1, duration: 0.35, ease: EASE.enter }, t)
-          .to(orange, { opacity: 0, duration: 0.35, ease: EASE.enter }, t)
-          .to(part(i, "spot"), { opacity: 1, duration: DUR.short, ease: EASE.enter }, t + 0.2)
-          .to(green, { opacity: 0, duration: DUR.short, ease: EASE.swap }, t + 1.3)
-          .to(orange, { opacity: 1, duration: DUR.short, ease: EASE.swap }, t + 1.3);
+          // the wrench works while the block's code is rubbed out and written again, line by line
+          const lines = inside(i, "[data-part='heldCode'] path");
+          const perCopy = lines.length / copies[i].length;
+          lines.forEach((line, n) => {
+            const at = fix + 0.3 + (n % perCopy) * 0.3;
+            tl.to(line, { drawSVG: "0%", duration: 0.18, ease: EASE.leave }, at).to(line, { drawSVG: "100%", duration: 0.34, ease: "power2.inOut" }, at + 0.2);
+          });
+          tl.to(inside(i, "[data-wrench]"), { rotation: -24, svgOrigin: "0 0", duration: 0.3, ease: EASE.drift, repeat: 3, yoyo: true }, fix + 0.25);
+          // the fix goes through the same gate: read again, and this time it passes
+          sweep(tl, fix + FIXING);
+          pass = fix + FIXING + READ;
+          tl.to(part(i, "held"), { opacity: 0, duration: 0.35, ease: EASE.leave }, pass).to(part(i, "code"), { opacity: 1, duration: 0.35, ease: EASE.enter }, pass);
+          flipBadge(tl, i, "check", pass);
+        } else {
+          sweep(tl, 0);
+          popBadge(tl, i, "check", pass);
+        }
+        // the gate stays green until the belt moves (see advance)
+        tl.to(green, { opacity: 1, duration: 0.35, ease: EASE.enter }, pass)
+          .to(orange, { opacity: 0, duration: 0.35, ease: EASE.enter }, pass)
+          .to(part(i, "spot"), { opacity: 1, duration: DUR.short, ease: EASE.enter }, pass + 0.2);
+        say(tl, "passed", pass);
         b.as = "cleared";
         return tl;
       };
@@ -383,6 +467,8 @@ export function LaneAnimated({ className = "", dock = 2 }: { className?: string;
           tl.to(b, { x: SLOTS[n], y: 0, duration: 1.15, ease: EASE.swap, onUpdate: () => place(i) }, 0);
           Object.assign(b, { at: "belt", n });
         });
+        // the cleared block leaves through a green gate, which goes back to reading as the next one rides in
+        tl.to(orange, { opacity: 1, duration: DUR.short, ease: EASE.swap }, 0.45).to(green, { opacity: 0, duration: DUR.short, ease: EASE.swap }, 0.45);
         return tl;
       };
 
@@ -390,15 +476,18 @@ export function LaneAnimated({ className = "", dock = 2 }: { className?: string;
       const cycle = () => {
         const find = (at: Block["at"], n?: number) => state.findIndex((b) => b.at === at && (n === undefined || b.n === n));
         const spare = find("out"), waiting = find("dock"), pad = find("belt", PAD), gate = find("belt", GATE), up = find("belt", LAST);
-        // every part of the line does its work at the same time, then the belt moves
+        // every part of the line does its work at the same time, then the belt moves. A rejection has the stage to
+        // itself: the rest of the line waits until the fix is about to start.
         const work = gsap.timeline();
-        if (pad >= 0 && state[pad].as === "card") work.add(generate(pad), 0);
-        if (gate >= 0 && state[gate].as !== "cleared") work.add(judge(gate), 0.15);
-        if (up >= 0) work.add(deploy(up, find("frame")), 0.3);
-        if (waiting >= 0) work.add(merge(waiting), 0.6);
+        const judged = gate >= 0 && state[gate].as !== "cleared";
+        const rest = judged && state[gate].blocked && state[gate].as !== "held" ? 0.15 + READ + REJECTED - 0.2 : 0;
+        if (judged) work.add(judge(gate), 0.15);
+        if (pad >= 0 && state[pad].as === "card") work.add(generate(pad), rest);
+        if (up >= 0) work.add(deploy(up, find("frame")), rest + 0.3);
+        if (waiting >= 0) work.add(merge(waiting), rest + 0.6);
         else if (spare >= 0) {
-          work.add(capture(spare), 0.55);
-          if (state[spare].y) work.add(merge(spare), 1.4);
+          work.add(capture(spare), rest + 0.55);
+          if (state[spare].y) work.add(merge(spare), rest + 1.4);
         }
         current = gsap.timeline({ onComplete: cycle, paused: !visible }).timeScale(SPEED);
         current.add(work).add(advance(), "+=0.25").to({}, { duration: 0.55 });
@@ -452,6 +541,13 @@ export function LaneAnimated({ className = "", dock = 2 }: { className?: string;
       <g data-scan="green" opacity={0}>
         <IlloPaths paths={L.scanGreen} />
       </g>
+      <g data-scan="red" opacity={0}>
+        <IlloPaths paths={L.scanRed} />
+      </g>
+      {/* the beam that reads a block: only ever seen in motion */}
+      <g data-scan="beam" opacity={0}>
+        <IlloPaths paths={L.scanBeam} />
+      </g>
       <g>
         <Blocks blocks={blocks} copy="ahead" clip={clip} />
       </g>
@@ -460,6 +556,9 @@ export function LaneAnimated({ className = "", dock = 2 }: { className?: string;
       </g>
       <g data-scan="green" opacity={0}>
         <IlloPaths paths={L.scanEdgeGreen} />
+      </g>
+      <g data-scan="red" opacity={0}>
+        <IlloPaths paths={L.scanEdgeRed} />
       </g>
       <IlloPaths paths={L.front} />
       <IlloPaths paths={L.frameFront} />

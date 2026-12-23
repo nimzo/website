@@ -40,13 +40,22 @@ generators export.
   above the belt's end. The generator exports where each of them is (`dock`, `slots`, `lift`), so the component
   holds no coordinates.
 - One block is drawn once, in parts (sides, top, edges, the request written on it, the code written on it, its
-  orange copy, its green spot), and the component draws it six times. A request card is the same block pushed down
-  by its own height and cut off at the track (`rise`, `clip`), which is how a card rises into a block.
+  orange copy and that copy's code, its green spot), and the component draws it six times. A request card is the
+  same block pushed down by its own height and cut off at the track (`rise`, `clip`), which is how a card rises
+  into a block. The orange copy's code is a layer of its own (`packetHeldCode`) so its lines can be rubbed out and
+  written again while the block is fixed.
+- The gate's scan plane exists in three colours, each with its outline: orange while it reads (`scanOrange`), green
+  when it lets a block through (`scanGreen`), red when it rejects one (`scanRed`). The component cross-fades them.
+  Red is the theme's `block` role (`--block`), which `IlloPaths` knows as an ink and as a fill. `scanBeam` is the
+  line of light that reads a block: it is drawn at the top of the plane, and the generator exports how far down it
+  travels (`beam`).
 - Static parts are split by depth: `back` is drawn under the blocks, `front` (near post, lintel) and `frameFront`
   (the frame's near bars) over them, so a block passes behind the lintel and comes up inside the frame.
-- The round signs behind the docks and the badges above the blocks (wrench, check, cloud) are not generated: they
-  face the viewer, so the component draws them, with Phosphor Bold icons (Light does not read at 7 to 15px).
+- The round signs behind the docks and the badges above the blocks (cross, wrench, check, cloud) are not generated:
+  they face the viewer, so the component draws them, with Phosphor Bold icons (Light does not read at 7 to 15px).
 - **Figma is behind.** The docks, their signs, the build pad and the production frame were added in code on 22
   December 2026, when the product owner asked for the drawing to show requests coming in and code going to
-  production. The `Illo/lane` component in Figma (frame `47:10773`) still shows the earlier drawing, a straight
-  belt with five blocks. Until the design owner updates it, the code is the reference for this drawing.
+  production; the gate's red state, its beam and the cross badge the same day, when the owner asked for it to show
+  code being rejected and fixed. The `Illo/lane` component in Figma (frame `47:10773`) still shows the earlier
+  drawing, a straight belt with five blocks. Until the design owner updates it, the code is the reference for this
+  drawing.

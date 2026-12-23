@@ -39,7 +39,7 @@ new text has no obvious accent, ask which words get it rather than guessing; whe
 | Nav Resources menu ("Blog", the "Compare" label) | `src/components/sections/ResourcesMenu.tsx`; each comparison's label and place are the article's `compare` and `compare_order` frontmatter |
 | The "Nimzo vs …" comparison articles | `content/blog/nimzo-vs-*.md`; rules in [seo.md](seo.md) |
 | Hero headline, lead, button, meta line | `src/components/sections/Hero.tsx` |
-| Hero drawing: its three labels and two chips | `src/components/sections/Hero.tsx` (the `Leader` labels, `SOURCES`, `CLOUDS`) |
+| Hero drawing: its two labels and three chips | `src/components/sections/Hero.tsx` (the `Leader` labels, `SOURCES`, `VERDICTS`, `CLOUDS`) |
 | "Works with" logos | `src/components/sections/WorksWith.tsx` |
 | Statement paragraph (word-by-word reveal) | `src/components/sections/Statement.tsx` |
 | How it works: heading, the five stations | `src/components/sections/FastLane.tsx` (`STATIONS`) |
@@ -109,11 +109,20 @@ new text has no obvious accent, ask which words get it rather than guessing; whe
   earlier text of all of them: ask before copying either one over the other.
 - Hero drawing, its labels and chips: on 22 December 2026 the product owner asked for the drawing to show the whole
   line: requests captured from a ticketing system, the IDE, or Slack or Teams; code generated and scanned; passed
-  code deployed to cloud providers, and failed code fixed. The labels are "Code", "Your rules" and "Production".
-  The dark chip says "Request captured" over "Ticket · IDE · Slack · Teams"; the light chip says "Deployed" over
-  "AWS · Azure · Google Cloud", the three clouds of the "Works with" row and of the waitlist form. They replace
-  "Change", "Cleared", "PR #1287 / opened by Claude Code" and "Fix committed / cleared to merge". The owner named
-  the sources and asked for the steps; the wording of the labels and chips, and the choice to name the three
-  clouds, were made with the drawing and have not been read by the copy owner yet.
+  code deployed to cloud providers, and failed code fixed. Later that day the owner asked for it to "highlight the
+  deterministic policy enforcement" and to "make it visible that the non compliant code is rejected and
+  auto-fixed". The labels are "Code" and "Production". Three chips name the steps:
+  - "Request captured" over "Ticket · IDE · Slack · Teams";
+  - at the gate, the one dark chip: "Deterministic policy check" over "Rejected · Auto-fixed · Passed", in the
+    order a block that breaks a rule lives them. It replaces the label "Your rules";
+  - "Deployed" over "AWS · Azure · Google Cloud", the three clouds of the "Works with" row and of the waitlist
+    form.
+
+  They replace "Change", "Cleared", "PR #1287 / opened by Claude Code" and "Fix committed / cleared to merge". The
+  owner named the sources and asked for the steps; "rejected" and "auto-fixed" are the owner's words ("auto-fixed"
+  is also in the statement). The rest of the wording (the labels, the chips' titles, "Passed") and the choice to
+  name the three clouds were made with the drawing and have not been read by the copy owner yet. One thing is not
+  settled: station 03's mock-up calls the same verdict "Blocked", and the product's own word for the mode is
+  "Block", so the page now has two words for a change the gate stops. Ask the owner before changing either.
 - The general term "infrastructure governance" can still appear in running text where it does not name Nimzo (one
   sentence in `what-is-policy-as-code`). Leave it.

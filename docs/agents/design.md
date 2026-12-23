@@ -35,11 +35,19 @@ when a change is visual, check the Figma frame; if code and Figma disagree, ask 
 - Breakpoints that change behaviour: 1280px with motion allowed turns "How it works" into the pinned stage (below
   that, or with reduced motion, it is a plain list of cards).
 - The hero drawing sits in a stage with the Figma frame's 600 × 520 proportions, never wider than 600px. Everything
-  on it is placed in percent of the stage: the drawing (`ILLO` in `Hero.tsx`), the three leader labels (each put
-  on a point the generator exports, `LANE.anchors`, with a line whose length follows the stage's width) and the two
-  chips, which keep their size at every width. The dark chip is pinned to the stage's left edge and the light one
-  to its right edge, so neither is cut off when the stage narrows. Below 640px the drawing leaves no room beside
-  the "Your rules" label, so the dark chip sits above the stage and the light chip in its bottom right corner.
+  on it is placed in percent of the stage: the drawing (`ILLO` in `Hero.tsx`), the three leaders (each put on a
+  point the generator exports, `LANE.anchors`, with a line whose length follows the stage's width) and the three
+  chips, which keep their size at every width.
+  - The gate's chip is the one dark chip, so the eye goes to it first. It sits at the end of the gate's leader,
+    against the stage's right edge, and does not float.
+  - On a stage of 512px or more the request chip sits beside it, on the left. A narrower stage (a phone, and the
+    two-column hero on screens under about 1136px) has no room for both in a row: the two stack above the
+    drawing, the request chip first on the left and the gate's chip under it on the right, and the stage is pulled
+    up under them so the leader still meets the gate's chip (`TOP_CHIPS` in `Hero.tsx`).
+  - The "Deployed" chip is pinned to the stage's right edge under the drawing; on a stage under 384px it sits in
+    the bottom right corner, where it would otherwise hang below the stage.
+
+  These arrangements follow the stage's own width (container queries on `[data-hero-stage]`), not the screen's.
 
 ## Components to reuse
 

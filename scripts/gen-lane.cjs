@@ -1,8 +1,8 @@
 // Builds src/components/illos/lane-data.ts: the hero lane drawing split into layers so its parts can move.
 // The track, the gate and the blocks are David's edit of the hero drawing in Figma (frame 47:10773): opaque blocks,
 // solid track with orange rails, a denser scan plane, opaque near post and lintel. The three request docks and their
-// signs, the build pad and the production frame were added in code on 22 December 2026 and are not in Figma yet
-// (see docs/agents/illustrations.md).
+// signs, the build pad, the production frame, the gate's red state and its beam were added in code on 22 December
+// 2026 and are not in Figma yet (see docs/agents/illustrations.md).
 // Run: node scripts/gen-lane.cjs
 const fs = require('fs');
 const path = require('path');
@@ -107,11 +107,10 @@ const code = ink => {
   line([[X0 + 4.5, Y0 + 10.5, Z1], [X0 + 9.5, Y0 + 10.5, Z1]], ink);
 };
 const packetCode = layer(() => code('line'));
-// the same block in orange: shown (pulsing) while it is held at the gate
-const packetHeld = layer(() => {
-  box(X0, Y0, X1, Y1, Z0, Z1, { accent: true, hidden: false });
-  code('accent');
-});
+// the same block in orange, shown while it is fixed at the gate; its code is a layer of its own, so the component
+// can rub the lines out and write them again
+const packetHeld = layer(() => box(X0, Y0, X1, Y1, Z0, Z1, { accent: true, hidden: false }));
+const packetHeldCode = layer(() => code('accent'));
 // once cleared: a soft green spot on the block's top, under the badge that hovers above it
 const packetCheck = layer(() => {
   const cx = X0 + 7, cy = Y0 + 7, R = 3.2;
@@ -128,15 +127,27 @@ const CLIP = (() => {
   return [[l[0] - out, -400], [l[0] - out, l[1] - out / 2 + m], [f[0], f[1] + m], [r[0] + out, r[1] - out / 2 + m], [r[0] + out, -400]].map(p => p.map(v => +v.toFixed(1)).join(',')).join(' ');
 })();
 
-// the scan plane (your rules), in orange and in green
-const scan = (fill, ink) => () => {
-  face([P(68, -20, TOP), P(68, 20, TOP), P(68, 20, 40), P(68, -20, 40)], fill, 0.75);
-  for (let z = 8; z < 40; z += 6) line([[68, -20, z], [68, 20, z]], ink, W.detail, 0.55);
+// the scan plane (your rules): orange while it reads a block, green when it lets one through, red when it rejects one
+const PLANE = { x: 68, y0: -20, y1: 20, z0: TOP, z1: 40 };
+const plane = (z0 = PLANE.z0, z1 = PLANE.z1) => [P(PLANE.x, PLANE.y0, z0), P(PLANE.x, PLANE.y1, z0), P(PLANE.x, PLANE.y1, z1), P(PLANE.x, PLANE.y0, z1)];
+const scan = (fill, ink, op = 0.75) => () => {
+  face(plane(), fill, op);
+  for (let z = 8; z < 40; z += 6) line([[PLANE.x, PLANE.y0, z], [PLANE.x, PLANE.y1, z]], ink, W.detail, 0.55);
 };
 const scanOrange = layer(scan('accTop', 'accent'));
 const scanGreen = layer(scan('check', 'pass'));
-const scanEdge = layer(() => seg([P(68, -20, TOP), P(68, 20, TOP), P(68, 20, 40), P(68, -20, 40), P(68, -20, TOP)], 'accent', W.line));
-const scanEdgeGreen = layer(() => seg([P(68, -20, TOP), P(68, 20, TOP), P(68, 20, 40), P(68, -20, 40), P(68, -20, TOP)], 'pass', W.line));
+const scanRed = layer(scan('block', 'block', 0.32));
+const outline = (ink, w = W.line) => layer(() => seg([...plane(), plane()[0]], ink, w));
+const scanEdge = outline('accent');
+const scanEdgeGreen = outline('pass');
+const scanEdgeRed = outline('block', W.edge);
+// the beam that reads a block: a line of light across the plane with a short trail above it. It is drawn at the top
+// of the plane; the component sweeps it down by `travel`, to just above the track.
+const BEAM = { z: 35, trail: 5, travel: 35 - TOP - 1 };
+const scanBeam = layer(() => {
+  face(plane(BEAM.z, BEAM.z + BEAM.trail), 'a', 0.8, 1);
+  line([[PLANE.x, PLANE.y0, BEAM.z], [PLANE.x, PLANE.y1, BEAM.z]], 'accent', W.edge);
+});
 
 // static, in front of the blocks: near post and lintel
 const front = layer(() => {
@@ -164,7 +175,7 @@ const unit = { x: axis(P(1, 0, 0)), y: axis(P(0, 1, 0)), z: axis(P(0, 0, 1)) };
 // where things sit, as fractions of the frame (for the HTML leader labels)
 const frac = (x, y, z) => { const p = P(x, y, z); return [+((p[0] - VIEWBOX[0]) / VIEWBOX[2]).toFixed(4), +((p[1] - VIEWBOX[1]) / VIEWBOX[3]).toFixed(4)]; };
 
-const layers = { back, packetSides, packetTop, packetEdges, packetCard, packetAsk, packetCode, packetHeld, packetCheck, scanOrange, scanGreen, scanEdge, scanEdgeGreen, front, frameFront };
+const layers = { back, packetSides, packetTop, packetEdges, packetCard, packetAsk, packetCode, packetHeld, packetHeldCode, packetCheck, scanOrange, scanGreen, scanRed, scanEdge, scanEdgeGreen, scanEdgeRed, scanBeam, front, frameFront };
 
 // the parts that stay where they are drawn must fit the frame
 {
@@ -183,6 +194,8 @@ const data = {
   dock: DOCK, lift: LIFT,
   // how far a block is pushed down to lie flat as a card, and the cut that hides the rest of it (block coordinates)
   rise: +(PACKET.z1 - PACKET.z0).toFixed(2), clip: CLIP,
+  // how far down the gate's beam sweeps, in world units
+  beam: BEAM.travel,
   // the centre of each dock's sign, in viewBox units, and its radius
   signs: SIGN.y.map(y => { const p = P(SIGN.x, y, SIGN.z); return [+p[0].toFixed(1), +(p[1] - SIGN.r).toFixed(1)]; }), signR: SIGN.r,
   anchors: { code: frac(SLOTS[0] + 7, PACKET.y0, PACKET.z1), gate: frac(68, -28, 46), prod: frac(FRAME.x1, FRAME.y0, FRAME.zt) },
