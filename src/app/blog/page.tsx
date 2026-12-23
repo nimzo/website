@@ -12,8 +12,8 @@ export default function BlogIndex() {
   return (
     <PageShell>
       <Section first>
-        <SectionHead as="h1" eyebrow="Blog" lead="IaC, policy as code and running infrastructure safely." className="max-w-[700px]">
-          Practical guides on infrastructure <em>factory.</em>
+        <SectionHead as="h1" eyebrow="Blog" lead="Practical guides on IaC, policy as code and running infrastructure safely." className="text-balance">
+          The infrastructure <em>factory</em> blog.
         </SectionHead>
         <PostCards posts={posts} heading="h2" feature className="mt-16" />
       </Section>

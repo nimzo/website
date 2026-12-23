@@ -133,6 +133,10 @@ check:design` says so for the page it looks at.
   name the three clouds were made with the drawing and have not been read by the copy owner yet. One thing is not
   settled: station 03's mock-up calls the same verdict "Blocked", and the product's own word for the mode is
   "Block", so the page now has two words for a change the gate stops. Ask the owner before changing either.
+- Blog index: heading "The infrastructure factory blog." with the accent on "factory", and lead "Practical guides on
+  IaC, policy as code and running infrastructure safely." The words are the product owner's (23 December 2026); the
+  accent stayed on the word it was on in "Practical guides on infrastructure factory.", the heading until then. The
+  page's search title and description and its share image have words of their own, which did not change.
 - Blog, the accents and one heading (23 December 2026, when the blog took the home page's design): the accent of each
   article's title, and "Read next." as a heading, with the accent on "next." and the eyebrow "Blog" above it. All of
   them are a guess, and the copy owner has not read them yet. No other word of the blog or the 404 changed.
