@@ -181,7 +181,9 @@ zip -r nimzo-homepage.zip . -x "node_modules/*" ".next/*" ".vercel/*" "*.tsbuild
 ## Tools that help
 
 - `playwright-core` is a dev dependency: use it (with Google Chrome installed) to screenshot or record the page.
-  `scripts/check-layout.mjs` is a working example, and `scripts/browser.mjs` starts the server and the browser.
+  `scripts/check-layout.mjs` is a working example, and `scripts/browser.mjs` starts the server and the browser. Start
+  Chrome with its `launch()`: on a Mac with an Apple chip, the Intel build of Node would start Chrome as an Intel
+  program too, and `check:layout` then took 9 to 28 minutes instead of one.
 - Figma: the file key is `ehIJfBJlUor8ZlB5R7SpE9`. With the Figma MCP server, read a frame's design context and
   screenshot before building it.
 - Notion: the copy review and FAQ pages linked in [copy.md](copy.md).
