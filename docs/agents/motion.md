@@ -174,7 +174,8 @@ it; keep it that way so no-JS and reduced motion both show everything. CSS loops
 rows) stop too: `globals.css` shortens every CSS animation to nothing and lets it run once. Shortening alone left 17 of
 them turning, faster, until 23 December 2026.
 
-Paper has no scroll either: when a page is printed, what has not scrolled in yet is shown (`@media print`).
+Paper does not move either: a page is printed in its last frame, whatever had scrolled in (`@media print` in
+`globals.css`, see "On paper" in [design.md](design.md)). A new hook that hides something goes in that rule.
 
 The motion branch in Choreography is a `gsap.matchMedia()` with two conditions (`motion` and `wide`), and such a
 branch runs when either one matches, so it returns at once when `motion` is false. Without that check, reduced motion

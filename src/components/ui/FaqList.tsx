@@ -61,7 +61,7 @@ function Item({ q, a, html, open, onToggle, onFound, id }: { q: string; a: strin
           </span>
         </button>
       </h3>
-      <div id={id} ref={panel} role="region" aria-labelledby={`${id}-q`} className="h-0 overflow-hidden">
+      <div id={id} ref={panel} data-answer role="region" aria-labelledby={`${id}-q`} className="h-0 overflow-hidden">
         <div className="flex max-w-[620px] flex-col gap-3 pb-[26px] text-[16px] leading-[1.55] text-muted">
           {a.map((para) => (html ? <div key={para} className="faq-answer flex flex-col gap-3" dangerouslySetInnerHTML={{ __html: para }} /> : <p key={para}>{para}</p>))}
         </div>

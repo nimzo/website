@@ -8,13 +8,14 @@ const LINK = "link-u text-[14px] text-[#e5e3e1] transition-colors duration-300 h
 /**
  * Floating pill, detached from the top. With `hides` it slides away while the page scrolls down and comes back on
  * the way up: the home page (set up by Choreography) and blog articles (by PageMotion). `data-nav` is their hook.
- * Under 344px it is a little tighter, or the button's label would wrap onto two lines.
+ * Under 344px it is a little tighter, or the button's label would wrap onto two lines. On paper it stays at the top of
+ * the first sheet: what is `fixed` is printed on every sheet, over the text.
  */
 export function Nav({ home = true, hides = home }: { home?: boolean; hides?: boolean }) {
   const p = home ? "" : "/";
   const compare = comparePosts().map((post) => ({ href: `/blog/${post.slug}`, label: post.compare }));
   return (
-    <header {...(hides ? { "data-nav": "" } : {})} className="pointer-events-none fixed inset-x-0 top-4 z-50 flex justify-center px-2 min-[344px]:px-4 sm:top-6">
+    <header {...(hides ? { "data-nav": "" } : {})} className="pointer-events-none fixed inset-x-0 top-4 z-50 flex justify-center px-2 min-[344px]:px-4 sm:top-6 print:absolute">
       <nav
         {...(home ? { "data-intro": "nav" } : {})}
         aria-label="Main"

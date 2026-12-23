@@ -484,13 +484,36 @@ dialog.sheet h1:focus-visible {
   }
 }
 
-/* on paper nothing scrolls in: print it all */
+/* On paper nothing moves and nothing opens: print the last frame of everything, wherever the scroll or the home page's
+   opening was, and every answer. No shadows: a PDF turns their soft edges into grey boxes. (The nav: see Nav.) */
 @media print {
   [data-reveal],
-  .split-line {
+  [data-intro],
+  [data-intro] > *,
+  [data-hero-copy] > *,
+  [data-card],
+  [data-card-shot],
+  [data-card-copy],
+  [data-closing],
+  [data-answer] > *,
+  .split-line,
+  .split-word {
     opacity: 1 !important;
     transform: none !important;
     visibility: visible !important;
+  }
+  [data-sheet] {
+    clip-path: none !important;
+  }
+  [data-answer] {
+    display: block !important;
+    height: auto !important;
+    content-visibility: visible !important;
+  }
+  *,
+  *::before,
+  *::after {
+    box-shadow: none !important;
   }
 }
 

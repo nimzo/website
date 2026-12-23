@@ -141,6 +141,13 @@ this under 398px until 23 December 2026. Mock-ups are
 drawn on a 676×626 canvas and scaled to their card (`fitCanvas` in `src/components/mocks/fit.ts`), so they never
 reflow; their card must keep that aspect or crop them deliberately.
 
+## On paper
+
+A page printed or saved as a PDF (`@media print` in `globals.css`): the nav stays at the top of the first sheet,
+everything is in its last frame, every FAQ answer is open, and there are no shadows. Until 23 December 2026 the nav was
+printed over the text of every sheet, and the home page without most of its hero. The stations' mock-ups and the
+bento's drawings print blank until they have played on the screen.
+
 ## The blog and the 404
 
 Rebuilt from the home page's parts on 23 December 2026, when the product owner asked for the home page's rules to be
