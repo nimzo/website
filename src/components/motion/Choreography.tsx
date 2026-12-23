@@ -80,7 +80,7 @@ export function Choreography() {
         gsap.to("[data-hero-stage]", { y: -60, ease: "none", scrollTrigger: { trigger: "#top", start: "top top", end: "60% top", scrub: true } });
 
         /* ---------- reveals enter soft and leave quick, headings rise out of a mask (every page: PageMotion) ---------- */
-        revealOnScroll($$("[data-reveal]"));
+        const showAll = revealOnScroll($$("[data-reveal]"));
         riseOnScroll($$("[data-split]"));
 
         /* ---------- statement: read out word by word with the scroll ---------- */
@@ -235,6 +235,7 @@ export function Choreography() {
         return () => {
           ScrollTrigger.removeEventListener("refreshInit", placeLane);
           unfitDeck();
+          showAll();
           stopNav();
         };
       });

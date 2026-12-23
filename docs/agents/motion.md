@@ -49,6 +49,9 @@ there, it is not doing its job.
   quickly when you scroll back above them. `[data-split]` headings rise line by line.
   - They are hidden by opacity, never by `visibility`, so what has not scrolled in yet can still be reached with Tab and
     found with the browser's search. Something Tab moves into shows at once (`[data-reveal]:focus-within`).
+  - After a jump down the page (a reload, a link to a section, a resize that builds the motion again) only what is on
+    the screen takes its turn. Until 23 December 2026 it waited behind everything above it: at the end of the home page,
+    up to three seconds.
   - Each line rises out of a mask 0.15em wider than the line on both sides (`.split-line-mask`). A mask as wide as the
     line cuts the letters that lean out of it: the last "g" of "running", in the closing card, had lost its ear until
     23 December 2026.
@@ -145,6 +148,16 @@ there, it is not doing its job.
   lands screens short of anything below the deck. `SmoothScroll` lands on the section again each time the page
   height changes, until the reader scrolls (not on reload or back/forward, which restore the reader's place).
 - Loops must stop when off screen (`onToggle`) and reset cleanly when replayed.
+- What a script hides, its clean-up shows by hand (`revealOnScroll` returns the function that does). GSAP 3.15 undoes a
+  `matchMedia` branch inside `useGSAP` twice, and the second time leaves a staggered tween at its start, which here is
+  hidden. The router keeps the last pages for the Back button, so on the way back the blocks above the screen were
+  invisible, among them "Read next" and the closing card's button (found on 23 December 2026). `npm run check:design`
+  now leaves every page and comes back to it.
+- Those kept pages stay in the document with `display: none`, and a selector finds their elements too. They have no
+  size: that is how `PageMotion` leaves them out.
+- A `clip-path` tween is given both of its ends (`fromTo`). GSAP pairs the numbers of the two values one by one, and the
+  browser shortens the value it is asked for to `inset(0% round 40px)`: the graphite section's corners went square the
+  moment it began to close, until 23 December 2026.
 - A ScrollTrigger with `end: "max"` measures the end of the page once, and does nothing beyond that point, so it
   goes wrong wherever the page is longer than the measure. The first FAQ answer opens after the page loads and adds
   about 150px. The nav used such a trigger: at the end of the home page it stayed hidden for the first 230px or
@@ -173,4 +186,5 @@ Run it and watch it: scroll in from above, scroll back out, at 1440×900 and at 
 phone width. For anything subtle, record frames with Playwright (`playwright-core` is installed) and look at them in
 sequence; a single screenshot hides timing problems. Playwright can drive the page's clock by hand
 (`page.clock.install()`, `pauseAt()` before the page loads, then `runFor(ms)` between pictures), so each frame is
-taken at an exact time whatever the machine's speed.
+taken at an exact time whatever the machine's speed. A screenshot taken while the page is still scrolling can have a
+strip of the page's ground at the top; no frame Chrome draws for a visitor has it, so let the scroll settle first.

@@ -8,17 +8,31 @@ import { DUR, EASE, STAGGER, ScrollTrigger, SplitText, gsap, useGSAP } from "@/l
  * for visitors who allow motion.
  */
 
-/** `[data-reveal]`: fades up as it enters, neighbours one after the other, and leaves quickly when you scroll back above it. */
+/**
+ * `[data-reveal]`: fades up as it enters, neighbours one after the other, and leaves quickly when you scroll back above
+ * it. The function it returns shows everything and stops: call it from the clean-up of the branch that called this.
+ */
 export function revealOnScroll(els: HTMLElement[]) {
-  if (!els.length) return;
+  if (!els.length) return () => {};
   // Opacity only, never visibility: what has not scrolled in yet can still be reached with Tab and found with the
   // browser's search. (`inherit` lifts the home page's rule that hides it until this runs, see globals.css.)
   gsap.set(els, { opacity: 0, y: 36, visibility: "inherit" });
   ScrollTrigger.batch(els, {
     start: "top 88%",
-    onEnter: (batch) => gsap.to(batch, { opacity: 1, y: 0, duration: DUR.base, ease: EASE.enter, stagger: STAGGER.base, overwrite: true }),
+    onEnter: (batch) => {
+      // A visitor who lands far down (a reload, a link to a section) enters everything above at once. Only what is on
+      // the screen takes its turn, or it would wait behind all the rest.
+      const turns = batch.filter((el) => el.getBoundingClientRect().bottom > 0);
+      gsap.to(batch, { opacity: 1, y: 0, duration: DUR.base, ease: EASE.enter, stagger: (_, el) => Math.max(0, turns.indexOf(el)) * STAGGER.base, overwrite: true });
+    },
     onLeaveBack: (batch) => gsap.to(batch, { opacity: 0, y: 24, duration: DUR.leave, ease: EASE.leave, stagger: STAGGER.tight, overwrite: true }),
   });
+  // GSAP's own revert is not enough. It undoes a matchMedia branch inside useGSAP twice, and the second time leaves a
+  // staggered tween at its start: hidden, also for the visitor who comes back to this page.
+  return () => {
+    gsap.killTweensOf(els);
+    gsap.set(els, { clearProps: "opacity,transform,visibility" });
+  };
 }
 
 /** `[data-split]`: a heading's lines rise out of a mask. Wait for the fonts first, or the lines are measured on the fallback face. */
@@ -42,7 +56,9 @@ export function openSheet(sheet: HTMLElement) {
     ease: "none",
     scrollTrigger: { trigger: sheet, start: "top bottom", end: "top 20%", scrub: true },
   });
-  gsap.to(sheet, {
+  // Both ends are written out. Left to read the start from the page, GSAP gets the browser's short form of it,
+  // `inset(0% round 40px)`, pairs its two numbers with the first two of the end, and the corners start square.
+  gsap.fromTo(sheet, { clipPath: "inset(0% 0% 0% 0% round 40px)" }, {
     clipPath: "inset(0% 4.5% 0% 4.5% round 40px)",
     ease: "none",
     immediateRender: false,
@@ -116,7 +132,7 @@ export function PageMotion() {
         // a branch with several conditions runs when any one of them matches: a wide screen alone is no reason to move
         if (!motion) return;
         const below = (selector: string) => Array.from(document.querySelectorAll<HTMLElement>(selector)).filter((el) => el.getBoundingClientRect().top > window.innerHeight);
-        revealOnScroll(below("[data-reveal]"));
+        const showAll = revealOnScroll(below("[data-reveal]"));
         riseOnScroll(below("[data-split]"));
         if (wide) below("[data-sheet]").forEach(openSheet);
         below("[data-closing]").forEach(raiseClosing);
@@ -129,6 +145,7 @@ export function PageMotion() {
 
         return () => {
           resized.disconnect();
+          showAll();
           stopNav();
         };
       });
