@@ -15,7 +15,9 @@ draft: false
 
 No one disputes that AI coding tools write IaC code changes (Terraform, OpenTofu, Ansible, kube configs...) in seconds. But who **decides whether it should ship**? Still a human.
 
-The platform team of a few people who are responsible for the safety of the IaC code going to production has to adapt to the new "fast" way of building and managing infrastructure, and the recent security issues highlighted the asymmetry between the speed of attacks and companies' answer to them, whether patching systems or applying new configurations on existing infrastructure.
+Today's context:
+- The platform team of a few people who are responsible for the safety of the IaC code going to production has to adapt to the new "fast" way of building and managing infrastructure
+- The recent security issues highlighted the asymmetry between the speed of attacks and companies' answer to them, whether patching systems or applying new configurations on existing infrastructure.
 
 In this new era of speed, the safety of the route between developers (humans or agents) and the cloud providers can only be guaranteed by an infrastructure factory with a governance engine at its core.
 
@@ -37,13 +39,14 @@ The decision system:
 
 1. **Rules, policies and waivers definition:** People can define them or they can be learned from existing infrastructure reviews, or imported from cloud providers and different compliance bodies.
 2. **Deterministic checks:** Every rule, policy or waiver is translated into deterministic code. At Nimzo we use Rego, so we apply OPA deterministically against any code or request.
-3. **Verdict:** The decision is binary: pass or fail with the reason and the fix if needed.
+3. **Verdict and remediation:** The decision is binary, either pass or fail
+   - If a policy is violated, the reason and the fix are provided.
    - The same change and the same rule version always give the same verdict.
 4. **Human in the loop:** A human can be involved in critical cases where only a person is allowed to approve a change.
 
 **The engine decides each change:** ship, fix and check again, or route to a named approver.
 
-## Don't we have tools for this?
+## Don't we have tools for this already?
 
 Every step between a request and a running resource already has a tool that you need to maintain (or babysit) manually. In a 2025 survey of 1,100 organizations for HashiCorp, 97% used several tools to manage cloud, 5 on average [[1]].
 
@@ -131,8 +134,9 @@ A platform lead will not hand over the merge on a promise. These are the conditi
 - **Numbers that prove the value:** We would track first-pass yield (changes that clear with no fix and no person), rework rate, human-touch rate by reason, escape rate and overturned verdicts.
 - **Rules you can take with you:** If the rules live in a vendor's format, so does your standard. Ask what language they are stored in and whether they run without the vendor.
 
-## Not for you if
+## Who isn’t it for?
 
+An infrastructure factory is not for you if:
 - Your team can comfortably read every infrastructure PR it gets. Review is cheaper than rules.
 - Most of your changes already clear a runner's policy step without a person. You have a factory under another name.
 - Most of your work is one-off: migrations, new architectures, incident repair.

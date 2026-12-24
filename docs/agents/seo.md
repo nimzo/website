@@ -111,9 +111,10 @@ order (`compare_order` 1, 2, 3).
 ### "Infrastructure factory"
 
 The featured article since 23 December 2026. The text and the words of its two diagrams are the product owner's, copied
-that day from the owner's own document with its slips corrected: ask before you reword it. It has no FAQ because the
-owner's text has none. What it says a factory does goes further than [product.md](product.md): see "Wider scope in the
-owner's copy" there, and do not repeat it on other pages.
+that day from the owner's own document with its slips corrected, then edited by the owner in the file: the file is the
+one to follow, not the document. Ask before you reword it. It has no FAQ because the owner's text has none. What it says
+a factory does goes further than [product.md](product.md): see "Wider scope in the owner's copy" there, and do not
+repeat it on other pages.
 
 Its nine sources were opened and compared with the text on 23 December 2026. Do it again when the article is updated:
 reports get new figures and addresses move (the address of one source had, by that day).
