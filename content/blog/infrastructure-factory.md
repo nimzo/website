@@ -206,6 +206,7 @@ A platform lead will not hand over the merge on a promise. These are the conditi
 - **Pass/fail examples on approval:** A rule drafted from past PRs can turn an old habit into law, and a deterministic engine will enforce it faithfully. Each rule needs an example that passes and one that fails.
 - **Observe before block:** Rules applied to old code fail in bulk on day one. Observe first, then warn, then block, one stack at a time.
 - **An owner for every rule and every waiver:** If getting a waiver is easier than fixing the problem, people will ask for waivers instead of fixes. Who approves a waiver is your team's decision; no tool makes it for you.
+- **A limit on automatic fixes:** A fix can pass its rule and still destroy a database, as in the example above. So a fix ships on its own only if its plan deletes or replaces nothing that holds data, and if the rule's owner allows it. Every other fix waits for a person.
 - **Numbers that prove the value:** We would track first-pass yield (changes that clear with no fix and no person), rework rate, human-touch rate by reason, escape rate and overturned verdicts.
 - **Rules you can take with you:** If the rules live in a vendor's format, so does your standard. Ask what language they are stored in and whether they run without the vendor.
 
