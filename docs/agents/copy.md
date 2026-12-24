@@ -152,6 +152,9 @@ check:design` says so for the page it looks at.
   diagram. Three phrases were chosen while making the edits and the owner has not read them yet: "compliance standards
   such as CIS, PCI DSS and NIST", "A conversation on Slack or Teams" and "for its own sake". The section "What does one
   request look like?" was drafted for the owner, who read it and had it added the same day.
+  Also that day, the introduction stopped claiming that safety "can only be guaranteed by an infrastructure factory" and
+  says instead what a factory does, because the article itself says that the parts exist and that a good runner is a
+  factory "under another name". Do not put the first claim back without asking.
 - Blog, the author: every article is signed by the same person, with their picture, as the product owner asked on 23
   December 2026. Until then they were by "Nimzo team".
 - The general term "infrastructure governance" can still appear in running text where it does not name Nimzo (one

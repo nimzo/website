@@ -20,7 +20,7 @@ Today's context:
 - The platform team of a few people who are responsible for the safety of the infrastructure code going to production has to adapt to the new "fast" way of building and managing infrastructure.
 - The recent security issues highlighted the asymmetry between the speed of attacks and how fast companies respond, whether patching systems or applying new configurations on existing infrastructure.
 
-The safety of the route between developers (humans or agents) and the cloud providers can only be guaranteed by an infrastructure factory with a governance engine at its core.
+When changes arrive faster than your team can read them, a machine has to apply your rules: to every change, before it ships, whether a developer or an agent wrote it. That is what an infrastructure factory does, with a governance engine at its core.
 
 ## What is a cloud infrastructure factory?
 
