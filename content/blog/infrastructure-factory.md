@@ -14,7 +14,7 @@ draft: false
 
 ## What's going on today?
 
-No one disputes that AI coding tools write infrastructure code changes (Terraform, OpenTofu, Ansible, kube configs...) in seconds. But who **decides whether they should ship**? Still a human.
+No one disputes that AI coding tools write infrastructure code changes (Terraform, OpenTofu, Ansible, Kubernetes manifests...) in seconds. But who **decides whether they should ship**? Still a human.
 
 Today's context:
 - The platform team of a few people who are responsible for the safety of the infrastructure code going to production has to adapt to the new "fast" way of building and managing infrastructure.
@@ -35,6 +35,8 @@ The factory has to have a governance engine that checks the changes against the 
 Mostly, yes. Writing infrastructure code, by hand or with AI, is not the hard part anymore, but deciding whether it may ship is. A factory is where that decision gets made, tracked and audited, the same way every time.
 
 The process of making a decision should be deterministic, and no AI should be used to take that decision. This is the only way to guarantee that the rules and policies are respected: binary checks (pass, fail) with no guessing.
+
+AI still does part of the work, before the decision. A model can turn a message into code, draft a rule from past reviews and draft a fix. Ask it twice and you may get different code. That is fine, because the model never decides: a person approves every rule, and the engine checks every change and every fix.
 
 The decision system:
 
@@ -128,13 +130,13 @@ Each one does its job. The limit is where it stops.
 | Approach                         | Examples                                                                                                           | What it does with a change                                                   | Where it stops                                                                    |
 | -------------------------------- | ------------------------------------------------------------------------------------------------------------------ | ---------------------------------------------------------------------------- | --------------------------------------------------------------------------------- |
 | Scanners and <br>policy checkers | Checkov, Conftest                                                                                                  | Reports the rules it breaks. A non-zero exit lets CI block the merge         | At the report. The author writes the fix                                          |
-| Runners with <br>a policy step   | HCP Terraform, Spacelift, env0, Atlantis, Terrateam, Pulumi                                                        | Runs the deployment. A policy can warn, stop the run or hold it for approval | At changes that go through that runner                                            |
-| Portals and <br>vending          | Account Factory, subscription vending, Backstage templates, Crossplane compositions, HCP Terraform no-code modules | Turns a request into resources from an approved template                     | <ul><li>At the template's edge</li><li>Updating existing infrastructure</li></ul> |
-| Provider policy                  | AWS service control policies, Azure Policy                                                                         | Refuses the request at the cloud API                                         | At the refusal, once the apply is already running                                 |
+| Runners with <br>a policy step   | HCP Terraform, Spacelift, env0, Atlantis, Terrateam                                                        | Runs the deployment. A policy can warn, stop the run or hold it for approval | At the stacks it runs, with its own copy of the rules                                            |
+| Portals and <br>vending          | Account Factory, subscription vending, Backstage templates, Crossplane compositions, HCP Terraform no-code modules | Turns a request into resources from an approved template                     | At the template's edge |
+| Provider policy                  | AWS service control policies, Azure Policy                                                                         | Refuses the request at the cloud API                                         | At its own cloud, once the apply is already running                                 |
 
 Each covers one stretch of the road: a runner governs what goes through that runner, a portal what fits its templates. And each has its own rule set, so the same standard is written several times or not at all.
 
-A factory does nothing that was impossible before: the parts exist, and the novelty is how they are put together to transform the intent into safe infrastructure.
+A factory does nothing that was impossible before: the parts exist, and the novelty is **putting them together under one set of rules for the whole road, from intent to running infrastructure**.
 
 ## Who consumes the infrastructure?
 
@@ -149,7 +151,7 @@ The platform team still reviews what all four produce.
 
 None of the four wants Terraform or OpenTofu for its own sake. They want the resource, soon, and a reason if the answer is no. None of them can be expected to know every rule, least of all the ones nobody wrote down.
 
-So a factory has to take the request where it starts, give every requester the same verdict and explain a refusal by naming the rule it broke.
+So a factory has to take the request where it starts, check every change against the same rules and explain a refusal by naming the rule it broke.
 
 ## Do we need governance?
 
@@ -187,13 +189,15 @@ A fix to the application takes the time it takes. The infrastructure around it c
 A factory lets you put that setting in place before anyone attacks. You write the defense once, as a rule: EC2 instances require version 2. The rule then works in two directions.
 
 - **On what comes next.** A change that would create an exposed instance is fixed or stopped before it reaches the cloud, whoever or whatever wrote it.
-- **On what already runs.** The factory checks your existing code against the rule and drafts a fix for each instance that breaks it. People decide only on the ones with no safe fix.
+- **On what already runs.** The factory checks your existing infrastructure against the rule and drafts a fix for each instance that breaks it. People decide only on the ones with no safe fix.
 
 The rule stays after the alert is over. A later change, a copied module or an agent working from old examples cannot bring the same weakness back through the factory.
 
 You still need security tools and people to tell you which rule to write. The factory makes that knowledge the default for every change after it.
 
-It has limits. A factory fixes what a rule can express, in code it can see. It does not patch your application. And a fix shipped to every stack at once can break every stack at once, so observe, warn, then block still applies, in hours instead of weeks.
+It has limits. A factory fixes what a rule can express, it does not patch your application, and a fix shipped to every stack at once can break every stack at once, so observe, warn, then block still applies, in hours instead of weeks.
+
+**Important note:** A change made by hand is found after it is live, not before. So in production, give write access only to the role that deploys. People get read access, plus a break-glass role for incidents. After an incident, a person decides whether the change goes into the code or is undone.
 
 ## What does a factory need to be trusted?
 
