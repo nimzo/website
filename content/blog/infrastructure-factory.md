@@ -117,8 +117,6 @@ Plan: 1 to add, 0 to change, 1 to destroy.
 
 The region rule passes, but Terraform would destroy the database and create an empty one. A second rule [stops any plan that deletes a database](/blog/open-policy-agent-terraform), so the change goes to a named approver, who plans the move.
 
-*The pull request, the database and the record are made up. The plans and the verdict are real output from Terraform 1.14, AWS provider 6.75 and OPA 1.19, shortened.*
-
 ## Don't we have tools for this already?
 
 Every step between a request and a running resource already has a tool that you need to maintain (or babysit) manually. In a 2025 survey of 1,100 organizations for HashiCorp, 97% used several tools to manage cloud, five on average [[1]].

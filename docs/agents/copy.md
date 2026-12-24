@@ -151,7 +151,9 @@ check:design` says so for the page it looks at.
   figure keeps its digits ("3 days"); and a request comes from the same four places in the text as in the first
   diagram. Three phrases were chosen while making the edits and the owner has not read them yet: "compliance standards
   such as CIS, PCI DSS and NIST", "A conversation on Slack or Teams" and "for its own sake". The section "What does one
-  request look like?" was drafted for the owner, who read it and had it added the same day.
+  request look like?" was drafted for the owner, who read it and had it added the same day. The owner then took out the
+  line under it that said the pull request, the database and the record were made up: any reader can see that it is an
+  example. Do not put it back.
   Also that day, the introduction stopped claiming that safety "can only be guaranteed by an infrastructure factory" and
   says instead what a factory does, because the article itself says that the parts exist and that a good runner is a
   factory "under another name". Do not put the first claim back without asking.

@@ -30,7 +30,8 @@ passing and failing examples, and every fix is re-checked against the same rules
 
 1. A developer or an agent opens a pull request on a Terraform or OpenTofu stack.
 2. Nimzo checks it against the company's rules: written in plain English, imported from Rego, or drafted by Nimzo
-   from what the repos already do.
+   from what the repos already do. It reads the Terraform plan, of the change and of its own fix (the product owner
+   confirmed it on 24 December 2026).
 3. The verdict is deterministic: same change, same rules, same verdict.
 4. A change that breaks a rule gets a committable fix that names the rule; Nimzo re-checks its own fix.
 5. It merges, and the customer's own pipeline applies it.
@@ -59,7 +60,7 @@ Terminology: policy, rule, verdict, stack, space, bundle, waiver, Check only / W
 Customer names or logos, testimonials, case studies, usage or results metrics, certifications for Nimzo itself,
 pricing. Example repositories, stacks, people and commits are illustrative; the footer line "Example data on this
 page is illustrative." must stay on the homepage (it is hidden on the blog, where an article that shows example data
-says so itself).
+says so itself; the worked example in "Infrastructure factory" is the one exception, see [copy.md](copy.md)).
 
 ## The waitlist
 
