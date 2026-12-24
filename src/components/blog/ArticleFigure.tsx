@@ -77,6 +77,14 @@ function Factory() {
           <Arrow className="flex h-7 @md:col-start-1" />
         </li>
 
+        {/* the one step that leaves nothing in the record, so its box closes by itself on a phone too */}
+        <li className={ROW}>
+          <div className={`rounded-b-xl border border-line bg-card ${STEP}`}>
+            <Words title="Code written" body="By a person, an agent or a model" />
+          </div>
+          <Arrow className="flex h-7 @md:col-start-1" />
+        </li>
+
         <li className={ROW}>
           {/* what decides is the one dark box, with the shield of the home page's gate */}
           <div data-theme="graphite" className={`bg-tile ${STEP}`}>

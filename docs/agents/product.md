@@ -134,7 +134,10 @@ conversation, so copy must not promise one either.
   customer's CI/CD. It says so of factories in general and names Nimzo once, for its use of Rego and OPA. Its worked
   example stays within what is described above: it starts from a pull request, and the fix is committed to it.
   Since 24 December its conditions for trust include one on automatic fixes: a fix ships on its own only if its plan
-  deletes or replaces nothing that holds data and the rule's owner allows it.
+  deletes or replaces nothing that holds data and the rule's owner allows it. Its first diagram has the code written "by
+  a person, an agent or a model" before the engine checks it. The home FAQ, the OPA comparison and `llms.txt` say that a
+  model drafts rules and fixes only: whether Nimzo's model also writes the code of a request is still to be confirmed by
+  the owner.
   "What it is" and "How it works" above still describe the pull request check on Terraform and OpenTofu stacks only.
   Keep the owner's wording where it is, and do not repeat these claims on other pages until this file is rewritten
   with the owner.

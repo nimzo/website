@@ -197,7 +197,8 @@ type.
   cleared. The engine that decides is the one dark box, with the orange shield. Arrows are 1px lines in `subtle`,
   dashed when they lead to the record. With 448px or more inside the panel, the factory's record stands beside the
   steps, each entry level with its step, and the toolchain is two rows of three. With less, everything is one column and
-  each entry closes its step's box. Nothing in a diagram moves, and on paper it is not cut across two sheets.
+  each entry closes its step's box ("Code written" leaves nothing in the record: its box closes by itself). Nothing in a
+  diagram moves, and on paper it is not cut across two sheets.
 - Tables in articles sit in a box of their own (`.table-box`: a hairline and 12px corners), which `renderMarkdown` adds.
   A table wider than the reading column scrolls sideways inside it, with the keyboard too. Cells wrap between words only
   (never inside a word) and the first column (row labels) stays on one line, or on two where the article cuts a long

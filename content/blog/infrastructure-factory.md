@@ -28,7 +28,7 @@ A cloud infrastructure factory is a system that takes a request (or intent) for 
 
 The factory has to have a governance engine that checks the changes against the rules and policies, fixes what is not compliant, and routes real exceptions to a person or a team. The deployment can be done by the factory itself or handed to the CI/CD you already use.
 
-![Every request gets the same check, and every decision is recorded](figure:factory "Cloud infrastructure factory · from request to cloud, with every decision recorded")
+![Every change gets the same check, and every decision is recorded](figure:factory "Cloud infrastructure factory · from request to cloud, with every decision recorded")
 
 ## Is it a decision system?
 
