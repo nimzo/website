@@ -4,6 +4,7 @@ accent: "what you build around it"
 slug: "nimzo-vs-opa"
 description: "Nimzo runs on Open Policy Agent, so it is not either/or. See what OPA does for Terraform on its own, what you still build around it, and what Nimzo adds."
 date: 2026-12-09
+updated: 2026-12-24
 author: "Chafik Belhaoues"
 tags: ["Policy as code", "Terraform"]
 primary_keyword: "nimzo vs opa"
@@ -110,7 +111,7 @@ None of this is a flaw in OPA. It is an engine, and it does that job well. But u
 - **Enforcement per stack.** Check only, Warn or Block. Start by watching, and turn on blocking stack by stack when you are ready.
 - **An audit of the code you already have.** Connect a repo and see what breaks your rules today, by stack and by policy.
 
-A model helps at two steps only: drafting a rule, and drafting a fix. It never decides. That split matters with Rego in particular, because the same survey reports that "generative models still struggle with the Rego syntax". So a drafted rule counts only once you have approved it with its examples, and a drafted fix only once the engine has cleared it.
+A model helps at three steps only: turning a plain-English request into code, drafting a rule, and drafting a fix. It never decides, and the code it writes is checked like any other change. That split matters with Rego in particular, because the same survey reports that "generative models still struggle with the Rego syntax". So a drafted rule counts only once you have approved it with its examples, and a drafted fix only once the engine has cleared it.
 
 ## The same rule, both ways
 
@@ -172,7 +173,7 @@ No. A rule can be written as a plain-English sentence, and it comes with an exam
 
 ### Is a Nimzo verdict as deterministic as an OPA decision?
 
-Yes, because it is one. A deterministic policy engine, Open Policy Agent, gives the verdict, so the same change checked against the same rules gets the same answer every time. A model only drafts rules and fixes. A person approves every rule, and every fix is checked against the same rules before you see it.
+Yes, because it is one. A deterministic policy engine, Open Policy Agent, gives the verdict, so the same change checked against the same rules gets the same answer every time. A model only turns a plain-English request into code and drafts rules and fixes. That code is checked like any other change, a person approves every rule, and every fix is checked against the same rules before you see it.
 
 ### Does Nimzo cover Kubernetes or API policies the way OPA does?
 

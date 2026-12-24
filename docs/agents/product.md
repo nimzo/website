@@ -23,8 +23,9 @@ every change.
 
 The mechanism a scanner cannot claim: Nimzo decides whether a change ships and hands back the fix. A deterministic
 policy engine (Open Policy Agent) decides, not a model, so the same change always gets the same verdict, whoever or
-whatever wrote it. A model is used only to draft rules and to draft fixes; a person approves every rule with its
-passing and failing examples, and every fix is re-checked against the same rules before anyone sees it.
+whatever wrote it. A model is used only to turn a request into code (the product owner confirmed it on 24 December
+2026), to draft rules and to draft fixes. The code it writes is checked like any other change, a person approves every
+rule with its passing and failing examples, and every fix is re-checked against the same rules before anyone sees it.
 
 ## How it works (the story the page tells)
 
@@ -40,7 +41,8 @@ Enforcement is set per stack: Check only, Warn or Block. On day one, connecting 
 against the policies, by stack and by policy.
 
 Access: read access to Git repositories; write access only to commit a fix to a pull request; cloud access optional
-and read-only.
+and read-only. Not settled yet: how the code of a request reaches the repository. If Nimzo opens the pull request
+itself, "only to commit a fix" is out of date here, in the home FAQ and in `llms.txt`. Ask the owner.
 
 Neighbours: Checkov, Conftest, Sentinel, OPA and Azure Policy are scanners and policy tools; Nimzo imports Rego and
 keeps them. Spacelift, Scalr and HCP Terraform stay in place. Nimzo does not replace Terraform, OpenTofu or CI/CD.
@@ -135,9 +137,9 @@ conversation, so copy must not promise one either.
   example stays within what is described above: it starts from a pull request, and the fix is committed to it.
   Since 24 December its conditions for trust include one on automatic fixes: a fix ships on its own only if its plan
   deletes or replaces nothing that holds data and the rule's owner allows it. Its first diagram has the code written "by
-  a person, an agent or a model" before the engine checks it. The home FAQ, the OPA comparison and `llms.txt` say that a
-  model drafts rules and fixes only: whether Nimzo's model also writes the code of a request is still to be confirmed by
-  the owner.
+  a person, an agent or a model" before the engine checks it. The owner confirmed the same day that Nimzo's model does
+  write the code of a request, and had the home FAQ, the OPA comparison and `llms.txt` corrected: until then they said
+  that a model drafts rules and fixes only.
   "What it is" and "How it works" above still describe the pull request check on Terraform and OpenTofu stacks only.
   Keep the owner's wording where it is, and do not repeat these claims on other pages until this file is rewritten
   with the owner.

@@ -13,7 +13,7 @@ export const ITEMS: FaqEntry[] = [
   {
     q: "Does Nimzo use an LLM to decide what ships?",
     a: [
-      "No. Nimzo decides with a deterministic policy engine, not a model. A model helps at two steps only: drafting a rule from your plain English or your repos, and drafting the fix when a change fails. You approve every rule with its pass and fail examples, and every fix is checked against the same rules before you see it. Same change, same rules, same verdict, every time, and each one traces back to the rule that produced it.",
+      "No. Nimzo decides with a deterministic policy engine, not a model. A model helps at three steps only: turning a request into code, drafting a rule from your plain English or your repos, and drafting the fix when a change fails. That code is checked like any other change. You approve every rule with its pass and fail examples, and every fix is checked against the same rules before you see it. Same change, same rules, same verdict, every time, and each one traces back to the rule that produced it.",
     ],
   },
   {

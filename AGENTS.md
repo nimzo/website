@@ -34,8 +34,8 @@ as a skill; anyone else can read it as a doc.
 - **Never fabricate proof.** No customer names or logos, testimonials, case studies, metrics, certifications or
   pricing. Example data (Korva, `korva/infra`, PR #1287, commit hashes) is illustrative and the page says so: the home
   page in its footer, any other page in a line under the picture.
-- **Never imply a model decides what ships.** A deterministic policy engine decides; a model only drafts rules and
-  fixes, and a person approves every rule.
+- **Never imply a model decides what ships.** A deterministic policy engine decides; a model only turns a request into
+  code and drafts rules and fixes. The engine checks all the code it writes, and a person approves every rule.
 - **The page must never scroll sideways**, at any width from 320px up. Nothing may extend past its section
   (no `-100vw` tricks). `npm run check:layout` checks this.
 - **Respect reduced motion.** Every animation has a still state that shows the final frame, with nothing hidden.

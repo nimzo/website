@@ -13,7 +13,7 @@ const SUMMARY = `# Nimzo
 Nimzo checks every Terraform or OpenTofu pull request against the company's rules, whoever or whatever wrote it: an engineer, GitHub Copilot, Claude Code, Cursor or an in-house agent. Compliant changes ship on their own, fixable changes come back fixed, and the platform team stops reviewing every change.
 
 - A deterministic policy engine (Open Policy Agent) decides whether a change ships, not a model. The same change always gets the same verdict.
-- A model is used only to draft rules and to draft fixes. A person approves every rule, with a passing and a failing example.
+- A model is used only to turn a plain-English request into code, to draft rules and to draft fixes. The code it writes is checked like any other change. A person approves every rule, with a passing and a failing example.
 - Rules are written in plain English, imported from existing Rego, or drafted by Nimzo from what the repositories already do.
 - A change that breaks a rule gets a committable fix that names the rule. Nimzo checks its own fix against the same rules before offering it.
 - Enforcement is set per stack: Check only, Warn or Block. Connecting a repository audits the existing code against the policies, by stack and by policy.

@@ -10,6 +10,9 @@
   the first answer says "a cloud infrastructure factory with governance" where Notion says "infrastructure
   governance".
   Ask before copying either one over the other. https://app.notion.com/p/40e063b2a65f8012b586f8c50a343ed7
+  On 24 December 2026 the owner had the answer on LLMs corrected: a model helps at three steps, not two. The words
+  that say so ("turning a request into code", "That code is checked like any other change.") were chosen while making
+  the correction, as were those in the OPA comparison and in `llms.txt`, and the owner has not read them yet.
 - **Product facts:** [product.md](product.md).
 
 When a request says "update X based on the review", read the matching section of the review and apply its
