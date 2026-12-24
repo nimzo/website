@@ -157,12 +157,12 @@ Let's review how we are creating and managing infrastructure today and ask what 
 
 - Writing the code: a model does it in seconds.
 - Running the plan and the apply: CI/CD, or a runner.
-- Finding known bad patterns: a scanner (including OPA).
+- Finding known bad patterns: a scanner such as Checkov.
 - Hosting: the provider.
 
 Each is a product you can buy or an open source project you can install.
 
-What you cannot install is your own rules, applied when the request is initiated, during code generation and when the infrastructure drifts.
+What you cannot install is your own rules, **written once and applied at every step**: when the request is made, while the code is generated and when the infrastructure drifts.
 
 Which regions production data may live in. Which instance sizes a dev environment may use. Who may open a port, and who signs off when someone needs to. Some of that is written in Rego. More of it sits in a wiki, a review comment or the head of the engineer who has been there longest.
 
@@ -182,7 +182,7 @@ Security teams have tools that find problems. The harder part is fixing them bef
 
 Rapid7 measured an average of 3 days between a high-severity vulnerability becoming public and its exploitation in the third quarter of 2026 [[5]]. Verizon's 2026 breach report found exploitation of vulnerabilities to be the most common way in, at about 31% of breaches. It put the median time to fully patch at 43 days, up from 32 [[6]]. Google Cloud found misconfiguration behind 21% of the incidents it analyzed for the second half of 2025, down from 29.4% [[7]]. All three are vendor numbers. They describe the same gap: days to attack, weeks to fix.
 
-A fix to the application takes the time it takes. The infrastructure around it can often move first. Take a server-side request forgery bug in a service on EC2. Version 2 of the instance metadata service puts a session token in front of instance credentials, which blocks most requests of that kind [[8]]. Requiring it is one setting per instance [[9]].
+A fix to the application takes the time it takes. The infrastructure around it can often move first. Take a server-side request forgery bug in a service on EC2. Version 2 of the instance metadata service puts a session token in front of instance credentials, which blocks most requests of that kind [[8]]. Requiring it is one setting per instance [[9]], once nothing on it still uses version 1. AWS can make it the default for new instances, but not for the ones already running.
 
 A factory lets you put that setting in place before anyone attacks. You write the defense once, as a rule: EC2 instances require version 2. The rule then works in two directions.
 
