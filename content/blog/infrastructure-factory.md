@@ -76,7 +76,7 @@ package main
 deny contains msg if {
   some rc in input.resource_changes
   rc.type == "aws_db_instance"
-  region := rc.change.after.region
+  region := object.get(rc.change.after, "region", "an unknown region")
   not region in {"eu-west-1", "eu-central-1"}
   env := object.get(rc.change.after, ["tags", "env"], "production")
   not env in {"dev", "staging"}
@@ -182,7 +182,7 @@ Security teams have tools that find problems. The harder part is fixing them bef
 
 Rapid7 measured an average of 3 days between a high-severity vulnerability becoming public and its exploitation in the third quarter of 2026 [[5]]. Verizon's 2026 breach report found exploitation of vulnerabilities to be the most common way in, at about 31% of breaches. It put the median time to fully patch at 43 days, up from 32 [[6]]. Google Cloud found misconfiguration behind 21% of the incidents it analyzed for the second half of 2025, down from 29.4% [[7]]. All three are vendor numbers. They describe the same gap: days to attack, weeks to fix.
 
-A fix to the application takes the time it takes. The infrastructure around it can often move first. Take a server-side request forgery bug in a service on EC2. Version 2 of the instance metadata service puts a session token in front of instance credentials, which blocks most requests of that kind [[8]]. Requiring it is one setting per instance [[9]], once nothing on it still uses version 1. AWS can make it the default for new instances, but not for the ones already running.
+A fix to the application takes the time it takes. The infrastructure around it can often move first. Take a server-side request forgery bug in a service on EC2. Version 2 of the instance metadata service puts a session token in front of instance credentials, which blocks most requests of that kind [[8]]. Requiring it is one setting per instance [[9]], once nothing on it still uses version 1. AWS can make it the default for new instances, but not for the ones already running [[10]].
 
 A factory lets you put that setting in place before anyone attacks. You write the defense once, as a rule: EC2 instances require version 2. The rule then works in two directions.
 
@@ -227,6 +227,7 @@ An infrastructure factory is not for you if:
 7. Google Cloud, "[Cloud Threat Horizons Report H1 2026][7]", 2026.
 8. Amazon Web Services, "[Add defense in depth against open firewalls, reverse proxies, and SSRF vulnerabilities with enhancements to the EC2 Instance Metadata Service][8]", AWS Security Blog, 19 November 2019.
 9. Datadog documentation, "[IMDSv1 enabled][9]", Terraform rule for `aws_instance`, read December 2026.
+10. Amazon Web Services documentation, "[Configure instance metadata options for new instances][10]", Amazon EC2 User Guide, read December 2026.
 
 [1]: https://www.hashicorp.com/blog/how-do-you-overcome-cloud-complexity-find-out-in-our-2025-cloud-complexity-report
 [2]: https://cloudsecurityalliance.org/press-releases/2026/08/18/legacy-operating-models-can-t-keep-pace-with-it-complexity-cloud-security-alliance-survey-finds
@@ -237,3 +238,4 @@ An infrastructure factory is not for you if:
 [7]: https://services.google.com/fh/files/misc/cloud_threat_horizons_report_h12026.pdf
 [8]: https://aws.amazon.com/blogs/security/defense-in-depth-open-firewalls-reverse-proxies-ssrf-vulnerabilities-ec2-instance-metadata-service/
 [9]: https://docs.datadoghq.com/security/code_security/iac_security/iac_rules/terraform-aws-imdsv1-is-enabled/
+[10]: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/configuring-IMDS-new-instances.html

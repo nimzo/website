@@ -120,9 +120,13 @@ The code of its worked example ("What does one request look like?") was run befo
 2026: three plans with Terraform 1.14.9 and the AWS provider 6.75.0 (a `region` on the resource needs version 6), and
 the rule on each of them with OPA 1.19.1, which also passes `opa check --strict`. The verdict and the plan in the text
 are that output, shortened. Change one line of it and you run all of it again. The versions are named only here.
+The rule gives a missing region the name "an unknown region", so that it fails. Do not shorten that line to
+`rc.change.after.region`: version 5 of the provider (5.100.0 was tried) puts no region in the plan, and the shorter
+rule let a production database through.
 
-Its nine sources were opened and compared with the text on 23 December 2026. Do it again when the article is updated:
-reports get new figures and addresses move (the address of one source had, by that day).
+Its sources were opened and compared with the text, the first nine on 23 December 2026 and the tenth the day after. Do
+it again when the article is updated: reports get new figures and addresses move (the address of one source had, by
+that day).
 
 ## Share images
 
