@@ -18,15 +18,15 @@ No one disputes that AI coding tools write infrastructure code changes (Terrafor
 
 Today's context:
 - The platform team of a few people who are responsible for the safety of the infrastructure code going to production has to adapt to the new "fast" way of building and managing infrastructure.
-- The recent security issues highlighted the asymmetry between the speed of attacks and how fast companies respond, whether patching systems or applying new configurations on existing infrastructure.
+- At the same time, the recent security issues highlighted the asymmetry between the speed of attacks and how fast companies respond, whether patching systems or applying new configurations on existing infrastructure.
 
-When changes arrive faster than your team can read them, a machine has to apply your rules: to every change, before it ships, whether a developer or an agent wrote it. That is what an infrastructure factory does, with a governance engine at its core.
+When changes arrive faster than your team can approve them, you need a setup that allows you to move at machine speed to check and apply your rules: to every change, before it ships, whether a developer or an agent wrote it.
 
-## What is a cloud infrastructure factory?
+## What is an infrastructure factory?
 
-A cloud infrastructure factory is a system that takes a request (or intent) for infrastructure and returns running infrastructure that meets the company's own rules, including security, cost and compliance. The request can come from a developer, an AI agent, a ticket or even a conversation on Slack or Teams.
+An infrastructure factory is a system that turns a request into running infrastructure following best practices and your company's own rules on security, cost and compliance. The request can come from a developer, an AI agent, a ticket or even a conversation on Slack or Teams.
 
-The factory has to have a governance engine that checks the changes against the rules and policies, fixes what is not compliant, and routes real exceptions to a person or a team. The deployment can be done by the factory itself or handed to the CI/CD you already use.
+At its core, a deterministic governance engine checks every change against your rules. What passes can ship, what fails is fixed and checked again, and real exceptions go to a person or a team. The factory can deploy the change itself or hand it to the CI/CD you already use.
 
 ![Every change gets the same check, and every decision is recorded](figure:factory "Cloud infrastructure factory · from request to cloud, with every decision recorded")
 
@@ -40,7 +40,7 @@ AI still does part of the work, before the decision. A model can turn a message 
 
 The decision system:
 
-1. **Rules, policies and waivers definition:** People can define them or they can be learned from existing infrastructure reviews, or imported from cloud providers and compliance standards such as CIS, PCI DSS and NIST.
+1. **Rules, policies and waivers definition:** Can be written by hand, learned from your existing infrastructure and code reviews, or imported from cloud providers and compliance frameworks such as SOC 2, CIS, PCI DSS and NIST.
 2. **Deterministic checks:** Every rule, policy or waiver is translated into deterministic code. At Nimzo we write rules in Rego, and OPA evaluates them deterministically against any code or request.
 3. **Verdict and remediation:** The decision is binary, either pass or fail.
    - If a policy is violated, the reason and the fix are provided.
