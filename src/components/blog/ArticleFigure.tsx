@@ -83,7 +83,7 @@ function Factory() {
             <span className="mx-auto mb-1 block w-fit text-accent">
               <Icon name="shieldCheck" size={20} />
             </span>
-            <Words title="Governance engine" body="Checks the change against your rules and policies: security, costs and compliance" />
+            <Words title="Governance engine" body="Checks the change against your rules and policies: security, cost and compliance" />
           </div>
           <Entry>Verdict, rule version and fix</Entry>
           <Arrow className="flex h-7 @md:hidden" />
@@ -164,7 +164,7 @@ function Factory() {
 
 const TOOLCHAIN = [
   ["Request", "Ticket, chat message, prompt", "the requester's head or wiki"],
-  ["IaC code", "Developer or AI coding tool", "a wiki, or a model's guess"],
+  ["IaC", "Developer or AI coding tool", "a wiki, or a model's guess"],
   ["Check", "Checkov or Conftest, in CI", "built-in checks, some Rego"],
   ["Review", "Platform team, on the PR", "the reviewer's head or wiki"],
   ["Apply", "CI/CD", "the runner's policy step"],

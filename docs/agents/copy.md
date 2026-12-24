@@ -146,6 +146,11 @@ check:design` says so for the page it looks at.
   words were added with it and the owner has not read them yet: the accent on "factory", the description, the three
   tags, and "cleared or approved" on the first diagram's last arrow, which only a phone shows. Its card said "Featured"
   for a few hours; the owner had the word removed. Do not put it back without asking.
+  On 24 December 2026 the owner had a list of line edits made in it. Since then it says "infrastructure code", not "IaC
+  code" ("IaC" alone in the second diagram, whose box is too narrow for more); a small count is a word, and a measured
+  figure keeps its digits ("3 days"); and a request comes from the same four places in the text as in the first
+  diagram. Three phrases were chosen while making the edits and the owner has not read them yet: "compliance standards
+  such as CIS, PCI DSS and NIST", "A conversation on Slack or Teams" and "for its own sake".
 - Blog, the author: every article is signed by the same person, with their picture, as the product owner asked on 23
   December 2026. Until then they were by "Nimzo team".
 - The general term "infrastructure governance" can still appear in running text where it does not name Nimzo (one

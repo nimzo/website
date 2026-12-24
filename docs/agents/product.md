@@ -126,10 +126,10 @@ conversation, so copy must not promise one either.
   decides, the fix does not. The "Nothing to migrate." card and `llms.txt` still name the two tools, and the OPA
   comparison still says Nimzo checks Terraform and OpenTofu changes only.
   On 23 December 2026 the owner's article "Infrastructure factory" went on the blog. It says a cloud infrastructure
-  factory takes its requests from a developer, an AI agent, a ticket, Slack or Teams; applies the rules when a request
-  is made, while code is generated and when infrastructure drifts; checks existing code and drafts its fixes; and
-  deploys by itself or through the customer's CI/CD. It says so of factories in general and names Nimzo once, for its
-  use of Rego and OPA.
+  factory takes its requests from a developer, an AI agent, a ticket, Slack or Teams; can import its rules from cloud
+  providers and compliance standards (CIS, PCI DSS, NIST); applies them when a request is made, while code is generated
+  and when infrastructure drifts; checks existing code and drafts its fixes; and deploys by itself or through the
+  customer's CI/CD. It says so of factories in general and names Nimzo once, for its use of Rego and OPA.
   "What it is" and "How it works" above still describe the pull request check on Terraform and OpenTofu stacks only.
   Keep the owner's wording where it is, and do not repeat these claims on other pages until this file is rewritten
   with the owner.
