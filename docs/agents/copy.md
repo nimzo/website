@@ -150,7 +150,8 @@ check:design` says so for the page it looks at.
   code" ("IaC" alone in the second diagram, whose box is too narrow for more); a small count is a word, and a measured
   figure keeps its digits ("3 days"); and a request comes from the same four places in the text as in the first
   diagram. Three phrases were chosen while making the edits and the owner has not read them yet: "compliance standards
-  such as CIS, PCI DSS and NIST", "A conversation on Slack or Teams" and "for its own sake".
+  such as CIS, PCI DSS and NIST", "A conversation on Slack or Teams" and "for its own sake". The section "What does one
+  request look like?" was drafted for the owner, who read it and had it added the same day.
 - Blog, the author: every article is signed by the same person, with their picture, as the product owner asked on 23
   December 2026. Until then they were by "Nimzo team".
 - The general term "infrastructure governance" can still appear in running text where it does not name Nimzo (one

@@ -47,6 +47,78 @@ The decision system:
 
 **The engine decides each change:** ship, fix and check again, or route to a named approver.
 
+## What does one request look like?
+
+**The request:** an AI agent opens a pull request for a new production database. The first setting is the one to watch:
+
+```hcl
+resource "aws_db_instance" "orders" {
+  region            = "us-east-1"
+  identifier        = "orders"
+  engine            = "postgres"
+  instance_class    = "db.m7g.large"
+  allocated_storage = 100
+  storage_encrypted = true
+  tags              = { env = "production" }
+  # login and backup settings left out
+}
+```
+
+**The plan:** `terraform plan` says 1 to add, 0 to change, 0 to destroy. The engine reads that plan, not the agent's description of it.
+
+**The rule:** it is the company's own, and a person approved it.
+
+```rego
+package main
+
+# Production databases stay in the EU.
+# No env tag counts as production.
+deny contains msg if {
+  some rc in input.resource_changes
+  rc.type == "aws_db_instance"
+  region := rc.change.after.region
+  not region in {"eu-west-1", "eu-central-1"}
+  env := object.get(rc.change.after, ["tags", "env"], "production")
+  not env in {"dev", "staging"}
+  msg := sprintf("%s: production cannot run in %s", [rc.address, region])
+}
+```
+
+**The verdict:** fail, with the resource and the reason.
+
+```text
+aws_db_instance.orders: production cannot run in us-east-1
+```
+
+**The fix:** one line, committed to the same pull request. The new plan goes through the same rule and passes, so nobody has to review it.
+
+```diff
+-  region            = "us-east-1"
++  region            = "eu-west-1"
+```
+
+**The record:** what you can look up later.
+
+| On record                     | For this change                                                  |
+| ----------------------------- | ---------------------------------------------------------------- |
+| Who asked for what            | An AI agent, in a pull request: a production database for orders |
+| Verdict, rule version and fix | Fail on version 4 of the region rule<br>Fix: `eu-west-1`<br>Pass |
+| What was deployed and when    | The second plan, on 24 December 2026 at 14:07 UTC                |
+
+**When a person decides:** now take a database that has been running for a year. The same fix gives a different plan:
+
+```text
+  # aws_db_instance.orders must be replaced
+-/+ resource "aws_db_instance" "orders" {
+      ~ region = "us-east-1" -> "eu-west-1" # forces replacement
+
+Plan: 1 to add, 0 to change, 1 to destroy.
+```
+
+The region rule passes, but Terraform would destroy the database and create an empty one. A second rule [stops any plan that deletes a database](/blog/open-policy-agent-terraform), so the change goes to a named approver, who plans the move.
+
+*The pull request, the database and the record are made up. The plans and the verdict are real output from Terraform 1.14, AWS provider 6.75 and OPA 1.19, shortened.*
+
 ## Don't we have tools for this already?
 
 Every step between a request and a running resource already has a tool that you need to maintain (or babysit) manually. In a 2025 survey of 1,100 organizations for HashiCorp, 97% used several tools to manage cloud, five on average [[1]].

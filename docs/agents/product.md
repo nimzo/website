@@ -58,7 +58,8 @@ Terminology: policy, rule, verdict, stack, space, bundle, waiver, Check only / W
 
 Customer names or logos, testimonials, case studies, usage or results metrics, certifications for Nimzo itself,
 pricing. Example repositories, stacks, people and commits are illustrative; the footer line "Example data on this
-page is illustrative." must stay on the homepage (it is hidden on the blog, which shows no example data).
+page is illustrative." must stay on the homepage (it is hidden on the blog, where an article that shows example data
+says so itself).
 
 ## The waitlist
 
@@ -129,7 +130,8 @@ conversation, so copy must not promise one either.
   factory takes its requests from a developer, an AI agent, a ticket, Slack or Teams; can import its rules from cloud
   providers and compliance standards (CIS, PCI DSS, NIST); applies them when a request is made, while code is generated
   and when infrastructure drifts; checks existing code and drafts its fixes; and deploys by itself or through the
-  customer's CI/CD. It says so of factories in general and names Nimzo once, for its use of Rego and OPA.
+  customer's CI/CD. It says so of factories in general and names Nimzo once, for its use of Rego and OPA. Its worked
+  example stays within what is described above: it starts from a pull request, and the fix is committed to it.
   "What it is" and "How it works" above still describe the pull request check on Terraform and OpenTofu stacks only.
   Keep the owner's wording where it is, and do not repeat these claims on other pages until this file is rewritten
   with the owner.

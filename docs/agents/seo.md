@@ -116,6 +116,11 @@ owner's request: the file is the one to follow, not the document. Ask before you
 owner's text has none. What it says a factory does goes further than [product.md](product.md): see "Wider scope in the
 owner's copy" there, and do not repeat it on other pages.
 
+The code of its worked example ("What does one request look like?") was run before it was published, on 24 December
+2026: three plans with Terraform 1.14.9 and the AWS provider 6.75.0 (a `region` on the resource needs version 6), and
+the rule on each of them with OPA 1.19.1, which also passes `opa check --strict`. The verdict and the plan in the text
+are that output, shortened. Change one line of it and you run all of it again; the versions are named under the example.
+
 Its nine sources were opened and compared with the text on 23 December 2026. Do it again when the article is updated:
 reports get new figures and addresses move (the address of one source had, by that day).
 
