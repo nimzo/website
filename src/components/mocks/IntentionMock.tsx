@@ -3,6 +3,7 @@
 import { useRef } from "react";
 import { DUR, EASE, gsap, useGSAP } from "@/lib/gsap";
 import { MOCK_W as W, bindStation, fitCanvas } from "./fit";
+import { mockIcon } from "./icons";
 
 /*
  * Station 01, "It starts with a request": the app's thread activity for PR #1287, built from the Figma frame
@@ -31,7 +32,7 @@ const C = {
 
 const icon = (name: string, size = 14.6) => (
   // eslint-disable-next-line @next/next/no-img-element -- tiny static UI icons exported from the design
-  <img src={`/mocks/icons/${name}.svg`} alt="" width={size} height={size} className="block shrink-0" />
+  <img src={mockIcon(name)} alt="" width={size} height={size} className="block shrink-0" />
 );
 
 function EventLine({ withTime, refEl }: { withTime: boolean; refEl?: React.Ref<HTMLDivElement> }) {

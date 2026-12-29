@@ -2,6 +2,7 @@ import fs from "node:fs";
 import path from "node:path";
 import matter from "gray-matter";
 import { Marked } from "marked";
+import { cacheLife } from "next/cache";
 import { codeToHtml } from "shiki";
 
 const DIR = path.join(process.cwd(), "content/blog");
@@ -168,6 +169,7 @@ function boxTables(html: string) {
 /** Markdown to HTML. The content is written in this repo, so it is trusted. */
 export async function renderMarkdown(src: string): Promise<string> {
   "use cache"; // highlighting is async work; cache it so the page prerenders
+  cacheLife("max"); // an article changes only with a deploy; by default the server would build it again every 15 minutes
   return newTabLinks(numberedLinks(boxTables(addHeadingIds(await md.parse(src)))));
 }
 

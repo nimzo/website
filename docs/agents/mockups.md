@@ -33,7 +33,8 @@ One example workspace, followed through the whole page:
 - A card's header is always a policy (its name and ID), never a summary such as "Fixes both blockers".
 - Keep data short and plausible: no lorem ipsum, no walls of text, nothing that reads as a real customer.
 - Build mock-ups from the Figma frame "C2 - Realistic story" (`115:5576`), using the exported icons in
-  `public/mocks/icons/`. Use the exact sizes and colours from the frame.
+  `public/mocks/icons/`, by file name: `src={mockIcon("box")}`, never the file's address (see "Requests" in
+  [workflow.md](workflow.md)). Use the exact sizes and colours from the frame.
 
 ## How a mock-up is built
 

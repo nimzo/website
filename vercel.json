@@ -1,7 +1,7 @@
 {
   "headers": [
     {
-      "source": "/(favicon.svg|og.png)",
+      "source": "/(favicon.ico|favicon.svg|icon.svg|apple-icon.png|og.png|manifest.webmanifest|brand/.*|authors/.*|mocks/.*|shots/.*)",
       "headers": [
         {
           "key": "Cache-Control",

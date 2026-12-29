@@ -237,6 +237,8 @@ Look for a second use before you make a new shared part. A part used once stays 
   the FAQ's open button is, and says so (`aria-current`, `aria-expanded`).
 - A card is one link or holds links, never both.
 - Controls are real `<a>` and `<button>`, 24px or more each way.
+- It adds no request it can do without: a link to a page of the site has `prefetch={false}`, and a small SVG is written
+  into the page ("Requests" in `docs/agents/workflow.md`).
 - A comment says what the part is for and what is not obvious in it. It does not repeat the code.
 
 ## Motion

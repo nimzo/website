@@ -35,7 +35,7 @@ export function PostCards({ posts, heading: H = "h3", feature = false, className
         const leads = feature && i === 0;
         return (
           <li key={p.slug} data-reveal className={i === 0 ? `@container ${first}` : i === rest ? last : undefined}>
-            <Link href={`/blog/${p.slug}`} className={`group flex h-full flex-col gap-8 ${TILE} transition-colors duration-300 hover:bg-bg`}>
+            <Link href={`/blog/${p.slug}`} prefetch={false} className={`group flex h-full flex-col gap-8 ${TILE} transition-colors duration-300 hover:bg-bg`}>
               <span className="flex flex-1 flex-col @xl:flex-row @xl:items-center @xl:justify-between @xl:gap-8">
                 <span className="flex max-w-[460px] flex-col gap-3 self-stretch">
                   <time dateTime={p.date.toISOString().slice(0, 10)} className="mono-label text-muted">

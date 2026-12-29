@@ -3,6 +3,7 @@
 import { useRef } from "react";
 import { DUR, EASE, gsap, useGSAP } from "@/lib/gsap";
 import { MOCK_H, MOCK_W, bindStation, fitCanvas } from "./fit";
+import { mockIcon } from "./icons";
 
 /*
  * Station 04, "The fix comes with it.": run #2 of station 03 found `authenticated-read`; Nimzo writes the fix,
@@ -67,7 +68,7 @@ const keystrokes = (code: string) => {
 
 const icon = (name: string, size: number) => (
   // eslint-disable-next-line @next/next/no-img-element -- tiny static UI icons exported from the design
-  <img src={`/mocks/icons/${name}.svg`} alt="" width={size} height={size} className="block shrink-0" />
+  <img src={mockIcon(name)} alt="" width={size} height={size} className="block shrink-0" />
 );
 
 const dot = <span className="size-[4px] shrink-0 rounded-full" style={{ background: "#d9d9d9" }} />;
