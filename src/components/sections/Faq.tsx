@@ -30,21 +30,24 @@ export const ITEMS: FaqEntry[] = [
     ],
   },
   {
-    q: "Does Nimzo replace Terraform, OpenTofu, our CI/CD or Spacelift?",
+    q: "Does Nimzo replace our CI/CD?",
     a: [
-      "No. Nimzo replaces the person reading every change, not your tools. Terraform or OpenTofu, Git, CI/CD and your state backend stay as they are, and so do Spacelift, Scalr or HCP Terraform if you run them. Nimzo runs as a check on the pull request, finds your stacks as they are, and clears what passes to merge through your own pipeline. No wrappers, no new folder structure, no Nimzo syntax in your Terraform.",
+      "Not yet. Nimzo replaces the person reading every change, not your tools. Terraform or OpenTofu, Git, CI/CD and your state backend stay as they are. in the current version, Nimzo runs from an initial request into a ready-to-be-deployed code, where you can use your existing CI/CD solution to deploy it.",
+      "No wrappers, no new folder structure, no Nimzo syntax in your Terraform.",
     ],
   },
   {
     q: "What does Nimzo need access to?",
     a: [
-      "Read access to your Git repositories, so it can see every change and run the checks, and write access only to commit the fix to the pull request. Cloud access is optional and read-only, used to compare your code with what is running. Nimzo never needs write access to your cloud to give a verdict. If you let it run delivery, it needs the permissions your CI/CD has today, no more.",
+      "• Read access to your Git repositories, so it can see every change and run the checks, and write access only to commit the fix to the pull request.",
+      "• Cloud access is optional and read-only, used to compare your code with what is running. Nimzo never needs write access to your cloud to give a verdict.",
+      "• If you let it deploy, it needs the permissions your CI/CD has today, no more.",
     ],
   },
   {
     q: "What happens when a blocked change has to ship?",
     a: [
-      "Whoever hit the block requests a waiver, and a manager reviews the waiver, not the change. Every waiver is recorded with who approved it and why, so exceptions do not become permanent. If the rule itself is wrong, change the rule and it applies the same way everywhere. Governance that blocks everything gets switched off; waivers keep it on.",
+      "Whoever hit the block requests a waiver, and a manager reviews the waiver, not the change. Every waiver is recorded with who approved it, why, and has a time limit, so exceptions do not become permanent. If the rule itself is wrong, change the rule and it applies the same way everywhere. Governance that blocks everything gets switched off; waivers keep it on.",
     ],
   },
 ];
