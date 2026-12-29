@@ -35,15 +35,17 @@ export function AuthorAvatar({ name, size, loading }: { name: string; size: numb
   );
 }
 
-/** Under the title: avatar, author, date and reading time. */
+/** Under the title: avatar, author, date and reading time. An article that was revised shows the date of that. */
 export function Byline({ post, minutes }: { post: Post; minutes: number }) {
+  const revised = post.updated > post.date;
   return (
     <div className="flex items-center gap-1.5">
       <AuthorAvatar name={post.author} size={30} loading="eager" />
       <p className="flex flex-wrap items-baseline gap-x-2.5 gap-y-0.5 text-[14px] leading-[1.4]">
         <span className="font-medium text-fg">{post.author}</span>
         <span className="text-muted">
-          <time dateTime={post.date.toISOString().slice(0, 10)}>{formatDate(post.date)}</time>
+          {revised && "Updated "}
+          <time dateTime={post.updated.toISOString().slice(0, 10)}>{formatDate(post.updated)}</time>
           <span aria-hidden className="mx-2">
             ·
           </span>

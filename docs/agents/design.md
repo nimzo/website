@@ -172,7 +172,8 @@ every article as a card (`PostCards`), and the closing card.
 type.
 
 - **Header:** the way back ("Blog", with an arrow before it), the title at the size of a home page heading with its one
-  accent (the article's `accent`, see [copy.md](copy.md)), then a byline (avatar, author, date, reading time); no
+  accent (the article's `accent`, see [copy.md](copy.md)), then a byline (avatar, author, date, reading time; once the
+  article is revised, the date is that of its last edit, after the word "Updated"); no
   description under the title (it stays in the meta tags, structured data and feeds). It is centred over the reading
   column, and from 1280px it starts at that column's left edge and may run over the right rail's, so a long title keeps
   its 680px where the column is narrower.

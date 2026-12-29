@@ -41,11 +41,15 @@ Enforcement is set per stack: Check only, Warn or Block. On day one, connecting 
 against the policies, by stack and by policy.
 
 Access: read access to Git repositories; write access only to commit a fix to a pull request; cloud access optional
-and read-only. Not settled yet: how the code of a request reaches the repository. If Nimzo opens the pull request
-itself, "only to commit a fix" is out of date here, in the home FAQ and in `llms.txt`. Ask the owner.
+and read-only. A customer who lets Nimzo deploy gives it the permissions their CI/CD has today, no more (the owner's
+FAQ answer of 29 December 2026). Not settled yet: how the code of a request reaches the repository. If Nimzo opens the
+pull request itself, "only to commit a fix" is out of date here, in the home FAQ and in `llms.txt`. Ask the owner.
 
 Neighbours: Checkov, Conftest, Sentinel, OPA and Azure Policy are scanners and policy tools; Nimzo imports Rego and
-keeps them. Spacelift, Scalr and HCP Terraform stay in place. Nimzo does not replace Terraform, OpenTofu or CI/CD.
+keeps them. Spacelift, Scalr and HCP Terraform stay in place. Nimzo does not replace Terraform or OpenTofu. Nor CI/CD in
+the current version, which takes a request as far as code that is ready to deploy; the customer's CI/CD deploys it. The
+owner's FAQ answer says "Not yet" there (29 December 2026, until then "No"), and no longer names Spacelift, Scalr and
+HCP Terraform: `llms.txt` still does.
 
 Terminology: policy, rule, verdict, stack, space, bundle, waiver, Check only / Warn / Block.
 
@@ -93,7 +97,8 @@ conversation, so copy must not promise one either.
 
 - **Waivers:** nimzo.com has marked waivers as planned, while the FAQ answers (from the Notion FAQ doc) describe
   them as working. Confirm with the product owner before adding more waiver claims. The owner's article "Infrastructure
-  factory" (23 December 2026) counts waivers among what a factory defines and checks.
+  factory" (23 December 2026) counts waivers among what a factory defines and checks, and since 29 December the owner's
+  FAQ answer says that a waiver has a time limit.
 - **Privacy policy:** the waitlist form records personal data (see "The waitlist") and the site has no privacy
   policy page. Since 12 December 2026 the form does not say what is kept either (the owner removed its line), so
   nothing on the site tells a visitor that their IP address, location and device details are saved with their
@@ -131,9 +136,9 @@ conversation, so copy must not promise one either.
   comparison still says Nimzo checks Terraform and OpenTofu changes only.
   On 23 December 2026 the owner's article "Infrastructure factory" went on the blog. It says a cloud infrastructure
   factory takes its requests from a developer, an AI agent, a ticket, Slack or Teams; can import its rules from cloud
-  providers and compliance standards (CIS, PCI DSS, NIST); applies them when a request is made, while code is generated
-  and when infrastructure drifts; checks existing code and drafts its fixes; and deploys by itself or through the
-  customer's CI/CD. It says so of factories in general and names Nimzo once, for its use of Rego and OPA. Its worked
+  providers and compliance frameworks (SOC 2, CIS, PCI DSS, NIST); applies them when a request is made, while code is
+  generated and when infrastructure drifts; checks existing code and drafts its fixes; and deploys by itself or through
+  the customer's CI/CD. It says so of factories in general and names Nimzo once, for its use of Rego and OPA. Its worked
   example stays within what is described above: it starts from a pull request, and the fix is committed to it.
   Since 24 December its conditions for trust include one on automatic fixes: a fix ships on its own only if its plan
   deletes or replaces nothing that holds data and the rule's owner allows it. Its first diagram has the code written "by
