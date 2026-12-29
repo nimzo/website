@@ -97,7 +97,7 @@ conftest test tfplan.json
 
 That is one rule, and it is not finished. It misses a bucket opened by a bucket policy, a public access block that has been switched off, and the deprecated inline `acl` argument on `aws_s3_bucket`. Each of those is more Rego and more fixtures.
 
-This is where many teams stall. In the [2025 OPA Community Survey](https://openpolicyagent.org/survey/2025), the adoption stories grouped under learning curve challenges include "teams have a hard time learning Rego". The people who know your conventions are rarely the people who write Rego, so many rules never become checks.
+This is where many teams stall. In the [2025 OPA Community Survey](https://www.openpolicyagent.org/survey/2025), the adoption stories grouped under learning curve challenges include "teams have a hard time learning Rego". The people who know your conventions are rarely the people who write Rego, so many rules never become checks.
 
 None of this is a flaw in OPA. It is an engine, and it does that job well. But until someone builds and maintains the rest, a person still reads every change.
 

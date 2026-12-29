@@ -61,7 +61,7 @@ resource "aws_s3_bucket" "site" {
 
 ## Trivy, and what happened to tfsec
 
-tfsec was the fast, Terraform-only favorite for years. Aqua Security has since consolidated its scanners into [Trivy](https://trivy.dev/latest/docs/scanner/misconfiguration/). The [tfsec repository](https://github.com/aquasecurity/tfsec) now describes itself as part of Trivy and says tfsec "will continue to remain available for the time being," while engineering attention goes to Trivy. It is not archived, but new work lands in Trivy.
+tfsec was the fast, Terraform-only favorite for years. Aqua Security has since consolidated its scanners into [Trivy](https://trivy.dev/docs/latest/scanner/misconfiguration/). The [tfsec repository](https://github.com/aquasecurity/tfsec) now describes itself as part of Trivy and says tfsec "will continue to remain available for the time being," while engineering attention goes to Trivy. It is not archived, but new work lands in Trivy.
 
 Migration is mostly a command swap:
 

@@ -16,7 +16,7 @@ like any other copy.
 | RSS feed | `src/app/blog/rss.xml/route.ts` | Linked from every page's `<head>` |
 | llms.txt, llms-full.txt | `src/app/llms.txt/route.ts`, `src/app/llms-full.txt/route.ts`, text in `src/lib/llms.ts` | Full text is `noindex` (it repeats indexed pages) |
 | Icons | `src/app/icon.svg`, `src/app/apple-icon.png`, `src/app/favicon.ico`, `public/brand/nimzo-mark-{192,512}.png` | PNGs are renders of `public/brand/nimzo-mark.svg` |
-| Old Astro sitemap URLs | `redirects()` in `next.config.ts` | `/sitemap-index.xml`, `/sitemap-0.xml`, `/blog-sitemap.xml` → `/sitemap.xml` |
+| Addresses that no longer exist | `redirects()` and `rewrites()` in `next.config.ts` | The three Astro sitemaps → `/sitemap.xml`; `/blog/nimzo-vs-idp` → the Backstage comparison that replaced it; `/og.png` and `/favicon.svg` answer with today's share image and icon. Never remove or rename a page's address without a line here |
 | 404 page | `src/app/not-found.tsx` | `noindex`, links back to the blog and home |
 
 ## Structured data per page

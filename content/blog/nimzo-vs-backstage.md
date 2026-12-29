@@ -17,7 +17,7 @@ Backstage covers how something starts. Nimzo is the infrastructure factory that 
 
 ## What Backstage is
 
-[Backstage](https://backstage.io/docs/overview/what-is-backstage) describes itself as "an open source framework for building developer portals". It was created at Spotify and is now a CNCF Incubation project. Out of the box it has three core features:
+[Backstage](https://backstage.io/docs/overview/what-is-backstage/) describes itself as "an open source framework for building developer portals". It was created at Spotify and is now a CNCF Incubation project. Out of the box it has three core features:
 
 - **Software Catalog.** In the words of [its docs](https://backstage.io/docs/features/software-catalog/), "a centralized system that keeps track of ownership and metadata for all the software in your ecosystem", built from metadata YAML files stored with the code.
 - **Software Templates.** According to [their docs](https://backstage.io/docs/features/software-templates/), templates "load skeletons of code, template in some variables, and then publish the template to some locations like GitHub or GitLab".
@@ -25,7 +25,7 @@ Backstage covers how something starts. Nimzo is the infrastructure factory that 
 
 A plugin system adds the rest.
 
-Backstage is a framework, not a hosted product. You [create your own Backstage app](https://backstage.io/docs/getting-started/), and that app is, in the [architecture docs](https://backstage.io/docs/overview/architecture-overview)' words, "customized and maintained by app developers, typically a productivity team within an organization". You also [deploy it yourself](https://backstage.io/docs/deployment/), "in the same way you deploy other software at your organization".
+Backstage is a framework, not a hosted product. You [create your own Backstage app](https://backstage.io/docs/getting-started/), and that app is, in the [architecture docs](https://backstage.io/docs/overview/architecture-overview/)' words, "customized and maintained by app developers, typically a productivity team within an organization". You also [deploy it yourself](https://backstage.io/docs/deployment/), "in the same way you deploy other software at your organization".
 
 ## Nimzo vs Backstage at a glance
 
