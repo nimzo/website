@@ -85,13 +85,15 @@ export function titleParts({ title, accent = "" }: Post): [before: string, accen
   return at < 0 ? [title, "", ""] : [title.slice(0, at), accent, title.slice(at + accent.length)];
 }
 
-/** Up to `n` other posts, the ones sharing the most tags first, then the newest. */
+/**
+ * Up to `n` other posts, the ones sharing the most tags first. On a tie, the ones that come after this post in the list
+ * (going round at its end), not the newest: those would be under every article, and most of the older ones under none.
+ */
 export function relatedPosts(post: Post, n = 3): Post[] {
+  const posts = getPosts();
+  const at = posts.findIndex((p) => p.slug === post.slug);
   const shared = (p: Post) => p.tags.filter((t) => post.tags.includes(t)).length;
-  return getPosts()
-    .filter((p) => p.slug !== post.slug)
-    .sort((a, b) => shared(b) - shared(a) || b.date.getTime() - a.date.getTime())
-    .slice(0, n);
+  return [...posts.slice(at + 1), ...posts.slice(0, at)].sort((a, b) => shared(b) - shared(a)).slice(0, n);
 }
 
 /** Words in the article body, for structured data. */

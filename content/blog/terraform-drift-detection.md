@@ -96,7 +96,7 @@ A few limits to know: health assessments are available on the Standard and Premi
 
 Every drifted resource needs a decision.
 
-**Revert** when the change was a mistake or not allowed. Run a normal `terraform apply` and Terraform puts the resource back to what the code says. Check the plan first: some attributes force a replacement, not an in-place update.
+**Revert** when the change was a mistake or not allowed. Run a normal `terraform apply` and Terraform puts the resource back to what the code says. [Check the plan first](/blog/how-to-review-terraform-plan): some attributes force a replacement, not an in-place update.
 
 **Codify** when the change was right, such as a hotfix that should stay. Update the code to match reality, then run `terraform apply -refresh-only` to accept the new values into state. The next normal plan should show no changes.
 

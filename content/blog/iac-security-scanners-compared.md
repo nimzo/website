@@ -18,7 +18,7 @@ Below is what each scanner covers, how to run it, and how to keep its findings u
 
 A scanner parses your files and compares each resource against a library of rules. Typical findings are storage buckets open to the public, security groups that allow `0.0.0.0/0` on SSH, unencrypted disks and databases, missing access logs, and containers that run as root.
 
-The better tools evaluate HCL expressions, variables and module calls instead of reading literal values only. Some can also scan a Terraform plan exported as JSON, which sees the final values after variables and modules resolve. That catches issues a file-level scan misses.
+The better tools evaluate HCL expressions, variables and module calls instead of reading literal values only. Some can also scan [a Terraform plan exported as JSON](/blog/open-policy-agent-terraform#step-1-export-the-terraform-plan-as-json), which sees the final values after variables and modules resolve. That catches issues a file-level scan misses.
 
 Scanners sit after formatting and syntax checks, not in place of them. If you are still setting those up, see [terraform validate vs tflint](/blog/terraform-validate-vs-tflint).
 
