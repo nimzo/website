@@ -124,7 +124,7 @@ A few notes when choosing:
 4. Turn on enforcement one rule at a time, once false positives are gone.
 5. Keep a short reason in every failure message, so the author knows how to fix it.
 
-The hard part is rarely the first rule. It is keeping dozens of rules current as modules, providers and conventions change, and making sure every author, including AI coding agents, hits the same checks. This is the gap [Nimzo](/) works on: it turns plain-English best practices into deterministic checks that every infrastructure change passes, and gives AI coding agents those same checks through MCP while they write the code.
+The hard part is rarely the first rule. It is keeping dozens of rules current as modules, providers and conventions change, and making sure every author, including [AI coding agents](/blog/terraform-mcp-server), hits the same checks. This is the gap [Nimzo](/) works on: it turns plain-English best practices into deterministic checks that every infrastructure change passes, and gives AI coding agents those same checks through MCP while they write the code.
 
 ## FAQ
 

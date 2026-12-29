@@ -98,12 +98,12 @@ One warning: [terraform show](https://developer.hashicorp.com/terraform/cli/comm
 2. Every `-` and `-/+` is explained in the pull request.
 3. No `# forces replacement` on a stateful resource unless it was planned.
 4. IAM, security group and network changes do not widen access.
-5. Any drift in `resource_drift` is understood before you overwrite it.
+5. Any [drift](/blog/terraform-drift-detection) in `resource_drift` is understood before you overwrite it.
 6. The file you apply is the saved plan that was reviewed.
 
 ## Turn the checklist into checks
 
-A checklist depends on the reviewer reading every line, and long plans get skimmed. Plans also arrive faster when AI coding agents write the Terraform. The JSON plan is the natural input for automated review: Conftest can run Rego policies against `plan.json`, and HCP Terraform can evaluate Sentinel or OPA policies after the plan stage. Our guide to [Open Policy Agent with Terraform](/blog/open-policy-agent-terraform) shows how to write those rules. Code-level checks like `terraform validate` and TFLint belong earlier in the pipeline, covered in [terraform validate vs TFLint vs policy checks](/blog/terraform-validate-vs-tflint).
+A checklist depends on the reviewer reading every line, and long plans get skimmed. Plans also arrive faster when [AI coding agents write the Terraform](/blog/terraform-mcp-server). The JSON plan is the natural input for automated review: Conftest can run Rego policies against `plan.json`, and HCP Terraform can evaluate Sentinel or OPA policies after the plan stage. Our guide to [Open Policy Agent with Terraform](/blog/open-policy-agent-terraform) shows how to write those rules. Code-level checks like `terraform validate` and TFLint belong earlier in the pipeline, covered in [terraform validate vs TFLint vs policy checks](/blog/terraform-validate-vs-tflint).
 
 [Nimzo](/) is built around this step: rules you write in plain English, or ones it finds in your repos, become deterministic checks that every change passes, and each verdict traces back to a readable rule a reviewer can replay. The checklist above is a good first set of rules to encode, whatever tool runs them.
 

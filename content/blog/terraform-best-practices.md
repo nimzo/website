@@ -172,7 +172,7 @@ Then read the plan before approving. Our guide on [how to review a Terraform pla
 
 ## Keeping best practices enforced
 
-The hard part is not writing these conventions down. It is making sure the wiki page still matches the code six months later, when changes come from new hires, tickets and AI coding agents. Generic linters cover formatting and syntax, but not rules like "every bucket uses our logging module" or "names follow our prefix." [Nimzo](/) keeps your templates, modules and conventions in one shared place that people and agents both draw from, and checks each change against them deterministically. A change that breaks a rule comes back fixed, with proof that it now passes.
+The hard part is not writing these conventions down. It is making sure the wiki page still matches the code six months later, when changes come from new hires, tickets and [AI coding agents](/blog/terraform-mcp-server). Generic linters cover formatting and syntax, but not rules like "every bucket uses our logging module" or "names follow our prefix." [Nimzo](/) keeps your templates, modules and conventions in one shared place that people and agents both draw from, and checks each change against them deterministically. A change that breaks a rule comes back fixed, with proof that it now passes.
 
 ## FAQ
 

@@ -52,7 +52,7 @@ resource "aws_instance" "web" {
 
 ## TFLint: what validate cannot see
 
-[TFLint](https://github.com/terraform-linters/tflint) is a pluggable linter. Its README lists three jobs: find possible errors such as invalid instance types for AWS, Azure and Google Cloud, warn about deprecated syntax and unused declarations, and enforce best practices and naming conventions. This is usually what people mean by "terraform lint".
+[TFLint](https://github.com/terraform-linters/tflint) is a pluggable linter. Its README lists three jobs: find possible errors such as invalid instance types for AWS, Azure and Google Cloud, warn about deprecated syntax and unused declarations, and enforce [best practices](/blog/terraform-best-practices) and naming conventions. This is usually what people mean by "terraform lint".
 
 The Terraform language ruleset is bundled and turns on its recommended preset by default. You can declare it explicitly in `.tflint.hcl`:
 

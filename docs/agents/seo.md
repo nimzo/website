@@ -65,14 +65,18 @@ dates.
 The first of the `tags` counts most: it is the article's section for search engines, and it picks the drawing on the
 card that leads the index (`DRAWINGS` in `PostCards.tsx`; a tag with no line there gets the drawing of a request). All
 of them are the article's keywords, its share image names those that fit beside the site's address, and "Read next"
-shows the articles that share the most of them. Write a tag exactly as the other articles do.
+shows the articles that share the most of them. Write a tag exactly as the other articles do. When several articles
+share as many, "Read next" takes the ones that come after this one in the list, going round, which shares the links out.
+Until 29 December 2026 it took the newest, and five of the older articles were under no other one.
 
 - Open with a complete answer to the title's question in the first paragraph; answer engines quote it.
 - End with `## FAQ` and one `### Question` per entry. The page shows them under an h2 "FAQ" as the FAQ accordion
   (the landing page's), and in FAQPage data.
   Each answer starts with a sentence that answers on its own and stands alone in roughly 40 to 80 words.
   An article without that section has no accordion and no FAQPage data.
-- Link to other articles with relative URLs (`/blog/slug`), never `https://nimzo.com/...` (that redirects).
+- Link to other articles with relative URLs (`/blog/slug`), never `https://nimzo.com/...` (that redirects), on words
+  that say what the other article is about. Search engines find and rank an article by the links to it: when you
+  publish one, also link to it from the text of one or two older articles.
 - Write plain markdown links. They open in a new tab on their own when the article is rendered (see "Links" in
   [design.md](design.md)); a `#section` link to the same article scrolls in place.
 - `h2` and `h3` headings get ids from their text, so `/blog/slug#section` links work; renaming a heading changes
@@ -138,7 +142,8 @@ uncached data under Cache Components and would stop the images from being preren
 ## Crawlers
 
 `robots.txt` allows every crawler, AI crawlers included, and points to the sitemap. The sitemap lists only dates
-that mean something: no `lastmod` on the home page rather than a build time that changes on every deploy.
+that mean something: an article's last edit, the latest of those for the blog index, and no `lastmod` on the home page
+rather than a build time that changes on every deploy.
 
 ## Known trade-off, not changed
 
