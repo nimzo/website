@@ -27,7 +27,7 @@ Rego is declarative. You describe what a violation looks like, and OPA finds eve
 - Lines inside a rule body are joined with AND. Several rules with the same name act as OR.
 - `deny contains msg if { ... }` builds a set of messages, one per violation.
 
-Since OPA 1.0, the `if` and `contains` keywords are [required in rule definitions](https://openpolicyagent.org/docs/v0-upgrade). Older examples written as `deny[msg] { ... }` fail to compile unless you run OPA with `--v0-compatible`, so update them before reuse.
+Since OPA 1.0, the `if` and `contains` keywords are [required in rule definitions](https://www.openpolicyagent.org/docs/v0-upgrade). Older examples written as `deny[msg] { ... }` fail to compile unless you run OPA with `--v0-compatible`, so update them before reuse.
 
 ## Step 1: export the Terraform plan as JSON
 

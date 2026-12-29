@@ -21,7 +21,7 @@ export function Footer({ home = true }: { home?: boolean }) {
             <p className="text-[15px] text-muted">Cloud infrastructure factory with governance</p>
             <p className="text-[13px] text-subtle">
               Built by the team behind{" "}
-              <a href="https://brainboard.co" target="_blank" rel="noreferrer" className="underline decoration-line-strong underline-offset-2 hover:text-fg">
+              <a href="https://www.brainboard.co/" target="_blank" rel="noreferrer" className="underline decoration-line-strong underline-offset-2 hover:text-fg">
                 Brainboard
               </a>
             </p>
