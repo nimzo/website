@@ -16,7 +16,7 @@ export default function NotFound() {
           lead={
             <>
               It may have moved. Every article is on the{" "}
-              <Link href="/blog" className="text-fg underline decoration-line-strong underline-offset-4 hover:decoration-fg">
+              <Link href="/blog" prefetch={false} className="text-fg underline decoration-line-strong underline-offset-4 hover:decoration-fg">
                 blog
               </Link>
               .

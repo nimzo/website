@@ -1,5 +1,8 @@
 import Link from "next/link";
 import type { ComponentProps, ReactNode } from "react";
+import { svgUri } from "@/lib/svg";
+import logoDark from "../../../public/brand/nimzo-logo-dark.svg?raw";
+import logoLight from "../../../public/brand/nimzo-logo-light.svg?raw";
 import { Icon } from "./Icon";
 
 /** `onDark`: white label and a black arrow well with a white arrow (the nav and the hero). */
@@ -57,12 +60,14 @@ export function Eyebrow({ children, tone = "ink", className = "" }: { children: 
   );
 }
 
+const LOGOS = { light: svgUri(logoLight), dark: svgUri(logoDark) };
+
 /** Nimzo wordmark. `on="dark"` uses the light-text file. */
 export function Logo({ on = "light", height = 21, className = "" }: { on?: "light" | "dark"; height?: number; className?: string }) {
   return (
     // eslint-disable-next-line @next/next/no-img-element -- small brand SVG, nothing to optimise
     <img
-      src={on === "dark" ? "/brand/nimzo-logo-dark.svg" : "/brand/nimzo-logo-light.svg"}
+      src={LOGOS[on]}
       alt="Nimzo"
       height={height}
       width={Math.round((height * 81.4935) / 18.6219)}
@@ -200,11 +205,14 @@ export function StageCard({ glows, cells = "", className = "", children, ...rest
   );
 }
 
-/** A quiet link with the site's arrow: after the words, or before them and turned round for the way `back` to a list. */
+/**
+ * A quiet link with the site's arrow: after the words, or before them and turned round for the way `back` to a list.
+ * Like every link to a page of this site, it does not prefetch: see "Requests" in docs/agents/workflow.md.
+ */
 export function ArrowLink({ href, back = false, className = "", children }: { href: string; back?: boolean; className?: string; children: ReactNode }) {
   const arrow = <Icon name="arrowRight" size={14} className={`transition-transform duration-500 ease-out-soft ${back ? "rotate-180 group-hover:-translate-x-0.5" : "group-hover:translate-x-0.5"}`} />;
   return (
-    <Link href={href} className={`group inline-flex w-fit items-center gap-2 text-[14px] text-muted transition-colors duration-300 hover:text-fg ${className}`}>
+    <Link href={href} prefetch={false} className={`group inline-flex w-fit items-center gap-2 text-[14px] text-muted transition-colors duration-300 hover:text-fg ${className}`}>
       {back && arrow}
       {children}
       {!back && arrow}

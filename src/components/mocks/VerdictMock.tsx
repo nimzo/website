@@ -3,6 +3,7 @@
 import { useRef } from "react";
 import { DUR, EASE, STAGGER, gsap, useGSAP } from "@/lib/gsap";
 import { MOCK_H, MOCK_W, bindStation, fitCanvas } from "./fit";
+import { mockIcon } from "./icons";
 
 /*
  * Station 03, "The same verdict, every time.": one rule, two runs, one answer. The finding card is built from the
@@ -43,7 +44,7 @@ const RUNS = [
 
 const icon = (name: string, size: number) => (
   // eslint-disable-next-line @next/next/no-img-element -- tiny static UI icons exported from the design
-  <img src={`/mocks/icons/${name}.svg`} alt="" width={size} height={size} className="block shrink-0" />
+  <img src={mockIcon(name)} alt="" width={size} height={size} className="block shrink-0" />
 );
 
 function CodeLine({ n, code, hit }: { n: number; code: string; hit?: boolean }) {

@@ -38,6 +38,27 @@ with the waitlist form off.
 3. Every push to the production branch deploys. Run `npm run check`, `npm run check:design` and `npm run check:layout`
    before pushing.
 
+## Requests
+
+Vercel counts every request its network answers for the site: pages, files, redirects, pages that do not exist, and the
+short "not changed" answers too. A better server cache does not lower that number; a page that asks for less does.
+On 29 December 2026 a first view of the home page went from 45 requests to the site's own address to 23, and the next
+one from 27 to 4 (the analytics are 5 and 3 of them). What keeps it there:
+
+- **Small drawings are written into the page.** An SVG imported with `?raw` comes as its text, and `svgUri()`
+  (`src/lib/svg.ts`) turns it into the `src` of an `<img>`: the logo, and the mock-ups' icons, by file name, through
+  `mockIcon()` (`src/components/mocks/icons.ts`). A new icon only has to be in `public/mocks/icons/`. This is for
+  drawings of a few kilobytes that every visitor sees; anything larger is an image for `next/image`.
+- **Links do not prefetch.** A link to a page of this site is an `ArrowLink` or a `<Link prefetch={false}>`. By default
+  every card asks the server for its page as soon as it is on screen, clicked or not. The price is one round trip more
+  on a click: 205 ms instead of 145 on fast 4G, 464 instead of 297 on a slow one.
+- **One picture shown at two sizes asks for one width** (`sizes`), as the author's does in an article.
+- **The browser keeps the icons and what is in `public/` for a day**, then checks in the background (`vercel.json`).
+  A file that must change for everyone at once gets a new name.
+- **An article is built once per deploy** (`cacheLife("max")` in `renderMarkdown`), not again every 15 minutes.
+
+To count a page's requests, open the browser's Network panel and reload with "Disable cache" on, then with it off.
+
 ## Analytics
 
 Three services, all loaded in `src/app/layout.tsx`. None of them sets a cookie.

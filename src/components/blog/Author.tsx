@@ -27,7 +27,8 @@ export function AuthorAvatar({ name, size, loading }: { name: string; size: numb
         // eslint-disable-next-line @next/next/no-img-element -- small brand SVG, nothing to optimise
         <img src="/brand/nimzo-mark-light.svg" alt="" width={Math.round(size * 0.56)} height={Math.round(size * 0.56)} />
       ) : picture ? (
-        <Image src={picture} alt="" sizes={`${size}px`} loading={loading} className="size-full object-cover" />
+        // one width for every size: an article shows the picture twice, and asks for one file
+        <Image src={picture} alt="" sizes="64px" loading={loading} className="size-full object-cover" />
       ) : (
         initials
       )}

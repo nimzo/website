@@ -31,6 +31,8 @@ const nextConfig: NextConfig = {
         loaders: ["@tailwindcss/turbopack"],
         as: "*.css",
       },
+      // a drawing imported with `?raw` comes as its text, to be written into the page (src/lib/svg.ts)
+      "*.svg": { condition: { query: "?raw" }, type: "text" },
     },
   },
 };

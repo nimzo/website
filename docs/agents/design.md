@@ -89,7 +89,7 @@ measured on the home page. This file records what was decided and why.
   soft shadow), rows of an orange Phosphor Light icon and a label. Blog first, then a hairline, the "Compare" mono
   label and the "Nimzo vs …" articles (`git-diff` icon). It exists from 768px, where the nav links show.
 - `Icon` (Phosphor Light paths) in `src/components/ui/Icon.tsx`. Brand marks come from `simple-icons`.
-- Icons in app mock-ups are the exported Figma SVGs in `public/mocks/icons/`.
+- Icons in app mock-ups are the exported Figma SVGs in `public/mocks/icons/`, written into the page by `mockIcon()`.
 
 ## Links
 

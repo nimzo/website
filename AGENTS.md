@@ -22,7 +22,7 @@ as a skill; anyone else can read it as a doc.
    | Anything that moves (scroll, load, hover, loops) | [docs/agents/motion.md](docs/agents/motion.md) |
    | The isometric line drawings | [docs/agents/illustrations.md](docs/agents/illustrations.md) |
    | The product mock-ups in "How it works" or the hero window | [docs/agents/mockups.md](docs/agents/mockups.md) |
-   | Deploying, analytics, moving the project, handing it over | [docs/agents/workflow.md](docs/agents/workflow.md) |
+   | Deploying, how many requests a page makes, analytics, moving the project, handing it over | [docs/agents/workflow.md](docs/agents/workflow.md) |
    | Titles, descriptions, structured data, sitemap, feeds, llms.txt, share images, blog articles | [docs/agents/seo.md](docs/agents/seo.md) |
    | The waitlist form: what it asks, what it records, where sign-ups go | "The waitlist" in [docs/agents/product.md](docs/agents/product.md) and [docs/agents/workflow.md](docs/agents/workflow.md) |
 
@@ -86,7 +86,8 @@ src/components/
                     article), ArticleToc, ArticleCta, ShareLinks
   motion/           PageMotion (the scroll motion every page shares, and what runs it outside the home page),
                     Choreography (the home page's), SmoothScroll (Lenis, home page only)
-  mocks/            animated product mock-ups for the five "How it works" stations, plus fit.ts (scaling, playback)
+  mocks/            animated product mock-ups for the five "How it works" stations, plus fit.ts (scaling, playback) and
+                    icons.ts (their icons)
   illos/            isometric drawings: Illo (static), LaneAnimated (hero), BentoIllo (bento), generated data files
   ui/               primitives (Section, SectionHead, Card, TILE, StageCard, Frame, Guides, Eyebrow, PrimaryButton,
                     ArrowLink, Logo), Icon, FaqList
@@ -96,7 +97,8 @@ src/components/
 src/lib/            gsap.ts (plugins, named eases and durations), lenis.ts (shared Lenis instance), site.ts (site facts,
                     page metadata, JSON-LD), posts.ts (blog articles), og.tsx (share images), llms.ts, waitlist.ts
                     (the form's questions and checks), waitlist-store.ts (saves a sign-up), device.ts (device, system
-                    and browser from a request), strip-utm.ts (takes the utm_* tags out of the address)
+                    and browser from a request), strip-utm.ts (takes the utm_* tags out of the address), svg.ts (writes a
+                    small SVG into the page)
 content/blog/       the blog articles, one markdown file each (see docs/agents/seo.md)
 assets/fonts/       TTF copies of the site fonts for the share images
 scripts/            illustration generators, check-design.mjs, check-layout.mjs, browser.mjs (what both checks share)
