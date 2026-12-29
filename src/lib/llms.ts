@@ -17,7 +17,7 @@ Nimzo checks every Terraform or OpenTofu pull request against the company's rule
 - Rules are written in plain English, imported from existing Rego, or drafted by Nimzo from what the repositories already do.
 - A change that breaks a rule gets a committable fix that names the rule. Nimzo checks its own fix against the same rules before offering it.
 - Enforcement is set per stack: Check only, Warn or Block. Connecting a repository audits the existing code against the policies, by stack and by policy.
-- Access: read access to Git repositories, write access only to commit a fix to a pull request, and optional read-only cloud access.
+- Access: read access to Git repositories, write access only to commit a fix to a pull request, and optional read-only cloud access. If you let it deploy, it needs the permissions your CI/CD has today, no more.
 - Nothing to migrate: Terraform, OpenTofu, CI/CD and tools such as Spacelift, Scalr or HCP Terraform stay in place. Nimzo imports Rego, so Checkov, Conftest, OPA and Azure Policy can stay too.
 - Not for teams that are not on infrastructure as code yet, or for security teams looking for a scanner.
 - Nimzo works with Terraform and OpenTofu on GitHub. It has a waitlist: ${SITE_URL}/#join

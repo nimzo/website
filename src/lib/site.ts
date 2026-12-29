@@ -14,7 +14,7 @@ export const ORG_DESCRIPTION =
   "Nimzo is a cloud infrastructure factory with governance for platform teams. It lets developers and AI agents build infrastructure within your standards without the platform team reviewing every change.";
 export const BLOG_TITLE = "Nimzo blog: Terraform and policy as code guides";
 export const BLOG_DESCRIPTION =
-  "Practical guides on cloud infrastructure factory with governance: Terraform, policy as code, OPA, Rego, drift detection, IaC scanners and AI agent guardrails.";
+  "Practical guides on running a cloud infrastructure factory with governance: Terraform, policy as code, OPA, drift, IaC scanners and AI agent guardrails.";
 
 export const RSS_ALTERNATE = { "application/rss+xml": [{ url: "/blog/rss.xml", title: "Nimzo blog" }] };
 
@@ -33,6 +33,8 @@ export const organizationLd = {
   url: SITE_URL,
   logo: { "@type": "ImageObject", url: abs("/brand/nimzo-mark-512.png"), width: 512, height: 512 },
   description: ORG_DESCRIPTION,
+  // the company's own profiles: they tell this Nimzo from the other companies and the chess opening of the same name
+  sameAs: ["https://www.linkedin.com/company/getnimzo"],
 };
 
 export const websiteLd = {

@@ -8,7 +8,8 @@
 - **FAQ questions and answers:** Notion, "Nimzo's Homepage FAQ" (Marketing). The FAQ on the page started from these
   seven Q&As word for word. Since 10 December 2026 the copy owner also edits answers on the page (`Faq.tsx`), and
   the first answer says "a cloud infrastructure factory with governance" where Notion says "infrastructure
-  governance".
+  governance". On 29 December 2026 the owner rewrote three more: the question on CI/CD, whose answer now opens with
+  "Not yet.", the access answer, in three points, and the waiver answer, which gives a waiver a time limit.
   Ask before copying either one over the other. https://app.notion.com/p/40e063b2a65f8012b586f8c50a343ed7
   On 24 December 2026 the owner had the answer on LLMs corrected: a model helps at three steps, not two. The words
   that say so ("turning a request into code", "That code is checked like any other change.") were chosen while making
@@ -140,7 +141,9 @@ check:design` says so for the page it looks at.
 - Blog index: heading "The infrastructure factory blog." with the accent on "factory", and lead "Practical guides on
   IaC, policy as code and running infrastructure safely." The words are the product owner's (23 December 2026); the
   accent stayed on the word it was on in "Practical guides on infrastructure factory.", the heading until then. The
-  page's search title and description and its share image have words of their own, which did not change.
+  page's search title and description and its share image have words of their own. In the description, "running a" was
+  put before "cloud infrastructure factory with governance" on 29 December 2026, because the phrase had no article;
+  the owner has not read it yet.
 - Blog, the accents and one heading (23 December 2026, when the blog took the home page's design): the accent of each
   article's title, and "Read next." as a heading, with the accent on "next." and the eyebrow "Blog" above it. All of
   them are a guess, and the copy owner has not read them yet. No other word of the blog or the 404 changed.
@@ -152,14 +155,16 @@ check:design` says so for the page it looks at.
   On 24 December 2026 the owner had a list of line edits made in it. Since then it says "infrastructure code", not "IaC
   code" ("IaC" alone in the second diagram, whose box is too narrow for more); a small count is a word, and a measured
   figure keeps its digits ("3 days"); and a request comes from the same four places in the text as in the first
-  diagram. Three phrases were chosen while making the edits and the owner has not read them yet: "compliance standards
-  such as CIS, PCI DSS and NIST", "A conversation on Slack or Teams" and "for its own sake". The section "What does one
+  diagram. Two phrases were chosen while making the edits and the owner has not read them yet: "A conversation on Slack
+  or Teams" and "for its own sake". The section "What does one
   request look like?" was drafted for the owner, who read it and had it added the same day. The owner then took out the
   line under it that said the pull request, the database and the record were made up: any reader can see that it is an
   example. Do not put it back.
-  Also that day, the introduction stopped claiming that safety "can only be guaranteed by an infrastructure factory" and
-  says instead what a factory does, because the article itself says that the parts exist and that a good runner is a
-  factory "under another name". Do not put the first claim back without asking.
+  Also that day, the introduction stopped claiming that safety "can only be guaranteed by an infrastructure factory",
+  because the article itself says that the parts exist and that a good runner is a factory "under another name". Do not
+  put the claim back without asking. The owner then rewrote by hand the end of the introduction, the definition (its
+  heading is "What is an infrastructure factory?", without "cloud") and the line on where rules come from, which names
+  "compliance frameworks such as SOC 2, CIS, PCI DSS and NIST".
   The owner also had a step added to the first diagram, "Code written" ("By a person, an agent or a model"), between the
   request and the engine, and its title changed from "Every request gets the same check" to "Every change gets the same
   check": the same request can come out as different code, and what gets the same verdict every time is the same change.

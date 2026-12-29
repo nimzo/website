@@ -108,7 +108,7 @@ The most common complaint about IaC scanning is noise. A few habits keep it in c
 3. Scan the plan JSON as well as the files, so module inputs are evaluated.
 4. Turn on stricter severities one rule group at a time, once the backlog is cleared.
 
-The bigger gap is that scanners ship generic rules. The checks that matter most are often your own: approved modules only, allowed regions, required tags, naming conventions. Writing those by hand in Rego or Python for each tool is where many teams stall (more on that in [what is policy as code](/blog/what-is-policy-as-code)). This is the problem [Nimzo](/) is built around: it drafts policies from plain-English rules and your repos, with pass and fail examples, then runs them as deterministic checks on every change, so the same input always gets the same verdict. Its gate starts by commenting on pull requests rather than blocking them, and enforcement turns on rule by rule, which mirrors the gradual rollout above.
+The bigger gap is that scanners ship generic rules. The checks that matter most are often your own: approved modules only, allowed regions, required tags, naming conventions. Writing those by hand in Rego or Python for each tool is where many teams stall (more on that in [what is policy as code](/blog/what-is-policy-as-code)). This is the problem [Nimzo](/) is built around: it drafts policies from plain-English rules and your repos, with pass and fail examples, then runs them as deterministic checks on every change, so the same input always gets the same verdict. Enforcement is set per stack, as Check only, Warn or Block, so you can start by checking and block later, which mirrors the gradual rollout above.
 
 ## FAQ
 

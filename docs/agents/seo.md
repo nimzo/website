@@ -30,6 +30,10 @@ Never add ratings, reviews, prices, offers, customer names or usage numbers to s
 `Product` node: Google expects ratings or offers on those. Nodes point to each other by `@id`; a page includes every
 node it points to.
 
+The organisation names the company's LinkedIn page (`sameAs` in `site.ts`): other companies and a chess opening are
+called Nimzo too, and the page says what ours is in the words of the first FAQ answer. Name another profile there only
+when the company runs it and it describes Nimzo the same way.
+
 ## Titles and descriptions
 
 - Home: "Nimzo · Cloud infrastructure factory with governance for platform teams", the footer tagline and the
@@ -46,7 +50,8 @@ node it points to.
 
 Frontmatter: `title`, `accent` (the words of the title set in the orange serif, see "The orange italic accent" in
 [copy.md](copy.md)), `slug`, `description`, `date`, optional `updated` (set it when you revise an article; it feeds
-`dateModified`, the sitemap and the feed), `author` and `featured` (below), `tags`, `primary_keyword`, `draft`, and on
+`dateModified`, the sitemap and the feed, and the page shows it as "Updated …" in place of the first date), `author`
+and `featured` (below), `tags`, `primary_keyword`, `draft`, and on
 "Nimzo vs …" comparisons only, `compare` (the short label that lists the article under Compare in the nav's Resources
 menu) with `compare_order` (its place in that list, lowest first).
 
